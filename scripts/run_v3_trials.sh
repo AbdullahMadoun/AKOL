@@ -28,6 +28,8 @@ set -a
 source .env
 set +a
 mkdir -p logs
+# shellcheck disable=SC1091
+source "$ROOT/scripts/v3_trial_claim.sh"
 
 case "$QUEUE" in
   cpu)
@@ -66,15 +68,21 @@ for REP in $REPLICATES; do
   for TRACK in $LANGS; do
     for MODEL in $MODELS; do
       TRIAL="$STUDY_ID-$TRACK-$MODEL-r$REP"
+      LOG="logs/$TRIAL.log"
       if [[ "$MODEL" == "gpt-6-astra" ]]; then
         echo "$(date '+%F %T') skip $TRIAL (GPT disabled)"
         builtin continue
       fi
-      LOG="logs/$TRIAL.log"
       if grep -q "\"trial_id\": *\"$TRIAL\"" results/trials.jsonl 2>/dev/null; then
         echo "$(date '+%F %T') skip $TRIAL (already recorded)"
         builtin continue
       fi
+      if ! v3_trial_claim "$TRIAL"; then
+        echo "$(date '+%F %T') skip $TRIAL (claimed by another runner)"
+        builtin continue
+      fi
+      trial_release() { v3_trial_release "$TRIAL"; }
+      trap trial_release RETURN
       if [[ "$QUEUE" == gpu ]] && ! ssh -O check -o "ControlPath=$HOME/.ssh/kab-%r@%h:%p" \
         sqcheng@orcd-login.mit.edu 2>/dev/null; then
         echo "$(date '+%F %T') ORCD ControlMaster is gone; rerun ssh-check, then this queue" >&2

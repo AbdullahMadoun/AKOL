@@ -15,6 +15,8 @@ __pycache__/
 *.pyc
 .build/
 
+rust/gray_scott_3d/target/
+
 .kernel-agent-bench/
 candidates/
 results/*

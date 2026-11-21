@@ -452,6 +452,7 @@ class TrialGraph:
                 state["study_hash"],
                 state["prompt"],
                 target.evaluation or study.evaluation,
+                target.kernel_family,
             )
             add_trace_outputs(
                 span,
@@ -700,7 +701,11 @@ class TrialGraph:
         next_iteration: int,
         study: StudyConfig,
     ) -> str | None:
-        elapsed = time.monotonic() - state["started_monotonic"]
+        # Queue time for an H200 is not agent work. Counting it stopped improving
+        # GPU trials after one scored turn, before the iteration budget.
+        elapsed = float(state.get("agent_seconds") or 0) + float(
+            state.get("public_check_seconds") or 0
+        )
         if next_iteration > study.budgets.max_agent_iterations:
             return "agent_iteration_budget"
         if state["h200_evaluations"] >= study.budgets.max_h200_evaluations:

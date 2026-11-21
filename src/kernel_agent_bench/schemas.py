@@ -4,7 +4,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 SCHEMA_VERSION = "3.0"
 
@@ -30,7 +30,8 @@ class ModelSelector(StrictModel):
     match: str
     newest: bool = True
     # cursor: resolve `match` against Cursor.models.list() and run the Cursor agent.
-    # anthropic: call `model_id` with ANTHROPIC_API_KEY. Never send that trial to Cursor.
+    # anthropic: call `model_id` via the Claude Agent SDK. Never send that trial to Cursor.
+    # KAB_ANTHROPIC_AUTH=account uses the Claude login; otherwise ANTHROPIC_API_KEY.
     # openai: call `model_id` through the Codex CLI with OPENAI_API_KEY. Never Cursor.
     provider: Literal["cursor", "anthropic", "openai"] = "cursor"
     model_id: str = ""
@@ -64,10 +65,21 @@ class Budgets(StrictModel):
     no_improvement_streak_to_stop: int = Field(default=2, ge=1, le=5)
 
 
+def _grid_shape(value: object) -> tuple[int, ...]:
+    if not isinstance(value, (list, tuple)) or len(value) not in (2, 3):
+        raise ValueError(f"a grid shape has 2 or 3 dimensions, got {value!r}")
+    shape = tuple(int(dim) for dim in value)
+    if any(dim < 1 for dim in shape):
+        raise ValueError(f"grid dimensions must be positive, got {shape}")
+    return shape
+
+
 class EvaluationConfig(StrictModel):
     dtype: str = "Float64"
-    correctness_shapes: list[tuple[int, int]]
-    performance_shapes: list[tuple[int, int]]
+    correctness_shapes: list[tuple[int, ...]]
+    performance_shapes: list[tuple[int, ...]]
+    # 2D keeps 1, 5, 50. The 3D study adds 7, which is not a multiple of the block.
+    correctness_steps: list[int] = Field(default_factory=lambda: [1, 5, 50])
     steps: int = Field(ge=1)
     warmups: int = Field(ge=0)
     repetitions: int = Field(ge=1)
@@ -83,8 +95,23 @@ class EvaluationConfig(StrictModel):
     )
     float64_atol: float = Field(default=1e-10, ge=0)
     float64_rtol: float = Field(default=1e-8, ge=0)
-    # Worker threads for CPU tracks (Julia --threads, C++ pool, Numba); 0 = all cores.
+    # Worker threads for CPU tracks (Julia --threads, C++ pool, Numba, Rayon); 0 = all cores.
     cpu_threads: int = Field(default=0, ge=0)
+
+    @field_validator("correctness_shapes", "performance_shapes", mode="before")
+    @classmethod
+    def shapes_are_2d_or_3d(cls, value: object) -> list[tuple[int, ...]]:
+        if not isinstance(value, (list, tuple)) or not value:
+            raise ValueError("at least one grid shape is required")
+        return [_grid_shape(item) for item in value]
+
+    @field_validator("correctness_steps")
+    @classmethod
+    def steps_are_positive(cls, value: list[int]) -> list[int]:
+        steps = [int(step) for step in value]
+        if not steps or any(step < 1 for step in steps):
+            raise ValueError("correctness_steps must be a non-empty list of positive integers")
+        return steps
 
 
 def _path_covered(needed: str, allowed: str) -> bool:
@@ -98,7 +125,9 @@ class LanguageTarget(StrictModel):
     editable_paths: list[str]
     public_test_command: str
     prompt_path: str
-    backend: Literal["cpu", "cuda", "ka", "opencl", "triton"] = "ka"
+    backend: Literal["cpu", "cuda", "ka", "opencl", "triton", "cubecl"] = "ka"
+    # Which solver the evaluator builds. Same language id can exist in two studies.
+    kernel_family: Literal["gray_scott", "gray_scott_3d"] = "gray_scott"
     requires_gpu: bool = True
     evaluate_locally: bool = False
     workspace_paths: list[str] = Field(default_factory=list)
@@ -150,6 +179,9 @@ class StudyConfig(StrictModel):
             raise ValueError("model aliases must be unique")
         if len(language_ids) != len(set(language_ids)):
             raise ValueError("language IDs must be unique")
+        families = {language.kernel_family for language in self.languages}
+        if len(families) != 1:
+            raise ValueError("every language in a study must use the same kernel_family")
         return self
 
 
@@ -220,6 +252,7 @@ class CandidateManifest(StrictModel):
     task_version: str
     study_hash: str
     prompt_sha256: str
+    kernel_family: Literal["gray_scott", "gray_scott_3d"] = "gray_scott"
     evaluation: EvaluationConfig
 
 
@@ -238,7 +271,12 @@ class TokenRecord(StrictModel):
 
 
 class WorkloadResult(StrictModel):
-    shape: tuple[int, int]
+    shape: tuple[int, ...]
+
+    @field_validator("shape", mode="before")
+    @classmethod
+    def shape_is_2d_or_3d(cls, value: object) -> tuple[int, ...]:
+        return _grid_shape(value)
     baseline_samples_ms: list[float]
     candidate_samples_ms: list[float]
     baseline_median_ms: float

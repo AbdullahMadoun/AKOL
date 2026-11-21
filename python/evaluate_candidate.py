@@ -265,6 +265,8 @@ def main() -> int:
     parser.add_argument("--atol", type=float, default=1e-10)
     parser.add_argument("--rtol", type=float, default=1e-8)
     parser.add_argument("--threads", type=int, default=0)
+    # Accepted so the 3D command line can be shared. This evaluator keeps 1, 5, 50.
+    parser.add_argument("--correctness-steps", default="1,5,50")
     # Accepted for a uniform evaluator command line; Float64 is the only dtype.
     parser.add_argument("--correctness-dtypes", default="Float64")
     parser.add_argument("--atol64", type=float, default=None)

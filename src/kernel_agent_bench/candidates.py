@@ -10,7 +10,7 @@ from pathlib import Path
 
 from .schemas import CandidateManifest, EvaluationConfig, ensure_relative_paths
 
-TRIAL_INPUT_PATHS = ("kernels", "julia", "cpp", "python", "prompts")
+TRIAL_INPUT_PATHS = ("kernels", "julia", "cpp", "python", "rust", "prompts")
 
 
 def _git(repo: Path, *args: str, check: bool = True) -> subprocess.CompletedProcess[str]:
@@ -176,6 +176,7 @@ class CandidateManager:
         study_hash: str,
         prompt: str,
         evaluation: EvaluationConfig,
+        kernel_family: str = "gray_scott",
     ) -> tuple[CandidateManifest, Path]:
         self.validate_changes(worktree, editable_paths)
         patch = _git(worktree.root, "diff", "--binary", "HEAD", "--").stdout.encode()
@@ -197,6 +198,7 @@ class CandidateManager:
             task_version=task_version,
             study_hash=study_hash,
             prompt_sha256=hashlib.sha256(prompt.encode()).hexdigest(),
+            kernel_family=kernel_family,
             evaluation=evaluation,
         )
         (bundle / "manifest.json").write_text(

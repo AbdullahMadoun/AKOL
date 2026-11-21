@@ -3,11 +3,13 @@ from __future__ import annotations
 import os
 import re
 import shutil
+import subprocess
 import tempfile
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
+from contextlib import contextmanager, nullcontext
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 from .schemas import ModelSelector, TokenRecord
 
@@ -175,6 +177,124 @@ def anthropic_token_record(
     )
 
 
+AnthropicAuthMode = Literal["api", "account"]
+_API_CREDENTIALS = ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN")
+_subscription_login_ok = False
+
+
+def anthropic_auth_mode() -> AnthropicAuthMode:
+    """API key by default when one is set. `KAB_ANTHROPIC_AUTH=account` uses the Claude login."""
+    requested = (os.environ.get("KAB_ANTHROPIC_AUTH") or "").strip().lower()
+    if requested in {"account", "subscription", "login"}:
+        return "account"
+    if requested in {"api", "key"}:
+        return "api"
+    if requested:
+        raise RuntimeError(f"KAB_ANTHROPIC_AUTH must be 'api' or 'account', not {requested!r}.")
+    if (os.environ.get("ANTHROPIC_API_KEY") or "").strip():
+        return "api"
+    return "account"
+
+
+def account_login_error(status: dict[str, Any] | None, *, oauth_token: str = "") -> str | None:
+    """None when a Claude subscription login or setup-token is available."""
+    if oauth_token.strip():
+        return None
+    if isinstance(status, dict) and status.get("loggedIn") is True:
+        if status.get("authMethod") == "claude.ai" or status.get("storedClaudeAiLogin") is True:
+            return None
+        return (
+            "Claude is logged in without a Pro or Team subscription. "
+            "Run `claude`, then `/login` with that account."
+        )
+    return (
+        "No Claude account login. Run `claude`, then `/login`, "
+        "or set CLAUDE_CODE_OAUTH_TOKEN from `claude setup-token`."
+    )
+
+
+def claude_subscription_login_error() -> str | None:
+    token = (os.environ.get("CLAUDE_CODE_OAUTH_TOKEN") or "").strip()
+    if token:
+        return None
+    # An API key in the environment makes `claude auth status` report api_key
+    # even when a subscription login is stored.
+    with hide_api_credentials():
+        try:
+            completed = subprocess.run(
+                ["claude", "auth", "status"],
+                check=False,
+                capture_output=True,
+                text=True,
+                timeout=30,
+            )
+        except FileNotFoundError:
+            return "Claude CLI was not found. Install Claude Code and run `claude`, then `/login`."
+        except subprocess.TimeoutExpired:
+            return "`claude auth status` timed out. Run `claude`, then `/login`."
+    raw = completed.stdout.strip()
+    payload: dict[str, Any] | None = None
+    if raw:
+        import json
+
+        try:
+            parsed = json.loads(raw)
+        except json.JSONDecodeError:
+            parsed = None
+        if isinstance(parsed, dict):
+            payload = parsed
+    if payload is None:
+        detail = (completed.stderr or raw or "no status").strip().splitlines()[-1][:300]
+        message = account_login_error(None) or "No Claude account login."
+        return f"{message} ({detail})"
+    return account_login_error(payload)
+
+
+def require_anthropic_auth() -> AnthropicAuthMode:
+    """Fail before a trial starts when the selected Claude credential is missing."""
+    global _subscription_login_ok
+    mode = anthropic_auth_mode()
+    if mode == "api":
+        if not (os.environ.get("ANTHROPIC_API_KEY") or "").strip():
+            raise RuntimeError(
+                "ANTHROPIC_API_KEY is missing. Add it to KernelAgentBench/.env "
+                "(see .env.example), or set KAB_ANTHROPIC_AUTH=account to use a Claude login."
+            )
+        return mode
+    if _subscription_login_ok:
+        return mode
+    error = claude_subscription_login_error()
+    if error:
+        raise RuntimeError(error)
+    _subscription_login_ok = True
+    return mode
+
+
+def anthropic_child_env(
+    model_id: str,
+    mode: AnthropicAuthMode,
+    api_key: str,
+    config_dir: str | None,
+) -> dict[str, str]:
+    """Env passed to the Claude CLI. Account mode must not set an API key or a blank config."""
+    env = {"ANTHROPIC_MODEL": model_id}
+    if mode == "api":
+        env["ANTHROPIC_API_KEY"] = api_key
+        if config_dir is not None:
+            env["CLAUDE_CONFIG_DIR"] = config_dir
+    return env
+
+
+@contextmanager
+def hide_api_credentials() -> Iterator[None]:
+    """Drop API credentials so the Claude CLI inherits the subscription login instead."""
+    saved = {name: os.environ.pop(name) for name in _API_CREDENTIALS if name in os.environ}
+    try:
+        yield
+    finally:
+        os.environ.update(saved)
+
+
 def run_anthropic_agent(
     model_id: str,
     workspace: Path,
@@ -182,15 +302,11 @@ def run_anthropic_agent(
     *,
     effort: str = "high",
 ) -> AgentRun:
-    """Run one coding-agent turn against the Anthropic API, not Cursor."""
+    """Run one coding-agent turn with the Claude Agent SDK, not Cursor."""
     import asyncio
 
+    mode = require_anthropic_auth()
     api_key = (os.environ.get("ANTHROPIC_API_KEY") or "").strip()
-    if not api_key:
-        raise RuntimeError(
-            "ANTHROPIC_API_KEY is missing. Add it to KernelAgentBench/.env "
-            "(see .env.example). Claude trials do not use CURSOR_API_KEY."
-        )
     selected_effort = (os.environ.get("KAB_ANTHROPIC_EFFORT") or effort).strip()
     return asyncio.run(
         _anthropic_query(
@@ -199,6 +315,7 @@ def run_anthropic_agent(
             prompt,
             api_key=api_key,
             effort=selected_effort,
+            auth_mode=mode,
         )
     )
 
@@ -210,6 +327,7 @@ async def _anthropic_query(
     *,
     api_key: str,
     effort: str,
+    auth_mode: AnthropicAuthMode,
 ) -> AgentRun:
     from claude_agent_sdk import ClaudeAgentOptions, ResultError, ResultMessage, query
 
@@ -219,8 +337,9 @@ async def _anthropic_query(
         stderr_lines.append(line.rstrip())
         del stderr_lines[:-40]
 
-    # Empty config dir so a local Claude login cannot replace the API key.
-    config_dir = tempfile.mkdtemp(prefix="kab-claude-")
+    # API-key runs use an empty config dir so a local Claude login cannot replace the key.
+    # Account runs keep the real config dir, where the Pro/Team login is stored.
+    config_dir = tempfile.mkdtemp(prefix="kab-claude-") if auth_mode == "api" else None
     try:
         options = ClaudeAgentOptions(
             model=model_id,
@@ -234,25 +353,23 @@ async def _anthropic_query(
             setting_sources=[],
             strict_mcp_config=True,
             fallback_model=None,
-            env={
-                "ANTHROPIC_API_KEY": api_key,
-                "ANTHROPIC_MODEL": model_id,
-                "CLAUDE_CONFIG_DIR": config_dir,
-            },
+            env=anthropic_child_env(model_id, auth_mode, api_key, config_dir),
             stderr=_stderr,
         )
         result: Any = None
         try:
-            async for message in query(prompt=prompt, options=options):
-                if isinstance(message, ResultMessage):
-                    result = message
+            with hide_api_credentials() if auth_mode == "account" else nullcontext():
+                async for message in query(prompt=prompt, options=options):
+                    if isinstance(message, ResultMessage):
+                        result = message
         except ResultError as error:
             # The CLI yields the result (with usage) and then exits non-zero.
             # Hitting max_turns ends the turn; other errors still fail it.
             if result is None or error.subtype != "error_max_turns":
                 raise
     finally:
-        shutil.rmtree(config_dir, ignore_errors=True)
+        if config_dir is not None:
+            shutil.rmtree(config_dir, ignore_errors=True)
     if result is None:
         tail = "\n".join(stderr_lines[-10:])
         raise RuntimeError(f"Anthropic agent returned no result. {tail}".strip())
@@ -274,6 +391,7 @@ async def _anthropic_query(
         usage=tokens,
         cost={
             "provider": "anthropic",
+            "auth": auth_mode,
             "model_id": model_id,
             "effort": effort,
             "total_tokens": tokens.total_tokens,
@@ -487,8 +605,17 @@ def run_cursor_agent(model_id: str, workspace: Path, prompt: str) -> AgentRun:
         local=LocalAgentOptions(cwd=str(workspace)),
     ) as agent:
         run = agent.send(prompt)
+        status_notes: list[str] = []
+        for message in run.messages():
+            if getattr(message, "type", "") != "status":
+                continue
+            note = str(getattr(message, "message", "") or "").strip()
+            if note and note.upper() != "RUNNING":
+                status_notes.append(note)
         result = run.wait()
         response = result.result or ""
+        if not response and status_notes:
+            response = "\n".join(status_notes)
         cost: dict[str, Any] | None = None
         try:
             billed = agent.get_usage()

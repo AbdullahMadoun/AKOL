@@ -336,6 +336,10 @@ def _run(command: list[str], *, input_text: str | None = None) -> None:
         )
 
 
+def _shape_token(shape: tuple[int, ...]) -> str:
+    return "x".join(str(int(dim)) for dim in shape)
+
+
 def manifest_evaluator_args(manifest: CandidateManifest, output: Path) -> list[str]:
     """One command line for every evaluator; each ignores options it does not use."""
     evaluation = manifest.evaluation
@@ -349,9 +353,13 @@ def manifest_evaluator_args(manifest: CandidateManifest, output: Path) -> list[s
         "--dtype",
         evaluation.dtype,
         "--shapes",
-        ",".join(f"{nx}x{ny}" for nx, ny in evaluation.performance_shapes),
+        ",".join(_shape_token(shape) for shape in evaluation.performance_shapes),
         "--correctness-shapes",
-        ",".join(f"{nx}x{ny}" for nx, ny in evaluation.correctness_shapes),
+        ",".join(_shape_token(shape) for shape in evaluation.correctness_shapes),
+        "--correctness-steps",
+        ",".join(str(step) for step in evaluation.correctness_steps),
+        "--correctness-dtypes",
+        ",".join(evaluation.correctness_dtypes),
         "--steps",
         str(evaluation.steps),
         "--warmups",
@@ -395,6 +403,12 @@ def julia_command(workspace: Path, threads: int) -> list[str]:
     return command + [str(workspace / "julia" / "evaluate_candidate.jl")]
 
 
+def julia_3d_command(workspace: Path, threads: int) -> list[str]:
+    command = julia_command(workspace, threads)
+    command[-1] = str(workspace / "julia" / "evaluate_3d.jl")
+    return command
+
+
 def _run_local_evaluator(command: list[str], workspace: Path, output: Path) -> Path:
     completed = subprocess.run(
         command,
@@ -414,12 +428,101 @@ def _run_local_evaluator(command: list[str], workspace: Path, output: Path) -> P
     return output
 
 
+def cpp_cpu_3d_compile_command(workspace: Path, binary: Path) -> list[str]:
+    return [
+        "g++",
+        "-O3",
+        "-std=c++17",
+        "-pthread",
+        "-ffp-contract=off",
+        f"-I{workspace / 'cpp'}",
+        str(workspace / "cpp" / "evaluate_cpu_3d.cpp"),
+        "-o",
+        str(binary),
+    ]
+
+
+def _evaluate_3d_local(project: Path, workspace: Path, manifest: CandidateManifest, output: Path) -> Path:
+    """CPU languages of the 3D study. GPU languages go through the H200 script."""
+    args = manifest_evaluator_args(manifest, output)
+    language = manifest.language
+    if language == "cpp-cpu":
+        binary_dir = project / ".kernel-agent-bench" / "build"
+        binary_dir.mkdir(parents=True, exist_ok=True)
+        binary = binary_dir / f"evaluate_cpu_3d_{manifest.candidate_id}"
+        compile_command = cpp_cpu_3d_compile_command(workspace, binary)
+        compile_started = time.perf_counter()
+        compiled = subprocess.run(compile_command, cwd=workspace, text=True, capture_output=True, check=False)
+        compile_seconds = time.perf_counter() - compile_started
+        if compiled.returncode != 0 or not binary.is_file():
+            detail = "\n".join(part.strip() for part in (compiled.stderr, compiled.stdout) if part).strip()
+            raise RuntimeError(f"3D C++ evaluator failed to compile\n{detail}")
+        command = [str(binary), *args, "--compile-seconds", f"{compile_seconds:.6f}"]
+    elif language == "python-cpu":
+        command = [sys.executable, str(workspace / "python" / "evaluate_3d.py"), *args]
+    elif language == "rust-cpu":
+        command = [
+            "cargo", "run", "--quiet", "--release",
+            "--manifest-path", str(workspace / "rust" / "gray_scott_3d" / "Cargo.toml"),
+            "--", "eval", *args,
+        ]
+    elif is_julia_language(language):
+        command = [*julia_3d_command(workspace, manifest.evaluation.cpu_threads), *args]
+    else:
+        raise ValueError(f"3D local evaluation does not support {language}")
+    return _run_local_evaluator(command, workspace, output)
+
+
+def _remote_3d_command(manifest: CandidateManifest, relative_project: str, evaluator_args: list[str]) -> str:
+    quoted = " ".join(shlex.quote(value) for value in evaluator_args)
+    rel = relative_project
+    if is_julia_language(manifest.language):
+        return (
+            "julia "
+            + shlex.quote(f"--project={rel}/julia")
+            + " "
+            + shlex.quote(f"{rel}/julia/evaluate_3d.jl")
+            + " "
+            + quoted
+        )
+    if manifest.language == "python-triton":
+        return f'"$KAB_TRITON_VENV/bin/python" {shlex.quote(rel + "/python/evaluate_3d.py")} {quoted}'
+    if manifest.language == "cpp":
+        binary = f"{rel}/.build/evaluate_opencl_3d"
+        source = f"{rel}/cpp/evaluate_opencl_3d.cpp"
+        return (
+            f'mkdir -p "$(dirname {binary})"\n'
+            "COMPILE_STARTED=$(date +%s%N)\n"
+            f"g++ -O3 -std=c++17 -pthread -ffp-contract=off -I{rel}/cpp {source} -o {binary} "
+            f'-I"${{CUDA_HOME:-/usr/local/cuda}}/include" '
+            f'-L"${{CUDA_HOME:-/usr/local/cuda}}/lib64" -lOpenCL\n'
+            "COMPILE_ENDED=$(date +%s%N)\n"
+            "COMPILE_SECONDS=$(python3 -c "
+            "'import sys; print((int(sys.argv[2])-int(sys.argv[1]))/1e9)' "
+            '"$COMPILE_STARTED" "$COMPILE_ENDED")\n'
+            + binary
+            + " "
+            + quoted
+            + ' --compile-seconds "$COMPILE_SECONDS"'
+        )
+    if manifest.language == "rust-gpu":
+        manifest_path = shlex.quote(f"{rel}/rust/gray_scott_3d/Cargo.toml")
+        return (
+            'if [ -f "$HOME/.cargo/env" ]; then . "$HOME/.cargo/env"; fi\n'
+            "command -v cargo >/dev/null\n"
+            f"cargo run --quiet --release --manifest-path {manifest_path} --features cuda -- eval {quoted}"
+        )
+    raise ValueError(f"unsupported 3D candidate language: {manifest.language}")
+
+
 def evaluate_candidate_local(project: Path, workspace: Path, bundle: Path) -> Path:
     manifest = CandidateManifest.model_validate_json(
         (bundle / "manifest.json").read_text(encoding="utf-8")
     )
     output = project / "results" / f"{manifest.candidate_id}.json"
     output.parent.mkdir(parents=True, exist_ok=True)
+    if manifest.kernel_family == "gray_scott_3d":
+        return _evaluate_3d_local(project, workspace, manifest, output)
     if manifest.language == "cpp-cpu":
         binary_dir = project / ".kernel-agent-bench" / "build"
         binary_dir.mkdir(parents=True, exist_ok=True)
@@ -515,7 +618,9 @@ def render_slurm(
             ]
         )
     evaluator_args = manifest_evaluator_args(manifest, _normalize_abs(result))
-    if is_julia_language(manifest.language):
+    if manifest.kernel_family == "gray_scott_3d":
+        command = _remote_3d_command(manifest, relative_project.as_posix(), evaluator_args)
+    elif is_julia_language(manifest.language):
         executable = [
             "julia",
             f"--project={relative_project}/julia",
@@ -748,6 +853,13 @@ def release_held_salloc(config: OrcdConfig, local_project: Path) -> str:
     return job_id
 
 
+def queued_hold_job_id(local_project: Path) -> str:
+    path = local_project / ".kernel-agent-bench" / "h200-next"
+    if not path.is_file():
+        return ""
+    return path.read_text(encoding="utf-8").strip()
+
+
 def ensure_held_salloc(config: OrcdConfig, local_project: Path) -> OrcdConfig:
     """Reuse one held H200 allocation (srun), requesting a new one when it is gone or ending."""
     config = _orcd_with_disk_salloc(config, local_project)
@@ -757,6 +869,13 @@ def ensure_held_salloc(config: OrcdConfig, local_project: Path) -> OrcdConfig:
         remaining = held_salloc_remaining(config, job_id) if state == "RUNNING" else None
         if remaining is None or remaining >= HOLD_MIN_REMAINING_SECONDS:
             return config
+        # A replacement queued while this one was running is already waiting.
+        # Cancelling and submitting again would start that wait over.
+        queued = queued_hold_job_id(local_project)
+        queued_state = slurm_job_state(config, queued) if queued and queued != job_id else ""
+        if queued_state in _HOLD_STATES:
+            persist_salloc_job_id(local_project, queued)
+            return config.model_copy(update={"salloc_job_id": queued})
         _ssh_stdout(config, f"scancel {shlex.quote(job_id)}")
     job_id = _submit_held_salloc(config)
     persist_salloc_job_id(local_project, job_id)

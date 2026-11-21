@@ -107,7 +107,10 @@ kernel-agent-bench matrix --study config/study.yaml
 
 Cursor model selectors are matched against the live `Cursor.models.list()` catalog.
 `opus-5.5` is the exception: `provider: anthropic` pins `claude-opus-5-5` and
-`effort: high`, and each turn runs the Claude Agent SDK with `ANTHROPIC_API_KEY`.
+`effort: high`, and each turn runs the Claude Agent SDK. `KAB_ANTHROPIC_AUTH=account`
+bills a Claude Pro or Team login (`claude` /login, or `CLAUDE_CODE_OAUTH_TOKEN`)
+and ignores `ANTHROPIC_API_KEY`. Any other value uses that API key and an empty
+Claude config directory, so a local login cannot replace the key.
 `gpt-6-astra` works the same way with `provider: openai`: each turn runs
 `codex exec` with `OPENAI_API_KEY` and an empty `CODEX_HOME`, so a local ChatGPT
 login is never used. Codex reports tokens but not price, so `charged_cents` is null.

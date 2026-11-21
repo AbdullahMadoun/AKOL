@@ -10,7 +10,7 @@ import typer
 
 from .config import canonical_hash, load_orcd, load_project_env, load_study, project_root
 from .graph import TrialGraph
-from .models import discover_models, disjoint_token_usage
+from .models import discover_models, disjoint_token_usage, require_anthropic_auth
 from .orcd import (
     candidate_id,
     ensure_held_salloc,
@@ -79,11 +79,10 @@ def start(
         aliases = ", ".join(model.alias for model in study.models)
         raise typer.BadParameter(f"unknown model alias; choose from {aliases}")
     if selectors[0].provider == "anthropic":
-        if not (os.environ.get("ANTHROPIC_API_KEY") or "").strip():
-            raise typer.BadParameter(
-                "ANTHROPIC_API_KEY is missing from KernelAgentBench/.env. "
-                "Claude trials call the Anthropic API and do not use CURSOR_API_KEY."
-            )
+        try:
+            require_anthropic_auth()
+        except RuntimeError as error:
+            raise typer.BadParameter(str(error)) from error
         os.environ["KAB_ANTHROPIC_EFFORT"] = selectors[0].effort
     if selectors[0].provider == "openai":
         if not (os.environ.get("OPENAI_API_KEY") or "").strip():

@@ -89,6 +89,50 @@ def test_anthropic_models_skip_the_cursor_catalog() -> None:
     assert record.reasoning_tokens == 7
 
 
+def test_anthropic_account_auth_does_not_send_an_api_key(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from kernel_agent_bench.models import (
+        account_login_error,
+        anthropic_auth_mode,
+        anthropic_child_env,
+        hide_api_credentials,
+    )
+
+    monkeypatch.delenv("KAB_ANTHROPIC_AUTH", raising=False)
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    assert anthropic_auth_mode() == "account"
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-test")
+    assert anthropic_auth_mode() == "api"
+    monkeypatch.setenv("KAB_ANTHROPIC_AUTH", "account")
+    assert anthropic_auth_mode() == "account"
+    monkeypatch.setenv("KAB_ANTHROPIC_AUTH", "nope")
+    with pytest.raises(RuntimeError, match="KAB_ANTHROPIC_AUTH"):
+        anthropic_auth_mode()
+
+    child = anthropic_child_env("claude-opus-5-5", "account", "sk-test", "/tmp/hidden")
+    assert child == {"ANTHROPIC_MODEL": "claude-opus-5-5"}
+    api_child = anthropic_child_env("claude-opus-5-5", "api", "sk-test", "/tmp/hidden")
+    assert api_child["ANTHROPIC_API_KEY"] == "sk-test"
+    assert api_child["CLAUDE_CONFIG_DIR"] == "/tmp/hidden"
+
+    monkeypatch.setenv("ANTHROPIC_AUTH_TOKEN", "bearer")
+    monkeypatch.setenv("CLAUDE_CODE_OAUTH_TOKEN", "oat")
+    with hide_api_credentials():
+        inherited = dict(os.environ)
+        merged = {**inherited, **child}
+        assert "ANTHROPIC_API_KEY" not in merged
+        assert "ANTHROPIC_AUTH_TOKEN" not in merged
+        assert merged["CLAUDE_CODE_OAUTH_TOKEN"] == "oat"
+    assert os.environ["ANTHROPIC_API_KEY"] == "sk-test"
+    assert os.environ["ANTHROPIC_AUTH_TOKEN"] == "bearer"
+
+    assert account_login_error({"loggedIn": True, "authMethod": "claude.ai"}) is None
+    assert account_login_error({"loggedIn": False}, oauth_token="oat") is None
+    assert account_login_error({"loggedIn": True, "authMethod": "console"}) is not None
+    assert account_login_error(None) is not None
+
+
 def test_openai_models_skip_the_cursor_catalog() -> None:
     from kernel_agent_bench.models import (
         parse_codex_events,
@@ -1231,6 +1275,29 @@ def test_python_public_tests_use_the_harness_interpreter() -> None:
         "cpu",
     ]
     assert public_test_argv("bash cpp/test/run_cpu_tests.sh")[0] == "bash"
+
+
+def test_wall_budget_ignores_h200_queue_time() -> None:
+    study = _study().model_copy(
+        update={
+            "budgets": Budgets(
+                max_agent_iterations=5,
+                max_h200_evaluations=5,
+                max_total_tokens=10_000_000,
+                max_wall_seconds=60,
+            )
+        }
+    )
+    waiting_on_gpu = {
+        "started_monotonic": 0.0,
+        "agent_seconds": 12.0,
+        "public_check_seconds": 3.0,
+        "h200_evaluations": 1,
+        "total_tokens": 100,
+    }
+    assert TrialGraph._budget_reason(waiting_on_gpu, 2, study) is None
+    waiting_on_gpu["agent_seconds"] = 70.0
+    assert TrialGraph._budget_reason(waiting_on_gpu, 2, study) == "wall_time_budget"
 
 
 def test_budgets_are_capped_at_five_tries() -> None:

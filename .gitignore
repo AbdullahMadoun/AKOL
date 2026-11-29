@@ -21,6 +21,9 @@ rust/gray_scott_3d/target/
 candidates/
 results/*
 !results/.gitkeep
+# Committed trial records. The harness still writes the live copies under results/.
+!results/trials/
+!results/trials/**
 
 julia/LocalPreferences.toml
 julia/test/results/

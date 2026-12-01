@@ -1,5 +1,5 @@
 {
-    "created_at": "2026-11-29T03:51:18.815",
+    "created_at": "2026-11-29T09:10:41.809",
     "language": "julia-ka",
     "environment": {
         "julia_threads": 1,
@@ -13,9 +13,9 @@
         {
             "timer": "cuda_event",
             "candidate_samples_ms": [
-                11.345600128173828,
-                11.435423851013184,
-                11.430720329284668
+                11.640704154968262,
+                11.726880073547363,
+                11.722975730895996
             ],
             "shape": [
                 128,
@@ -23,25 +23,25 @@
                 128
             ],
             "correct": true,
-            "baseline_std_ms": 0.022254873474423075,
-            "candidate_std_ms": 0.05055668920219128,
-            "speedup": 2.1931496793044607,
-            "baseline_median_ms": 25.06928062438965,
+            "baseline_std_ms": 0.05601973774803053,
+            "candidate_std_ms": 0.04866577346233557,
+            "speedup": 2.299137737685898,
+            "baseline_median_ms": 26.952735900878906,
             "relative_l2_error": 0,
-            "candidate_median_ms": 11.430720329284668,
+            "candidate_median_ms": 11.722975730895996,
             "max_abs_error": 0,
             "baseline_samples_ms": [
-                25.06051254272461,
-                25.06928062438965,
-                25.10268783569336
+                27.020992279052734,
+                26.90991973876953,
+                26.952735900878906
             ]
         },
         {
             "timer": "cuda_event",
             "candidate_samples_ms": [
-                80.12671661376953,
-                80.33932495117188,
-                80.16483306884766
+                82.96246337890625,
+                83.07721710205078,
+                82.87296295166016
             ],
             "shape": [
                 256,
@@ -49,25 +49,25 @@
                 256
             ],
             "correct": true,
-            "baseline_std_ms": 0.07141802882184152,
-            "candidate_std_ms": 0.11335974173529784,
-            "speedup": 2.4108390638376034,
-            "baseline_median_ms": 193.26451110839844,
+            "baseline_std_ms": 0.0824508950555891,
+            "candidate_std_ms": 0.10238693064755311,
+            "speedup": 2.52383434479278,
+            "baseline_median_ms": 209.38351440429688,
             "relative_l2_error": 0,
-            "candidate_median_ms": 80.16483306884766,
+            "candidate_median_ms": 82.96246337890625,
             "max_abs_error": 0,
             "baseline_samples_ms": [
-                193.26451110839844,
-                193.30653381347656,
-                193.16729736328125
+                209.30870056152344,
+                209.47337341308594,
+                209.38351440429688
             ]
         },
         {
             "timer": "cuda_event",
             "candidate_samples_ms": [
-                665.7959594726562,
-                665.703857421875,
-                665.4346313476562
+                690.7232055664062,
+                690.6151733398438,
+                689.91552734375
             ],
             "shape": [
                 512,
@@ -75,21 +75,21 @@
                 512
             ],
             "correct": true,
-            "baseline_std_ms": 0.23370294644717346,
-            "candidate_std_ms": 0.18776025525181816,
-            "speedup": 2.3966884425003934,
-            "baseline_median_ms": 1595.4847412109375,
+            "baseline_std_ms": 1.0750361320980815,
+            "candidate_std_ms": 0.4384669491875881,
+            "speedup": 2.5057488533623262,
+            "baseline_median_ms": 1730.5081787109375,
             "relative_l2_error": 0,
-            "candidate_median_ms": 665.703857421875,
+            "candidate_median_ms": 690.6151733398438,
             "max_abs_error": 0,
             "baseline_samples_ms": [
-                1595.8892822265625,
-                1595.4847412109375,
-                1595.4842529296875
+                1731.12451171875,
+                1730.5081787109375,
+                1729.032470703125
             ]
         }
     ],
-    "geometric_mean_speedup": 2.331395880340136,
+    "geometric_mean_speedup": 2.440737790133308,
     "correctness_cases": [
         {
             "dtype": "Float32",
@@ -541,8 +541,8 @@
         }
     ],
     "evaluator_version": "gray-scott-3d-julia-ka-v1",
-    "end_to_end_seconds": 43.18903613090515,
+    "end_to_end_seconds": 40.29395890235901,
     "error": null,
-    "compile_seconds": 13.126737117767334,
+    "compile_seconds": 11.74730896949768,
     "schema_version": "3.0"
 }

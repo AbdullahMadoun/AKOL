@@ -338,10 +338,16 @@ def test_slurm_renderer_freezes_candidate_evaluation(
     )
     assert "/System/" not in script
     assert "#SBATCH -G h200:1" in script
+    assert 'WORKTREE="/scratch/$(id -un)/kernel-agent-bench/$WORKTREE_NAME"' in script
     assert "--correctness-shapes 5x5" in script
     assert "--steps 1" in script
     assert expected_command in script
     assert f"--language {language}" in script
+    if language in {"julia-cuda", "julia-ka"}:
+        assert "unset CUDA_HOME" in script
+        assert script.index("unset CUDA_HOME") < script.index(expected_command)
+    else:
+        assert "unset CUDA_HOME" not in script
     if language == "python-triton":
         assert "--backend triton" in script
         assert '"$KAB_TRITON_VENV/bin/python"' in script

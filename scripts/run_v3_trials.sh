@@ -30,6 +30,10 @@ set +a
 mkdir -p logs
 # shellcheck disable=SC1091
 source "$ROOT/scripts/v3_trial_claim.sh"
+# A failed trial must not abort the queue. The claim helper is sourced and
+# must not turn set -e back on.
+set +e
+set -uo pipefail
 
 case "$QUEUE" in
   cpu)
@@ -39,8 +43,6 @@ case "$QUEUE" in
   gpu)
     LANGS="julia-cuda julia-ka cpp python-triton"
     ORCD_ARGS=(--orcd "$ORCD")
-    HOLD=$("$KAB" hold-h200 --orcd "$ORCD") || exit 1
-    echo "$(date '+%F %T') holding H200 allocation $HOLD"
     ;;
   *)
     echo "queue must be cpu or gpu" >&2
@@ -48,12 +50,34 @@ case "$QUEUE" in
     ;;
 esac
 
+wait_for_orcd() {
+  [[ "$QUEUE" != gpu ]] && return 0
+  while ! ssh -O check -o "ControlPath=$HOME/.ssh/kab-%r@%h:%p" \
+    sqcheng@orcd-login.mit.edu 2>/dev/null; do
+    echo "$(date '+%F %T') ORCD ControlMaster is down; waiting 30s" >&2
+    sleep 30
+  done
+}
+
+hold_h200() {
+  [[ "$QUEUE" != gpu ]] && return 0
+  while true; do
+    wait_for_orcd
+    if HOLD=$("$KAB" hold-h200 --orcd "$ORCD"); then
+      echo "$(date '+%F %T') holding H200 allocation $HOLD"
+      return 0
+    fi
+    echo "$(date '+%F %T') hold-h200 failed; retrying in 30s" >&2
+    sleep 30
+  done
+}
+
 opus_budget_ok() {
   [[ "$MODEL" != "opus-5.5" ]] && return 0
   # shellcheck disable=SC2046
   set -- $(.venv/bin/python scripts/v3_opus_usage.py)
   local spend="$1" billed="$2"
-  if awk "BEGIN{exit !($spend >= $OPUS_BUDGET_USD)}"; then
+  if awk -v spend="$spend" -v limit="$OPUS_BUDGET_USD" 'BEGIN{exit !(spend+0 >= limit+0)}'; then
     echo "$(date '+%F %T') Opus budget stop: \$$spend >= \$$OPUS_BUDGET_USD (billed tokens $billed)" >&2
     return 1
   fi
@@ -63,6 +87,8 @@ opus_budget_ok() {
   fi
   return 0
 }
+
+hold_h200
 
 for REP in $REPLICATES; do
   for TRACK in $LANGS; do
@@ -83,36 +109,41 @@ for REP in $REPLICATES; do
       fi
       trial_release() { v3_trial_release "$TRIAL"; }
       trap trial_release RETURN
-      if [[ "$QUEUE" == gpu ]] && ! ssh -O check -o "ControlPath=$HOME/.ssh/kab-%r@%h:%p" \
-        sqcheng@orcd-login.mit.edu 2>/dev/null; then
-        echo "$(date '+%F %T') ORCD ControlMaster is gone; rerun ssh-check, then this queue" >&2
-        exit 1
-      fi
-      if ! opus_budget_ok; then
-        exit 2
-      fi
-      if "$KAB" interrupted --trial "$TRIAL" >/dev/null 2>&1; then
-        echo "$(date '+%F %T') continue $TRIAL"
-        "$KAB" continue --trial "$TRIAL" >>"$LOG" 2>&1
-        echo "$(date '+%F %T') exit=$? $TRIAL"
-        builtin continue
-      fi
-      START_ARGS=(--study "$STUDY")
-      if ((${#ORCD_ARGS[@]} > 0)); then
-        START_ARGS+=("${ORCD_ARGS[@]}")
-      fi
-      if ! opus_budget_ok; then
-        exit 2
-      fi
-      echo "$(date '+%F %T') start $TRIAL baseline=$BASELINE"
-      "$KAB" start \
-        "${START_ARGS[@]}" \
-        --model "$MODEL" \
-        --language "$TRACK" \
-        --replicate "$REP" \
-        --baseline "$BASELINE" >"$LOG" 2>&1
-      rc=$?
-      echo "$(date '+%F %T') exit=$rc $TRIAL"
+      while true; do
+        if grep -q "\"trial_id\": *\"$TRIAL\"" results/trials.jsonl 2>/dev/null; then
+          echo "$(date '+%F %T') recorded $TRIAL"
+          break
+        fi
+        wait_for_orcd
+        if ! opus_budget_ok; then
+          exit 2
+        fi
+        if "$KAB" interrupted --trial "$TRIAL" >/dev/null 2>&1; then
+          echo "$(date '+%F %T') continue $TRIAL"
+          "$KAB" continue --trial "$TRIAL" >>"$LOG" 2>&1
+          rc=$?
+        else
+          START_ARGS=(--study "$STUDY")
+          if ((${#ORCD_ARGS[@]} > 0)); then
+            START_ARGS+=("${ORCD_ARGS[@]}")
+          fi
+          echo "$(date '+%F %T') start $TRIAL baseline=$BASELINE"
+          "$KAB" start \
+            "${START_ARGS[@]}" \
+            --model "$MODEL" \
+            --language "$TRACK" \
+            --replicate "$REP" \
+            --baseline "$BASELINE" >"$LOG" 2>&1
+          rc=$?
+        fi
+        echo "$(date '+%F %T') exit=$rc $TRIAL"
+        if grep -q "\"trial_id\": *\"$TRIAL\"" results/trials.jsonl 2>/dev/null; then
+          echo "$(date '+%F %T') recorded $TRIAL"
+          break
+        fi
+        echo "$(date '+%F %T') $TRIAL not recorded; retrying in 20s" >&2
+        sleep 20
+      done
     done
   done
 done

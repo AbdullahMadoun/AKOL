@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 import shlex
 import sqlite3
 import subprocess
@@ -119,6 +120,21 @@ def _evaluation_for_agent_feedback(evaluation: dict[str, Any]) -> dict[str, Any]
             if key in env
         }
     return slim
+
+
+def _load_result_json(text: str) -> dict[str, Any]:
+    """Read an evaluator result. C++ prints non-finite errors as ``inf`` and ``nan``."""
+
+    def spell_nonfinite(match: re.Match[str]) -> str:
+        sign = match.group(2)
+        word = {"inf": "Infinity", "nan": "NaN"}[match.group(3)]
+        return f"{match.group(1)}{sign}{word}"
+
+    text = re.sub(r"(?<=[:\[,])(\s*)(-?)(inf|nan)\b", spell_nonfinite, text)
+    data = json.loads(text, parse_constant=lambda value: float(value))
+    if not isinstance(data, dict):
+        raise ValueError("evaluation result must be a JSON object")
+    return data
 
 
 class TrialGraph:
@@ -533,9 +549,14 @@ class TrialGraph:
         if disk.is_file():
             from .config import load_orcd
 
-            held = load_orcd(disk).salloc_job_id.strip()
-            if held:
-                orcd = orcd.model_copy(update={"salloc_job_id": held})
+            # A continued trial keeps the ORCD config from when it started.
+            # The hold id and scratch path are operational and must follow the file.
+            current = load_orcd(disk)
+            updates = {
+                "salloc_job_id": current.salloc_job_id.strip(),
+                "scratch_root": current.scratch_root,
+            }
+            orcd = orcd.model_copy(update=updates)
         with trace_span(
             "evaluate_h200",
             inputs={
@@ -572,7 +593,7 @@ class TrialGraph:
             include_content=study.trace_content,
             run_type="tool",
         ) as span:
-            data = json.loads(path.read_text(encoding="utf-8"))
+            data = _load_result_json(path.read_text(encoding="utf-8"))
             result = EvaluationResult.model_validate(data)
             if result.candidate_id != state["candidate_id"]:
                 raise ValueError(

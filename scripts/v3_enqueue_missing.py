@@ -96,7 +96,11 @@ def main() -> None:
         default=ROOT / "logs" / "v3-pending-trials.txt",
     )
     args = parser.parse_args()
-    models = [part.strip() for part in args.models.split(",") if part.strip()]
+    models = [
+        part.strip()
+        for part in re.split(r"[\s,]+", args.models.strip())
+        if part.strip()
+    ]
     done = finished_trial_ids()
     active = active_trial_ids()
     slice_name = None if args.slice == "all" else args.slice

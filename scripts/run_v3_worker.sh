@@ -8,14 +8,13 @@ source "$ROOT/scripts/v3_trial_claim.sh"
 
 WORKER_ID="${1:-0}"
 QUEUE_FILE="${KAB_QUEUE_FILE:-logs/v3-pending-trials.txt}"
-PENDING_LOCK="$ROOT/logs/v3-pending-trials.lock"
 KAB=.venv/bin/kernel-agent-bench
 BASELINE="${KAB_BASELINE:?set KAB_BASELINE}"
 STUDY=config/study.yaml
 ORCD=config/orcd.yaml
 OPUS_BUDGET_USD="${KAB_OPUS_BUDGET_USD:-200}"
 OPUS_MAX_TOKENS="${KAB_OPUS_MAX_TOKENS:-35000000}"
-STUDY_ID=gray-scott-notebook-v3"
+STUDY_ID=gray-scott-notebook-v3
 
 set -a
 # shellcheck disable=SC1091
@@ -28,7 +27,7 @@ opus_budget_ok() {
   # shellcheck disable=SC2046
   set -- $(.venv/bin/python scripts/v3_opus_usage.py)
   local spend="$1" billed="$2"
-  if awk "BEGIN{exit !($spend >= $OPUS_BUDGET_USD)}"; then
+  if awk -v spend="$spend" -v limit="$OPUS_BUDGET_USD" 'BEGIN{exit !(spend+0 >= limit+0)}'; then
     echo "$(date '+%F %T') worker-$WORKER_ID Opus budget stop: \$$spend" >&2
     return 1
   fi
@@ -49,13 +48,10 @@ parse_trial() {
 }
 
 pop_trial() {
-  exec 8>"$PENDING_LOCK"
-  flock 8
-  [[ -s "$QUEUE_FILE" ]] || return 1
   local trial
-  trial=$(head -n1 "$QUEUE_FILE")
-  tail -n +2 "$QUEUE_FILE" >"$QUEUE_FILE.tmp" && mv "$QUEUE_FILE.tmp" "$QUEUE_FILE"
-  flock -u 8
+  if ! trial=$(.venv/bin/python scripts/v3_queue_pop.py "$QUEUE_FILE"); then
+    return 1
+  fi
   printf '%s' "$trial"
 }
 
@@ -92,13 +88,16 @@ run_one() {
       sqcheng@orcd-login.mit.edu 2>/dev/null; then
       echo "$(date '+%F %T') worker-$WORKER_ID SSH down; re-queue $trial" >&2
       echo "$trial" >>"$QUEUE_FILE"
-      exit 1
+      return 1
     fi
     orcd_args=(--orcd "$ORCD")
   fi
   echo "$(date '+%F %T') worker-$WORKER_ID run $trial"
+  local rc=0
+  set +e
   if "$KAB" interrupted --trial "$trial" >/dev/null 2>&1; then
     "$KAB" continue --trial "$trial" >>"$log" 2>&1
+    rc=$?
   else
     "$KAB" start \
       --study "$STUDY" \
@@ -107,8 +106,10 @@ run_one() {
       --language "$TRACK" \
       --replicate "$REP" \
       --baseline "$BASELINE" >>"$log" 2>&1
+    rc=$?
   fi
-  echo "$(date '+%F %T') worker-$WORKER_ID exit=$? $trial"
+  set -e
+  echo "$(date '+%F %T') worker-$WORKER_ID exit=$rc $trial"
 }
 
 echo "$(date '+%F %T') worker-$WORKER_ID started"

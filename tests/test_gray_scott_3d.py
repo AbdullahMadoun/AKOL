@@ -248,6 +248,8 @@ def test_remote_commands_use_the_3d_evaluators() -> None:
     assert "evaluate_3d.py" in triton and "evaluate_candidate.py" not in triton
     cpp = _remote_3d_command(manifest("cpp"), "KernelAgentBench", [])
     assert "evaluate_opencl_3d.cpp" in cpp and "-ffp-contract=off" in cpp
+    assert cpp.index("json_finite") < cpp.index("g++")
+    assert "refusing to compile: score.hpp still streams bare inf" in cpp
     rust = _remote_3d_command(manifest("rust-gpu"), "KernelAgentBench", ["--language", "rust-gpu"])
     assert "--features cuda" in rust and " eval " in rust
     local = julia_3d_command(PROJECT, 4)

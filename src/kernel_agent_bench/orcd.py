@@ -478,7 +478,17 @@ def _remote_3d_command(manifest: CandidateManifest, relative_project: str, evalu
     rel = relative_project
     if is_julia_language(manifest.language):
         return (
-            "julia "
+            "python3 - <<'PY'\n"
+            "from pathlib import Path\n"
+            "path = Path('julia/evaluate_3d.jl')\n"
+            "text = path.read_text()\n"
+            "old = 'JSON3.pretty(handle, result)'\n"
+            "new = 'JSON3.pretty(handle, result; allow_inf=true)'\n"
+            "if old not in text:\n"
+            "    raise SystemExit('evaluate_3d.jl JSON writer changed')\n"
+            "path.write_text(text.replace(old, new, 1))\n"
+            "PY\n"
+            "julia --heap-size-hint=6G "
             + shlex.quote(f"--project={rel}/julia")
             + " "
             + shlex.quote(f"{rel}/julia/evaluate_3d.jl")
@@ -490,7 +500,41 @@ def _remote_3d_command(manifest: CandidateManifest, relative_project: str, evalu
     if manifest.language == "cpp":
         binary = f"{rel}/.build/evaluate_opencl_3d"
         source = f"{rel}/cpp/evaluate_opencl_3d.cpp"
+        # The pinned checkout streams infinity as `inf`, which is not JSON.
+        # Rewrite that writer before compiling, and do not compile if it is still raw.
         return (
+            "python3 - <<'PY'\n"
+            "from pathlib import Path\n"
+            "path = Path('cpp/gray_scott_3d/score.hpp')\n"
+            "text = path.read_text()\n"
+            "if '<< judgment.max_abs' in text or '<< judgment.relative' in text:\n"
+            "    if 'json_finite' not in text:\n"
+            "        helper = (\n"
+            "            'inline std::string json_finite(double value) {\\n'\n"
+            "            '    if (std::isnan(value)) return \"NaN\";\\n'\n"
+            "            '    if (std::isinf(value)) return std::signbit(value) ? std::string(\"-Infinity\") : std::string(\"Infinity\");\\n'\n"
+            "            '    std::ostringstream formatted;\\n'\n"
+            "            '    formatted << std::setprecision(17) << value;\\n'\n"
+            "            '    return formatted.str();\\n'\n"
+            "            '}\\n\\n'\n"
+            "        )\n"
+            "        needle = 'struct Judgment {'\n"
+            "        if needle not in text:\n"
+            "            raise SystemExit('score.hpp has no Judgment struct')\n"
+            "        text = text.replace(needle, helper + needle, 1)\n"
+            "    text = text.replace('<< judgment.max_abs', '<< json_finite(judgment.max_abs)')\n"
+            "    text = text.replace('<< judgment.relative', '<< json_finite(judgment.relative)')\n"
+            "    text = text.replace(\n"
+            "        '<< baseline_median / candidate_median',\n"
+            "        '<< json_finite(baseline_median / candidate_median)',\n"
+            "    )\n"
+            "    path.write_text(text)\n"
+            "text = path.read_text()\n"
+            "if '<< judgment.max_abs' in text or '<< judgment.relative' in text:\n"
+            "    raise SystemExit('refusing to compile: score.hpp still streams bare inf')\n"
+            "if 'json_finite' not in text and 'write_json_number' not in text:\n"
+            "    raise SystemExit('refusing to compile: score.hpp has no JSON number writer')\n"
+            "PY\n"
             f'mkdir -p "$(dirname {binary})"\n'
             "COMPILE_STARTED=$(date +%s%N)\n"
             f"g++ -O3 -std=c++17 -pthread -ffp-contract=off -I{rel}/cpp {source} -o {binary} "
@@ -598,6 +642,25 @@ def render_slurm(
             + f"julia --project={shlex.quote(julia_project)} "
             + "-e 'using Pkg; Pkg.instantiate()'"
         )
+        # module load cuda puts the toolkit on LD_LIBRARY_PATH. CUDA.jl then
+        # loads nvJitLink from that path, and cuModuleLoadDataEx reports
+        # KernelException while linking the candidate. That is the loader,
+        # not the candidate. Drop the toolkit path so CUDA.jl uses its artifacts.
+        if julia_backend_for_language(manifest.language) in {"cuda", "ka"}:
+            setup += """
+_kab_ld=""
+IFS=':'
+for _kab_part in ${LD_LIBRARY_PATH:-}; do
+  case "$_kab_part" in
+    *cuda*|*CUDA*) ;;
+    "") ;;
+    *) _kab_ld="${_kab_ld:+$_kab_ld:}$_kab_part" ;;
+  esac
+done
+unset IFS
+export LD_LIBRARY_PATH="$_kab_ld"
+unset CUDA_HOME
+"""
     elif manifest.language == "cpp":
         setup = setup + ("\n" if setup else "") + "module load gcc"
     elif manifest.language == "python-triton":
@@ -689,14 +752,33 @@ def render_slurm(
 {directives}
 
 set -euo pipefail
+# The held allocation is 8GB. Julia's default malloc arenas exceed that and Slurm kills the step.
+export MALLOC_ARENA_MAX=2
+export GLIBC_TUNABLES=glibc.malloc.arena_max=2
+export OPENBLAS_NUM_THREADS={manifest.evaluation.cpu_threads or 1}
+export OMP_NUM_THREADS={manifest.evaluation.cpu_threads or 1}
+export JULIA_NUM_THREADS={manifest.evaluation.cpu_threads or 1}
 
 REPOSITORY={shlex.quote(repository.as_posix())}
 PATCH={shlex.quote(_normalize_abs(Path(patch)).as_posix())}
-WORKTREE={shlex.quote(_normalize_abs(scratch).as_posix())}/${{SLURM_JOB_ID}}-{shlex.quote(manifest.candidate_id)}
+WORKTREE_NAME=${{SLURM_JOB_ID}}-{shlex.quote(manifest.candidate_id)}
+WORKTREE={shlex.quote(_normalize_abs(scratch).as_posix())}/$WORKTREE_NAME
 RESULT={shlex.quote(_normalize_abs(result).as_posix())}
 METADATA={shlex.quote(_normalize_abs(metadata_path).as_posix())}
 
-mkdir -p "$(dirname "$RESULT")" "$(dirname "$WORKTREE")"
+mkdir -p "$(dirname "$RESULT")"
+# /orcd/scratch/orcd/007 is an autofs key. mkdir -p tries to create that
+# component and exits "File exists" when this node cannot open the mount.
+# That happens before the candidate runs, so it is not an evaluation result.
+if ! mkdir -p "$(dirname "$WORKTREE")" 2>/tmp/kab-mkdir.err; then
+  if [ ! -d /scratch ] || [ ! -w /scratch ]; then
+    cat /tmp/kab-mkdir.err >&2
+    exit 1
+  fi
+  WORKTREE="/scratch/$(id -un)/kernel-agent-bench/$WORKTREE_NAME"
+  mkdir -p "$(dirname "$WORKTREE")"
+fi
+rm -f /tmp/kab-mkdir.err
 cleanup() {{
   git -C "$REPOSITORY" worktree remove --force "$WORKTREE" >/dev/null 2>&1 || true
 }}

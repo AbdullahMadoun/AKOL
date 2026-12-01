@@ -30,7 +30,7 @@ update, the ghost rule, or the step semantics is not.
 Do not weaken tests, special-case benchmark sizes, cache expected outputs, or
 use the network. Do not add a size cutoff that drops back to a serial loop.
 
-Only edit `python/gray_scott_3d/gpu/candidate.py`. Preserve `prepare_candidate`, `run_candidate`, and `candidate_fields`.
+Only edit `stencil3d/optimized/python/gpu/candidate.py`. Preserve `prepare_candidate`, `run_candidate`, and `candidate_fields`.
 The baseline tile is 8x8x8. Pass model parameters in a tensor of the field dtype; a Python float becomes Float32 inside Triton. Arrays are shaped (nz, ny, nx). Keep the two launches: do not update U and V in the same kernel that reads them.
 
 This is the current benchmarking status of the parallel algorithms:

@@ -30,7 +30,7 @@ update, the ghost rule, or the step semantics is not.
 Do not weaken tests, special-case benchmark sizes, cache expected outputs, or
 use the network. Do not add a size cutoff that drops back to a serial loop.
 
-Only edit `rust/gray_scott_3d/src/gpu_candidate.rs`. Preserve `run`, `run_f32`, and both precisions of the two `launch_unchecked` kernels. CubeCL is pinned at 0.11.4.
+Only edit `stencil3d/optimized/rust/gpu_candidate.rs`. Preserve `run`, `run_f32`, and both precisions of the two `launch_unchecked` kernels. CubeCL is pinned at 0.11.4.
 The baseline cube is 8x8x8. `ABSOLUTE_POS_X` is not a CUDA builtin; the thread id is `CUBE_POS * CUBE_DIM + UNIT_POS`. The public test runs this same kernel on the CubeCL CPU runtime. The H200 evaluator launches it with `--features cuda`. Do not replace it with a second CUDA C kernel or a serial loop.
 
 This is the current benchmarking status of the parallel algorithms:

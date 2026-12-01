@@ -10,7 +10,16 @@ from pathlib import Path
 
 from .schemas import CandidateManifest, EvaluationConfig, ensure_relative_paths
 
-TRIAL_INPUT_PATHS = ("kernels", "julia", "cpp", "python", "rust", "prompts")
+TRIAL_INPUT_PATHS = (
+    "kernels",
+    "julia",
+    "cpp",
+    "python",
+    "rust",
+    "prompts",
+    "stencil2d",
+    "stencil3d",
+)
 
 
 def _git(repo: Path, *args: str, check: bool = True) -> subprocess.CompletedProcess[str]:

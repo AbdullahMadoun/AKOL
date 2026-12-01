@@ -30,7 +30,7 @@ update, the ghost rule, or the step semantics is not.
 Do not weaken tests, special-case benchmark sizes, cache expected outputs, or
 use the network. Do not add a size cutoff that drops back to a serial loop.
 
-Only edit `kernels/gray_scott_3d/cpu/candidate.jl`. Preserve `prepare_candidate`, `run_candidate!`, and `candidate_fields`.
+Only edit `stencil3d/optimized/julia/cpu/candidate.jl`. Preserve `prepare_candidate`, `run_candidate!`, and `candidate_fields`.
 Use Julia threads (`Threads.@threads`, `Threads.@spawn`, or Polyester `@batch`), called iteratively. The evaluator starts Julia with 4 threads. Do not move the candidate onto CUDA.jl.
 
 This is the current benchmarking status of the parallel algorithms:

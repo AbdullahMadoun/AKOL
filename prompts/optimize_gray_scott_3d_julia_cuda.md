@@ -30,7 +30,7 @@ update, the ghost rule, or the step semantics is not.
 Do not weaken tests, special-case benchmark sizes, cache expected outputs, or
 use the network. Do not add a size cutoff that drops back to a serial loop.
 
-Only edit `kernels/gray_scott_3d/cuda/candidate.jl`. Preserve `prepare_candidate`, `run_candidate!`, and `candidate_fields`.
+Only edit `stencil3d/optimized/julia/cuda/candidate.jl`. Preserve `prepare_candidate`, `run_candidate!`, and `candidate_fields`.
 The baseline launches two kernels per step with threads (8, 8, 8). 8*8*8 = 512, under the 1024-thread block limit. Keep the candidate on CUDA.jl.
 
 This is the current benchmarking status of the parallel algorithms:

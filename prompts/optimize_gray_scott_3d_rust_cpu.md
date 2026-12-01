@@ -30,7 +30,7 @@ update, the ghost rule, or the step semantics is not.
 Do not weaken tests, special-case benchmark sizes, cache expected outputs, or
 use the network. Do not add a size cutoff that drops back to a serial loop.
 
-Only edit `rust/gray_scott_3d/src/candidate.rs`. Preserve `run` and `run_slice`. Float32 calls `run_slice`.
+Only edit `stencil3d/optimized/rust/candidate.rs`. Preserve `run` and `run_slice`. Float32 calls `run_slice`.
 The baseline uses Rayon with 4 threads. Do not enable fast-math and do not move the candidate onto the GPU.
 
 This is the current benchmarking status of the parallel algorithms:

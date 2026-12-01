@@ -1,7 +1,7 @@
 # 3D Gray-Scott study.
 
 # The baseline is a lift of the two-pass SC25 notebook kernel to a 7-point
-# stencil (kernels/gray_scott_3d/UPSTREAM.md). It is the timing denominator and
+# stencil (stencil3d/base/julia/UPSTREAM.md). It is the timing denominator and
 # the correctness oracle. This file does not start trials.
 study_id: gray-scott-3d-v1
 task_version: gray-scott-3d-v1
@@ -35,10 +35,11 @@ languages:
     kernel_family: gray_scott_3d
     requires_gpu: false
     evaluate_locally: true
-    editable_paths: [kernels/gray_scott_3d/cpu/candidate.jl]
+    editable_paths: [stencil3d/optimized/julia/cpu/candidate.jl]
     workspace_paths:
-      - kernels/gray_scott_3d/notebook.jl
-      - kernels/gray_scott_3d/cpu
+      - stencil3d/base/julia/notebook.jl
+      - stencil3d/base/julia/cpu
+      - stencil3d/optimized/julia/cpu
       - julia
       - prompts/optimize_gray_scott_3d_julia_cpu.md
     public_test_command: julia --threads=4 --project=julia julia/test/runtests_3d.jl cpu
@@ -61,10 +62,11 @@ languages:
     kernel_family: gray_scott_3d
     requires_gpu: true
     evaluate_locally: false
-    editable_paths: [kernels/gray_scott_3d/cuda/candidate.jl]
+    editable_paths: [stencil3d/optimized/julia/cuda/candidate.jl]
     workspace_paths:
-      - kernels/gray_scott_3d/notebook.jl
-      - kernels/gray_scott_3d/cuda
+      - stencil3d/base/julia/notebook.jl
+      - stencil3d/base/julia/cuda
+      - stencil3d/optimized/julia/cuda
       - julia
       - prompts/optimize_gray_scott_3d_julia_cuda.md
     public_test_command: julia --project=julia julia/test/runtests_3d.jl cuda
@@ -74,11 +76,12 @@ languages:
     kernel_family: gray_scott_3d
     requires_gpu: true
     evaluate_locally: false
-    editable_paths: [kernels/gray_scott_3d/ka/candidate.jl]
+    editable_paths: [stencil3d/optimized/julia/ka/candidate.jl]
     workspace_paths:
-      - kernels/gray_scott_3d/notebook.jl
-      - kernels/gray_scott_3d/ka
-      - kernels/gray_scott_3d/cpu/baseline.jl
+      - stencil3d/base/julia/notebook.jl
+      - stencil3d/base/julia/ka
+      - stencil3d/base/julia/cpu/baseline.jl
+      - stencil3d/optimized/julia/ka
       - julia
       - prompts/optimize_gray_scott_3d_julia_ka.md
     public_test_command: julia --threads=4 --project=julia julia/test/runtests_3d.jl ka
@@ -88,10 +91,11 @@ languages:
     kernel_family: gray_scott_3d
     requires_gpu: false
     evaluate_locally: true
-    editable_paths: [cpp/gray_scott_3d/cpu/candidate.hpp]
+    editable_paths: [stencil3d/optimized/cpp/cpu/candidate.hpp]
     workspace_paths:
-      - cpp/gray_scott_3d/notebook.hpp
-      - cpp/gray_scott_3d/cpu
+      - stencil3d/base/cpp/notebook.hpp
+      - stencil3d/base/cpp/cpu
+      - stencil3d/optimized/cpp/cpu
       - cpp/gray_scott_3d/score.hpp
       - cpp/evaluate_cpu_3d.cpp
       - cpp/test
@@ -105,10 +109,12 @@ languages:
     requires_gpu: true
     evaluate_locally: false
     editable_paths:
-      - cpp/gray_scott_3d/candidate_kernel.cl
-      - cpp/gray_scott_3d/candidate_opencl.hpp
+      - stencil3d/optimized/cpp/candidate_kernel.cl
+      - stencil3d/optimized/cpp/candidate_opencl.hpp
     workspace_paths:
-      - cpp/gray_scott_3d
+      - stencil3d/base/cpp
+      - stencil3d/optimized/cpp
+      - cpp/gray_scott_3d/score.hpp
       - cpp/evaluate_opencl_3d.cpp
       - cpp/test
       - prompts/optimize_gray_scott_3d_cpp.md
@@ -119,10 +125,12 @@ languages:
     kernel_family: gray_scott_3d
     requires_gpu: false
     evaluate_locally: true
-    editable_paths: [python/gray_scott_3d/cpu/candidate.py]
+    editable_paths: [stencil3d/optimized/python/cpu/candidate.py]
     workspace_paths:
       - python/__init__.py
-      - python/gray_scott_3d
+      - python/gray_scott_3d/__init__.py
+      - stencil3d/base/python
+      - stencil3d/optimized/python/cpu
       - python/evaluate_3d.py
       - python/tests
       - prompts/optimize_gray_scott_3d_python_cpu.md
@@ -134,10 +142,12 @@ languages:
     kernel_family: gray_scott_3d
     requires_gpu: true
     evaluate_locally: false
-    editable_paths: [python/gray_scott_3d/gpu/candidate.py]
+    editable_paths: [stencil3d/optimized/python/gpu/candidate.py]
     workspace_paths:
       - python/__init__.py
-      - python/gray_scott_3d
+      - python/gray_scott_3d/__init__.py
+      - stencil3d/base/python
+      - stencil3d/optimized/python/gpu
       - python/evaluate_3d.py
       - python/requirements-gpu.txt
       - python/tests
@@ -149,9 +159,14 @@ languages:
     kernel_family: gray_scott_3d
     requires_gpu: false
     evaluate_locally: true
-    editable_paths: [rust/gray_scott_3d/src/candidate.rs]
+    editable_paths: [stencil3d/optimized/rust/candidate.rs]
     workspace_paths:
-      - rust/gray_scott_3d
+      - rust/gray_scott_3d/Cargo.toml
+      - rust/gray_scott_3d/src/lib.rs
+      - rust/gray_scott_3d/src/main.rs
+      - rust/gray_scott_3d/tests
+      - stencil3d/base/rust
+      - stencil3d/optimized/rust
       - prompts/optimize_gray_scott_3d_rust_cpu.md
     public_test_command: cargo test --manifest-path rust/gray_scott_3d/Cargo.toml --test correctness
     prompt_path: prompts/optimize_gray_scott_3d_rust_cpu.md
@@ -161,9 +176,14 @@ languages:
     kernel_family: gray_scott_3d
     requires_gpu: true
     evaluate_locally: false
-    editable_paths: [rust/gray_scott_3d/src/gpu_candidate.rs]
+    editable_paths: [stencil3d/optimized/rust/gpu_candidate.rs]
     workspace_paths:
-      - rust/gray_scott_3d
+      - rust/gray_scott_3d/Cargo.toml
+      - rust/gray_scott_3d/src/lib.rs
+      - rust/gray_scott_3d/src/main.rs
+      - rust/gray_scott_3d/tests
+      - stencil3d/base/rust
+      - stencil3d/optimized/rust
       - prompts/optimize_gray_scott_3d_rust_gpu.md
     public_test_command: cargo test --manifest-path rust/gray_scott_3d/Cargo.toml --features cpu --test correctness cubecl
     prompt_path: prompts/optimize_gray_scott_3d_rust_gpu.md

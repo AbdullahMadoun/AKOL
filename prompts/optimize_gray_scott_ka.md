@@ -8,7 +8,7 @@ a two-pass update that computes DU and DV from the current U and V, then adds
 DU*dt and DV*dt, with D_u=0.16, D_v=0.08, F=0.035, k=0.06, dt=1, dx=1. Your
 candidate starts as an exact copy of that baseline.
 
-Only edit `kernels/gray_scott/ka/candidate.jl`. Preserve `prepare_candidate`,
+Only edit `stencil2d/optimized/julia/ka/candidate.jl`. Preserve `prepare_candidate`,
 `run_candidate!`, and `candidate_fields`. You may change the `@kernel`s, launch
 parameters, workgroup size, memory layout, and the host timestep loop inside
 that file. Do not weaken tests, special-case benchmark dimensions, cache expected

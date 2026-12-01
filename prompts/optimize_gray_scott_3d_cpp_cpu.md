@@ -30,7 +30,7 @@ update, the ghost rule, or the step semantics is not.
 Do not weaken tests, special-case benchmark sizes, cache expected outputs, or
 use the network. Do not add a size cutoff that drops back to a serial loop.
 
-Only edit `cpp/gray_scott_3d/cpu/candidate.hpp`. Preserve `run` and `run_buffer`. Float32 calls `run_buffer`.
+Only edit `stencil3d/optimized/cpp/cpu/candidate.hpp`. Preserve `run` and `run_buffer`. Float32 calls `run_buffer`.
 The evaluator compiles with `-ffp-contract=off` and a persistent pool of 4 threads (`threads_for`, the same contract as `Threads.@threads`). Do not turn contraction back on and do not move the candidate to OpenCL.
 
 This is the current benchmarking status of the parallel algorithms:

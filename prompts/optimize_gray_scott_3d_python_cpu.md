@@ -30,7 +30,7 @@ update, the ghost rule, or the step semantics is not.
 Do not weaken tests, special-case benchmark sizes, cache expected outputs, or
 use the network. Do not add a size cutoff that drops back to a serial loop.
 
-Only edit `python/gray_scott_3d/cpu/candidate.py`. Preserve `prepare_candidate`, `run_candidate`, and `candidate_fields`.
+Only edit `stencil3d/optimized/python/cpu/candidate.py`. Preserve `prepare_candidate`, `run_candidate`, and `candidate_fields`.
 The parallel baseline is Numba (`@njit` and `prange`) with `fastmath` left off, using 4 threads. Arrays are shaped (nz, ny, nx) so x is contiguous. This track is Python on the CPU; do not move it to Triton or to a serial pure-Python loop.
 
 This is the current benchmarking status of the parallel algorithms:

@@ -7,8 +7,8 @@ a two-pass update that computes DU and DV from the current U and V, then adds
 DU*dt and DV*dt, with D_u=0.16, D_v=0.08, F=0.035, k=0.06, dt=1, dx=1. Your
 candidate starts as an exact copy of that baseline.
 
-Only edit `cpp/gray_scott/candidate.hpp` (host code) and
-`cpp/gray_scott/candidate_kernel.cl` (kernels). Preserve the
+Only edit `stencil2d/optimized/cpp/candidate.hpp` (host code) and
+`stencil2d/optimized/cpp/candidate_kernel.cl` (kernels). Preserve the
 `gray_scott_opencl_candidate` namespace with `State`, `prepare`, `run`,
 `fields`, and `release`. You may change kernels, work-group sizes, launch
 structure, buffers, and the host timestep loop. Do not weaken tests, special-case benchmark dimensions, cache expected

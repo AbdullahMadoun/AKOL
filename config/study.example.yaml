@@ -26,7 +26,7 @@ models:
     newest: true
 
 # Every track starts from the most rudimentary parallel version of the SC25
-# notebook (kernels/gray_scott/UPSTREAM.md). That baseline is both the timing
+# notebook (stencil2d/base/julia/UPSTREAM.md). That baseline is both the timing
 # denominator and the correctness oracle: a candidate passes when it reproduces
 # the baseline's Float64 fields within atol/rtol.
 languages:
@@ -35,10 +35,11 @@ languages:
     requires_gpu: false
     evaluate_locally: true
     editable_paths:
-      - kernels/gray_scott/cpu/candidate.jl
+      - stencil2d/optimized/julia/cpu/candidate.jl
     workspace_paths:
-      - kernels/gray_scott/notebook.jl
-      - kernels/gray_scott/cpu
+      - stencil2d/base/julia/notebook.jl
+      - stencil2d/base/julia/cpu
+      - stencil2d/optimized/julia/cpu
       - julia
       - prompts/optimize_gray_scott_cpu.md
     public_test_command: julia --threads=4 --project=julia julia/test/runtests.jl cpu
@@ -60,10 +61,11 @@ languages:
     requires_gpu: true
     evaluate_locally: false
     editable_paths:
-      - kernels/gray_scott/cuda/candidate.jl
+      - stencil2d/optimized/julia/cuda/candidate.jl
     workspace_paths:
-      - kernels/gray_scott/notebook.jl
-      - kernels/gray_scott/cuda
+      - stencil2d/base/julia/notebook.jl
+      - stencil2d/base/julia/cuda
+      - stencil2d/optimized/julia/cuda
       - julia
       - prompts/optimize_gray_scott_cuda.md
     public_test_command: julia --project=julia julia/test/runtests.jl cuda
@@ -73,11 +75,12 @@ languages:
     requires_gpu: true
     evaluate_locally: false
     editable_paths:
-      - kernels/gray_scott/ka/candidate.jl
+      - stencil2d/optimized/julia/ka/candidate.jl
     workspace_paths:
-      - kernels/gray_scott/notebook.jl
-      - kernels/gray_scott/ka
-      - kernels/gray_scott/cpu/baseline.jl
+      - stencil2d/base/julia/notebook.jl
+      - stencil2d/base/julia/ka
+      - stencil2d/base/julia/cpu/baseline.jl
+      - stencil2d/optimized/julia/ka
       - julia
       - prompts/optimize_gray_scott_ka.md
     public_test_command: julia --threads=4 --project=julia julia/test/runtests.jl ka
@@ -87,10 +90,11 @@ languages:
     requires_gpu: false
     evaluate_locally: true
     editable_paths:
-      - cpp/gray_scott/cpu/candidate.hpp
+      - stencil2d/optimized/cpp/cpu/candidate.hpp
     workspace_paths:
-      - cpp/gray_scott/notebook.hpp
-      - cpp/gray_scott/cpu
+      - stencil2d/base/cpp/notebook.hpp
+      - stencil2d/base/cpp/cpu
+      - stencil2d/optimized/cpp/cpu
       - cpp/eval_common.hpp
       - cpp/evaluate_cpu.cpp
       - cpp/test
@@ -114,10 +118,11 @@ languages:
     requires_gpu: true
     evaluate_locally: false
     editable_paths:
-      - cpp/gray_scott/candidate.hpp
-      - cpp/gray_scott/candidate_kernel.cl
+      - stencil2d/optimized/cpp/candidate.hpp
+      - stencil2d/optimized/cpp/candidate_kernel.cl
     workspace_paths:
-      - cpp/gray_scott
+      - stencil2d/base/cpp
+      - stencil2d/optimized/cpp
       - cpp/eval_common.hpp
       - cpp/evaluate_candidate.cpp
       - cpp/test
@@ -129,12 +134,13 @@ languages:
     requires_gpu: false
     evaluate_locally: true
     editable_paths:
-      - python/gray_scott/cpu/candidate.py
+      - stencil2d/optimized/python/cpu/candidate.py
     workspace_paths:
       - python/__init__.py
       - python/gray_scott/__init__.py
-      - python/gray_scott/notebook.py
-      - python/gray_scott/cpu
+      - stencil2d/base/python/notebook.py
+      - stencil2d/base/python/cpu
+      - stencil2d/optimized/python/cpu
       - python/evaluate_candidate.py
       - python/tests
       - prompts/optimize_gray_scott_python_cpu.md
@@ -157,12 +163,13 @@ languages:
     requires_gpu: true
     evaluate_locally: false
     editable_paths:
-      - python/gray_scott/gpu/candidate.py
+      - stencil2d/optimized/python/gpu/candidate.py
     workspace_paths:
       - python/__init__.py
       - python/gray_scott/__init__.py
-      - python/gray_scott/notebook.py
-      - python/gray_scott/gpu
+      - stencil2d/base/python/notebook.py
+      - stencil2d/base/python/gpu
+      - stencil2d/optimized/python/gpu
       - python/evaluate_candidate.py
       - python/requirements-gpu.txt
       - python/tests

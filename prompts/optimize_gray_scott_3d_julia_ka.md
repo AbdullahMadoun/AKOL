@@ -30,7 +30,7 @@ update, the ghost rule, or the step semantics is not.
 Do not weaken tests, special-case benchmark sizes, cache expected outputs, or
 use the network. Do not add a size cutoff that drops back to a serial loop.
 
-Only edit `kernels/gray_scott_3d/ka/candidate.jl`. Preserve `prepare_candidate`, `run_candidate!`, and `candidate_fields`.
+Only edit `stencil3d/optimized/julia/ka/candidate.jl`. Preserve `prepare_candidate`, `run_candidate!`, and `candidate_fields`.
 The baseline workgroup is (8, 8, 8). Stay portable: no CUDA-only intrinsics. The scored backend is `CUDABackend()`.
 
 This is the current benchmarking status of the parallel algorithms:

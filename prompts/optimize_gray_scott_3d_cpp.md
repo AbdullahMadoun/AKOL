@@ -30,7 +30,7 @@ update, the ghost rule, or the step semantics is not.
 Do not weaken tests, special-case benchmark sizes, cache expected outputs, or
 use the network. Do not add a size cutoff that drops back to a serial loop.
 
-Only edit `cpp/gray_scott_3d/candidate_kernel.cl` and `cpp/gray_scott_3d/candidate_opencl.hpp`. Preserve `run`, `run_float`, and the kernel names `calculate_gs` and `update_gs`. Float32 builds the same file with `-DGS_FLOAT`; keep the `gs_real` typedef.
+Only edit `stencil3d/optimized/cpp/candidate_kernel.cl` and `stencil3d/optimized/cpp/candidate_opencl.hpp`. Preserve `run`, `run_float`, and the kernel names `calculate_gs` and `update_gs`. Float32 builds the same file with `-DGS_FLOAT`; keep the `gs_real` typedef.
 The baseline launches both kernels with work-group (8, 8, 8) and a global size rounded up to that multiple. The device must support `cl_khr_fp64`. Do not switch this track to CUDA C.
 
 This is the current benchmarking status of the parallel algorithms:

@@ -1,0 +1,42 @@
+{
+  "task": "p1t-grayscott2d",
+  "track": "cpu-cpp",
+  "role": "textbook",
+  "pair": "pair1-coupled-grid",
+  "model_requested": "anthropic/claude-haiku-5-5",
+  "model_returned": "claude-haiku-5-5",
+  "usage": {
+    "input": 3238,
+    "output": 4077,
+    "cache_read": 0,
+    "cache_write": 0
+  },
+  "cost_usd": 0.0023623000000000003,
+  "when": "2026-12-03T22:35:39",
+  "parsed": true,
+  "correct": false,
+  "simulated": false,
+  "speedup": null,
+  "sol_fraction": null,
+  "score": 1.0,
+  "result": {
+    "backend": "local-cpu",
+    "simulated": false,
+    "plan": {
+      "seed": 8684099568135927224,
+      "repetitions": 5,
+      "timed_sizes": {
+        "nx": 533,
+        "ny": 510,
+        "steps": 48,
+        "variant": 0
+      }
+    },
+    "built": false,
+    "build_log": "against 'const double *'\n  491 | inline _LIBCPP_HIDE_FROM_ABI _LIBCPP_CONSTEXPR_SINCE_CXX20 void swap(array<_Tp, _Size>& __x, array<_Tp, _Size>& __y)\n      |                                                                 ^\n/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__split_buffer:479:1: note: candidate template ignored: could not match '__split_buffer<_Tp, _Allocator>' against 'const double *'\n  479 | swap(__split_buffer<_Tp, _Allocator>& __x, __split_buffer<_Tp, _Allocator>& __y) _NOEXCEPT_(_NOEXCEPT_(__x.swap(__y))) {\n      | ^\n/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/deque:2594:35: note: candidate template ignored: could not match 'deque<_Tp, _Allocator>' against 'const double *'\n 2594 | inline _LIBCPP_HIDE_FROM_ABI void swap(deque<_Tp, _Allocator>& __x, deque<_Tp, _Allocator>& __y)\n      |                                   ^\n/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__functional/function.h:821:35: note: candidate template ignored: could not match 'function<_Rp (_ArgTypes...)>' against 'const double *'\n  821 | inline _LIBCPP_HIDE_FROM_ABI void swap(function<_Rp(_ArgTypes...)>& __x, function<_Rp(_ArgTypes...)>& __y) _NOEXCEPT {\n      |                                   ^\n/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__hash_table:2101:1: note: candidate template ignored: could not match '__hash_table<_Tp, _Hash, _Equal, _Alloc>' against 'const double *'\n 2101 | swap(__hash_table<_Tp, _Hash, _Equal, _Alloc>& __x, __hash_table<_Tp, _Hash, _Equal, _Alloc>& __y)\n      | ^\n/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/unordered_map:697:1: note: candidate template ignored: could not match '__unordered_map_hasher<_Key, _Cp, _Hash, _Pred, __b>' against 'const double *'\n  697 | swap(__unordered_map_hasher<_Key, _Cp, _Hash, _Pred, __b>& __x,\n      | ^\n/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/unordered_map:785:1: note: candidate template ignored: could not match '__unordered_map_equal<_Key, _Cp, _Pred, _Hash, __b>' against 'const double *'\n  785 | swap(__unordered_map_equal<_Key, _Cp, _Pred, _Hash, __b>& __x, __unordered_map_equal<_Key, _Cp, _Pred, _Hash, __b>& __y)\n      | ^\n/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/unordered_map:1706:1: note: candidate template ignored: could not match 'unordered_map<_Key, _Tp, _Hash, _Pred, _Alloc>' against 'const double *'\n 1706 | swap(unordered_map<_Key, _Tp, _Hash, _Pred, _Alloc>& __x, unordered_map<_Key, _Tp, _Hash, _Pred, _Alloc>& __y)\n      | ^\n/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/unordered_map:2402:1: note: candidate template ignored: could not match 'unordered_multimap<_Key, _Tp, _Hash, _Pred, _Alloc>' against 'const double *'\n 2402 | swap(unordered_multimap<_Key, _Tp, _Hash, _Pred, _Alloc>& __x, unordered_multimap<_Key, _Tp, _Hash, _Pred, _Alloc>& __y)\n      | ^\n/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__vector/swap.h:23:1: note: candidate template ignored: could not match 'vector<_Tp, _Allocator>' against 'const double *'\n   23 | swap(vector<_Tp, _Allocator>& __x, vector<_Tp, _Allocator>& __y) _NOEXCEPT_(_NOEXCEPT_(__x.swap(__y))) {\n      | ^\n/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/queue:510:35: note: candidate template ignored: could not match 'queue<_Tp, _Container>' against 'const double *'\n  510 | inline _LIBCPP_HIDE_FROM_ABI void swap(queue<_Tp, _Container>& __x, queue<_Tp, _Container>& __y)\n      |                                   ^\n/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/queue:959:1: note: candidate template ignored: could not match 'priority_queue<_Tp, _Container, _Compare>' against 'const double *'\n  959 | swap(priority_queue<_Tp, _Container, _Compare>& __x, priority_queue<_Tp, _Container, _Compare>& __y)\n      | ^\n/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/stack:370:35: note: candidate template ignored: could not match 'stack<_Tp, _Container>' against 'const double *'\n  370 | inline _LIBCPP_HIDE_FROM_ABI void swap(stack<_Tp, _Container>& __x, stack<_Tp, _Container>& __y)\n      |                                   ^\n/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/sstream:692:1: note: candidate template ignored: could not match 'basic_stringbuf<_CharT, _Traits, _Allocator>' against 'const double *'\n  692 | swap(basic_stringbuf<_CharT, _Traits, _Allocator>& __x, basic_stringbuf<_CharT, _Traits, _Allocator>& __y)\n      | ^\n/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/sstream:996:1: note: candidate template ignored: could not match 'basic_istringstream<_CharT, _Traits, _Allocator>' against 'const double *'\n  996 | swap(basic_istringstream<_CharT, _Traits, _Allocator>& __x, basic_istringstream<_CharT, _Traits, _Allocator>& __y) {\n      | ^\n/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/sstream:1134:1: note: candidate template ignored: could not match 'basic_ostringstream<_CharT, _Traits, _Allocator>' against 'const double *'\n 1134 | swap(basic_ostringstream<_CharT, _Traits, _Allocator>& __x, basic_ostringstream<_CharT, _Traits, _Allocator>& __y) {\n      | ^\n/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/sstream:1274:1: note: candidate template ignored: could not match 'basic_stringstream<_CharT, _Traits, _Allocator>' against 'const double *'\n 1274 | swap(basic_stringstream<_CharT, _Traits, _Allocator>& __x, basic_stringstream<_CharT, _Traits, _Allocator>& __y) {\n      | ^\n/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/forward_list:1582:1: note: candidate template ignored: could not match 'forward_list<_Tp, _Alloc>' against 'const double *'\n 1582 | swap(forward_list<_Tp, _Alloc>& __x, forward_list<_Tp, _Alloc>& __y) _NOEXCEPT_(_NOEXCEPT_(__x.swap(__y))) {\n      | ^\n2 errors generated.\n",
+    "build_seconds": 0.8653953330067452,
+    "correct": false,
+    "queue_seconds": 5.3041992941871285e-05
+  },
+  "dir": "p1t-grayscott2d-cpu-cpp-anthropic_claude-haiku-5-5-20261203-223539"
+}

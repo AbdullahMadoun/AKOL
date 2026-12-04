@@ -1,0 +1,224 @@
+{
+  "task": "p3t-lorenz",
+  "track": "cpu-cpp",
+  "role": "textbook",
+  "pair": "pair3-ensemble",
+  "model_requested": "anthropic/claude-opus-5-5",
+  "model_returned": "claude-opus-5-5",
+  "usage": {
+    "input": 3585,
+    "output": 3164,
+    "cache_read": 0,
+    "cache_write": 0
+  },
+  "cost_usd": 0.07762,
+  "when": "2026-12-03T22:50:31",
+  "parsed": true,
+  "correct": true,
+  "simulated": false,
+  "speedup": 3.206709397544119,
+  "sol_fraction": 0.15448180516781726,
+  "score": 3.206709397544119,
+  "result": {
+    "backend": "local-cpu",
+    "simulated": false,
+    "plan": {
+      "seed": 8678713821653975154,
+      "repetitions": 5,
+      "timed_sizes": {
+        "N": 56043,
+        "steps": 162,
+        "variant": 0
+      }
+    },
+    "built": true,
+    "build_log": "",
+    "build_seconds": 4.027528750011697,
+    "hidden": [
+      {
+        "sizes": {
+          "N": 123,
+          "steps": 13,
+          "variant": 2
+        },
+        "passed": true,
+        "error": null
+      },
+      {
+        "sizes": {
+          "N": 220,
+          "steps": 9,
+          "variant": 4
+        },
+        "passed": true,
+        "error": null
+      },
+      {
+        "sizes": {
+          "N": 136,
+          "steps": 52,
+          "variant": 5
+        },
+        "passed": true,
+        "error": null
+      },
+      {
+        "sizes": {
+          "N": 208,
+          "steps": 52,
+          "variant": 6
+        },
+        "passed": true,
+        "error": null
+      },
+      {
+        "sizes": {
+          "N": 194,
+          "steps": 28,
+          "variant": 6
+        },
+        "passed": true,
+        "error": null
+      },
+      {
+        "sizes": {
+          "N": 10,
+          "steps": 31,
+          "variant": 1
+        },
+        "passed": true,
+        "error": null
+      },
+      {
+        "sizes": {
+          "N": 5459,
+          "steps": 31,
+          "variant": 3
+        },
+        "passed": true,
+        "error": null
+      }
+    ],
+    "timed": {
+      "sizes": {
+        "N": 56043,
+        "steps": 162,
+        "variant": 0
+      },
+      "variables": {
+        "N": 56043.0,
+        "steps": 162.0,
+        "variant": 0.0
+      },
+      "reps": [
+        {
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline_seconds": 0.036111271489062347,
+          "baseline_raw_seconds": 0.03612483400502242,
+          "baseline_ok": true,
+          "baseline_idle_cpu_seconds": 0.0,
+          "candidate_seconds": 0.009597270473022945,
+          "candidate_raw_seconds": 0.00961083298898302,
+          "candidate_ok": true,
+          "candidate_idle_cpu_seconds": 0.0
+        },
+        {
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate_seconds": 0.018571312495623715,
+          "candidate_raw_seconds": 0.01858487501158379,
+          "candidate_ok": true,
+          "candidate_idle_cpu_seconds": 0.0,
+          "baseline_seconds": 0.03620635445986409,
+          "baseline_raw_seconds": 0.03621991697582416,
+          "baseline_ok": true,
+          "baseline_idle_cpu_seconds": 0.0
+        },
+        {
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline_seconds": 0.03655047946085688,
+          "baseline_raw_seconds": 0.03656404197681695,
+          "baseline_ok": true,
+          "baseline_idle_cpu_seconds": 0.0,
+          "candidate_seconds": 0.011290812471997924,
+          "candidate_raw_seconds": 0.011304374987957999,
+          "candidate_ok": true,
+          "candidate_idle_cpu_seconds": 0.0
+        },
+        {
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate_seconds": 0.028157020467915572,
+          "candidate_raw_seconds": 0.028170582983875647,
+          "candidate_ok": true,
+          "candidate_idle_cpu_seconds": 0.0,
+          "baseline_seconds": 0.035382146495976485,
+          "baseline_raw_seconds": 0.03539570901193656,
+          "baseline_ok": true,
+          "baseline_idle_cpu_seconds": 0.0
+        },
+        {
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline_seconds": 0.03858747948834207,
+          "baseline_raw_seconds": 0.038601042004302144,
+          "baseline_ok": true,
+          "baseline_idle_cpu_seconds": 0.0,
+          "candidate_seconds": 0.009487187475315295,
+          "candidate_raw_seconds": 0.00950074999127537,
+          "candidate_ok": true,
+          "candidate_idle_cpu_seconds": 0.0
+        }
+      ],
+      "error": null,
+      "overhead_seconds": {
+        "baseline": 1.3562515960074961e-05,
+        "candidate": 1.420799526385963e-05
+      },
+      "overhead": {
+        "baseline": {
+          "mean": 1.5043849998619407e-05,
+          "sd": 5.7915815245994995e-06,
+          "median": 1.3562515960074961e-05
+        },
+        "candidate": {
+          "mean": 1.543124672025442e-05,
+          "sd": 2.9051046625845977e-06,
+          "median": 1.420799526385963e-05
+        },
+        "subtracted": 1.3562515960074961e-05,
+        "source": "baseline child"
+      }
+    },
+    "correct": true,
+    "baseline_seconds": 0.03620635445986409,
+    "candidate_seconds": 0.011290812471997924,
+    "speedup": 3.206709397544119,
+    "sol_seconds": 0.0017442250924855445,
+    "sol_reference": {
+      "seconds": 0.0017442250924855445,
+      "flops_seconds": 0.0017442250924855445,
+      "bytes_seconds": 2.3420525541257345e-05
+    },
+    "sol_fraction": 0.15448180516781726,
+    "work": {
+      "flops": 644662629.0,
+      "bytes": 3138416.0
+    },
+    "flags": [],
+    "queue_seconds": 3.9315409589908086
+  },
+  "dir": "p3t-lorenz-cpu-cpp-anthropic_claude-opus-5-5-20261203-225031"
+}

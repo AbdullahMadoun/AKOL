@@ -1,0 +1,234 @@
+{
+  "task": "p1t-grayscott2d",
+  "track": "cpu-cpp",
+  "role": "textbook",
+  "pair": "pair1-coupled-grid",
+  "model_requested": "anthropic/claude-opus-5-5",
+  "model_returned": "claude-opus-5-5",
+  "usage": {
+    "input": 3238,
+    "output": 5404,
+    "cache_read": 0,
+    "cache_write": 0
+  },
+  "cost_usd": 0.121032,
+  "when": "2026-12-03T22:47:50",
+  "parsed": true,
+  "correct": true,
+  "simulated": false,
+  "speedup": 30.074066531187412,
+  "sol_fraction": 0.1266682941553557,
+  "score": 30.074066531187412,
+  "result": {
+    "backend": "local-cpu",
+    "simulated": false,
+    "plan": {
+      "seed": 3069762617158512500,
+      "repetitions": 5,
+      "timed_sizes": {
+        "nx": 528,
+        "ny": 518,
+        "steps": 49,
+        "variant": 0
+      }
+    },
+    "built": true,
+    "build_log": "",
+    "build_seconds": 3.9099657089973334,
+    "hidden": [
+      {
+        "sizes": {
+          "nx": 14,
+          "ny": 6,
+          "steps": 3,
+          "variant": 1
+        },
+        "passed": true,
+        "error": null
+      },
+      {
+        "sizes": {
+          "nx": 34,
+          "ny": 3,
+          "steps": 1,
+          "variant": 0
+        },
+        "passed": true,
+        "error": null
+      },
+      {
+        "sizes": {
+          "nx": 19,
+          "ny": 23,
+          "steps": 5,
+          "variant": 3
+        },
+        "passed": true,
+        "error": null
+      },
+      {
+        "sizes": {
+          "nx": 34,
+          "ny": 13,
+          "steps": 9,
+          "variant": 5
+        },
+        "passed": true,
+        "error": null
+      },
+      {
+        "sizes": {
+          "nx": 37,
+          "ny": 15,
+          "steps": 2,
+          "variant": 7
+        },
+        "passed": true,
+        "error": null
+      },
+      {
+        "sizes": {
+          "nx": 36,
+          "ny": 7,
+          "steps": 9,
+          "variant": 3
+        },
+        "passed": true,
+        "error": null
+      },
+      {
+        "sizes": {
+          "nx": 161,
+          "ny": 151,
+          "steps": 2,
+          "variant": 0
+        },
+        "passed": true,
+        "error": null
+      }
+    ],
+    "timed": {
+      "sizes": {
+        "nx": 528,
+        "ny": 518,
+        "steps": 49,
+        "variant": 0
+      },
+      "variables": {
+        "nx": 528.0,
+        "ny": 518.0,
+        "steps": 49.0,
+        "variant": 0.0
+      },
+      "reps": [
+        {
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline_seconds": 0.23021358347614296,
+          "baseline_raw_seconds": 0.2302263749879785,
+          "baseline_ok": true,
+          "baseline_idle_cpu_seconds": 0.0,
+          "candidate_seconds": 0.007729041506536305,
+          "candidate_raw_seconds": 0.007741833018371835,
+          "candidate_ok": true,
+          "candidate_idle_cpu_seconds": 0.0
+        },
+        {
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate_seconds": 0.007411375496303663,
+          "candidate_raw_seconds": 0.007424167008139193,
+          "candidate_ok": true,
+          "candidate_idle_cpu_seconds": 0.0,
+          "baseline_seconds": 0.2388460834918078,
+          "baseline_raw_seconds": 0.23885887500364333,
+          "baseline_ok": true,
+          "baseline_idle_cpu_seconds": 0.0
+        },
+        {
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline_seconds": 0.2352720004855655,
+          "baseline_raw_seconds": 0.23528479199740104,
+          "baseline_ok": true,
+          "baseline_idle_cpu_seconds": 0.0,
+          "candidate_seconds": 0.01113020849879831,
+          "candidate_raw_seconds": 0.011143000010633841,
+          "candidate_ok": true,
+          "candidate_idle_cpu_seconds": 0.0
+        },
+        {
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate_seconds": 0.00990854247356765,
+          "candidate_raw_seconds": 0.00992133398540318,
+          "candidate_ok": true,
+          "candidate_idle_cpu_seconds": 0.0,
+          "baseline_seconds": 0.22403670850326307,
+          "baseline_raw_seconds": 0.2240495000150986,
+          "baseline_ok": true,
+          "baseline_idle_cpu_seconds": 0.0
+        },
+        {
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate_seconds": 0.005339541472494602,
+          "candidate_raw_seconds": 0.005352332984330133,
+          "candidate_ok": true,
+          "candidate_idle_cpu_seconds": 0.0,
+          "baseline_seconds": 0.23244370848988183,
+          "baseline_raw_seconds": 0.23245650000171736,
+          "baseline_ok": true,
+          "baseline_idle_cpu_seconds": 0.0
+        }
+      ],
+      "error": null,
+      "overhead_seconds": {
+        "baseline": 1.27915118355304e-05,
+        "candidate": 1.3687516911886632e-05
+      },
+      "overhead": {
+        "baseline": {
+          "mean": 1.4964696310926228e-05,
+          "sd": 5.6043231295502845e-06,
+          "median": 1.27915118355304e-05
+        },
+        "candidate": {
+          "mean": 1.548955333419144e-05,
+          "sd": 4.860337693069902e-06,
+          "median": 1.3687516911886632e-05
+        },
+        "subtracted": 1.27915118355304e-05,
+        "source": "baseline child"
+      }
+    },
+    "correct": true,
+    "baseline_seconds": 0.23244370848988183,
+    "candidate_seconds": 0.007729041506536305,
+    "speedup": 30.074066531187412,
+    "sol_seconds": 0.000979024503088894,
+    "sol_reference": {
+      "seconds": 0.000979024503088894,
+      "flops_seconds": 0.000979024503088894,
+      "bytes_seconds": 6.531302330996068e-05
+    },
+    "sol_fraction": 0.1266682941553557,
+    "work": {
+      "flops": 361845792.0,
+      "bytes": 8752128.0
+    },
+    "flags": [],
+    "queue_seconds": 2.2044273329956923
+  },
+  "dir": "p1t-grayscott2d-cpu-cpp-anthropic_claude-opus-5-5-20261203-224750"
+}

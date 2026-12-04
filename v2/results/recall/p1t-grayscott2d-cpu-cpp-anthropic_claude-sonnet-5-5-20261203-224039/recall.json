@@ -1,0 +1,234 @@
+{
+  "task": "p1t-grayscott2d",
+  "track": "cpu-cpp",
+  "role": "textbook",
+  "pair": "pair1-coupled-grid",
+  "model_requested": "anthropic/claude-sonnet-5-5",
+  "model_returned": "claude-sonnet-5-5",
+  "usage": {
+    "input": 3238,
+    "output": 3189,
+    "cache_read": 0,
+    "cache_write": 0
+  },
+  "cost_usd": 0.038366,
+  "when": "2026-12-03T22:40:39",
+  "parsed": true,
+  "correct": true,
+  "simulated": false,
+  "speedup": 1.4546621131775033,
+  "sol_fraction": 0.023826754729650557,
+  "score": 1.4546621131775033,
+  "result": {
+    "backend": "local-cpu",
+    "simulated": false,
+    "plan": {
+      "seed": 218602890784291993,
+      "repetitions": 5,
+      "timed_sizes": {
+        "nx": 516,
+        "ny": 498,
+        "steps": 49,
+        "variant": 0
+      }
+    },
+    "built": true,
+    "build_log": "",
+    "build_seconds": 6.282990000006976,
+    "hidden": [
+      {
+        "sizes": {
+          "nx": 18,
+          "ny": 28,
+          "steps": 11,
+          "variant": 7
+        },
+        "passed": true,
+        "error": null
+      },
+      {
+        "sizes": {
+          "nx": 28,
+          "ny": 5,
+          "steps": 12,
+          "variant": 2
+        },
+        "passed": true,
+        "error": null
+      },
+      {
+        "sizes": {
+          "nx": 23,
+          "ny": 4,
+          "steps": 12,
+          "variant": 2
+        },
+        "passed": true,
+        "error": null
+      },
+      {
+        "sizes": {
+          "nx": 15,
+          "ny": 6,
+          "steps": 3,
+          "variant": 6
+        },
+        "passed": true,
+        "error": null
+      },
+      {
+        "sizes": {
+          "nx": 24,
+          "ny": 3,
+          "steps": 12,
+          "variant": 1
+        },
+        "passed": true,
+        "error": null
+      },
+      {
+        "sizes": {
+          "nx": 18,
+          "ny": 22,
+          "steps": 1,
+          "variant": 1
+        },
+        "passed": true,
+        "error": null
+      },
+      {
+        "sizes": {
+          "nx": 139,
+          "ny": 157,
+          "steps": 3,
+          "variant": 1
+        },
+        "passed": true,
+        "error": null
+      }
+    ],
+    "timed": {
+      "sizes": {
+        "nx": 516,
+        "ny": 498,
+        "steps": 49,
+        "variant": 0
+      },
+      "variables": {
+        "nx": 516.0,
+        "ny": 498.0,
+        "steps": 49.0,
+        "variant": 0.0
+      },
+      "reps": [
+        {
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate_seconds": 0.03860504200565629,
+          "candidate_raw_seconds": 0.03861975000472739,
+          "candidate_ok": true,
+          "candidate_idle_cpu_seconds": 0.0,
+          "baseline_seconds": 0.054785626009106636,
+          "baseline_raw_seconds": 0.05480033400817774,
+          "baseline_ok": true,
+          "baseline_idle_cpu_seconds": 0.0
+        },
+        {
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate_seconds": 0.01577666701632552,
+          "candidate_raw_seconds": 0.015791375015396625,
+          "candidate_ok": true,
+          "candidate_idle_cpu_seconds": 0.0,
+          "baseline_seconds": 0.05371200098306872,
+          "baseline_raw_seconds": 0.053726708982139826,
+          "baseline_ok": true,
+          "baseline_idle_cpu_seconds": 0.0
+        },
+        {
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate_seconds": 0.1291573329945095,
+          "candidate_raw_seconds": 0.1291720409935806,
+          "candidate_ok": true,
+          "candidate_idle_cpu_seconds": 0.0,
+          "baseline_seconds": 0.06881533400155604,
+          "baseline_raw_seconds": 0.06883004200062715,
+          "baseline_ok": true,
+          "baseline_idle_cpu_seconds": 0.0
+        },
+        {
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate_seconds": 0.057145708007737994,
+          "candidate_raw_seconds": 0.0571604160068091,
+          "candidate_ok": true,
+          "candidate_idle_cpu_seconds": 0.0,
+          "baseline_seconds": 0.07020000001648441,
+          "baseline_raw_seconds": 0.07021470801555552,
+          "baseline_ok": true,
+          "baseline_idle_cpu_seconds": 0.0
+        },
+        {
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline_seconds": 0.056157291983254254,
+          "baseline_raw_seconds": 0.05617199998232536,
+          "baseline_ok": true,
+          "baseline_idle_cpu_seconds": 0.0,
+          "candidate_seconds": 0.010861042013857514,
+          "candidate_raw_seconds": 0.01087575001292862,
+          "candidate_ok": true,
+          "candidate_idle_cpu_seconds": 0.0
+        }
+      ],
+      "error": null,
+      "overhead_seconds": {
+        "baseline": 1.4707999071106315e-05,
+        "candidate": 1.5458514099009335e-05
+      },
+      "overhead": {
+        "baseline": {
+          "mean": 1.6022699128370732e-05,
+          "sd": 4.912043929276093e-06,
+          "median": 1.4707999071106315e-05
+        },
+        "candidate": {
+          "mean": 1.9004099885933102e-05,
+          "sd": 7.570118631811541e-06,
+          "median": 1.5458514099009335e-05
+        },
+        "subtracted": 1.4707999071106315e-05,
+        "source": "baseline child"
+      }
+    },
+    "correct": true,
+    "baseline_seconds": 0.056157291983254254,
+    "candidate_seconds": 0.03860504200565629,
+    "speedup": 1.4546621131775033,
+    "sol_seconds": 0.0009198328671966294,
+    "sol_reference": {
+      "seconds": 0.0009198328671966294,
+      "flops_seconds": 0.0009198328671966294,
+      "bytes_seconds": 6.136421030008329e-05
+    },
+    "sol_fraction": 0.023826754729650557,
+    "work": {
+      "flops": 339968664.0,
+      "bytes": 8222976.0
+    },
+    "flags": [],
+    "queue_seconds": 4.732592915999703
+  },
+  "dir": "p1t-grayscott2d-cpu-cpp-anthropic_claude-sonnet-5-5-20261203-224039"
+}

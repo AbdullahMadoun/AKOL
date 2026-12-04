@@ -1,0 +1,117 @@
+## Old task versions (v2-next/trials/screen-cpu)
+task        model      rep steps  cost  sub ok  geomean  min   regimes
+p5-mpspmv   haiku-5-5    1    26  0.05    3  3  5.29    3.39  6.71 5.86 5.87 3.39
+p5-mpspmv   haiku-5-5    2    34  0.07    3  3  3.17    2.10  3.68 3.58 3.65 2.10
+p5-mpspmv   haiku-5-5    3    36  0.09    3  3  4.22    1.92  5.29 5.67 5.49 1.92
+p5-mpspmv   opus-5-5     1    40  2.19    2  2  6.52    3.94  9.74 6.79 6.93 3.94
+p5-mpspmv   opus-5-5     2    35  1.92    2  2  7.16    3.12  11.33 9.15 8.14 3.12
+p5-mpspmv   opus-5-5     3    40  2.29    1  1  6.87    3.89  9.29 7.72 8.00 3.89
+p5-mpspmv   sonnet-5-5   1    40  1.27    0  0    -       -   
+p5-mpspmv   sonnet-5-5   2    27  0.73    2  2  6.30    3.20  8.52 8.24 7.02 3.20
+p5-mpspmv   sonnet-5-5   3    40  1.10    4  2  6.78    3.39  8.51 9.30 7.87 3.39
+p6-deposit  haiku-5-5    1    29  0.06    1  1  1.87    1.25  2.66 2.81 1.45 1.71 1.25
+p6-deposit  haiku-5-5    2    34  0.05    1  1  2.94    1.10  3.06 5.07 3.13 4.13 1.10
+p6-deposit  haiku-5-5    3    39  0.07    2  2  2.96    0.91  4.54 7.33 5.84 1.28 0.91
+p6-deposit  opus-5-5     1    40  2.25    4  4  2.56    1.03  2.55 5.52 3.04 2.52 1.03
+p6-deposit  opus-5-5     2    37  3.05    3  3  2.95    1.16  3.35 4.07 3.93 3.59 1.16
+p6-deposit  opus-5-5     3    37  2.84    3  3  3.00    0.90  3.96 5.33 4.26 3.00 0.90
+p6-deposit  sonnet-5-5   1    39  1.16    3  3  3.69    1.59  5.54 4.78 4.92 3.33 1.59
+p6-deposit  sonnet-5-5   2    40  1.22    1  1  1.74    1.14  1.74 2.13 1.57 2.44 1.14
+p6-deposit  sonnet-5-5   3    40  0.90    3  3  3.27    1.03  4.19 3.90 6.31 3.53 1.03
+p7-sptrsv   haiku-5-5    1    35  0.05    4  4  1.09    0.83  0.83 1.23 0.97 1.43
+p7-sptrsv   haiku-5-5    2    30  0.05    2  2  0.99    0.84  1.17 0.98 0.98 0.84
+p7-sptrsv   haiku-5-5    3    20  0.02    1  1  0.75    0.41  0.48 0.41 1.23 1.28
+p7-sptrsv   opus-5-5     1    37  1.62    4  4  1.31    1.13  1.73 1.13 1.27 1.18
+p7-sptrsv   opus-5-5     2    37  1.28    3  3  1.31    1.01  1.02 1.01 2.12 1.33
+p7-sptrsv   opus-5-5     3    36  1.92    4  4  1.12    1.03  1.26 1.03 1.16 1.06
+p7-sptrsv   sonnet-5-5   1    40  0.75    3  3  1.14    0.58  1.53 0.58 1.57 1.20
+p7-sptrsv   sonnet-5-5   2    37  0.69    1  1  1.14    0.99  1.10 1.10 0.99 1.40
+p7-sptrsv   sonnet-5-5   3    39  1.17    2  2  0.95    0.85  1.00 1.00 0.93 0.85
+
+Per task x model (median geomean; failures count as 1.0 = starter):
+p5-mpspmv   haiku-5-5  n=3 median=4.22 values=[5.29, 3.17, 4.22]
+p5-mpspmv   opus-5-5   n=3 median=6.87 values=[6.52, 7.16, 6.87]
+p5-mpspmv   sonnet-5-5 n=3 median=6.30 values=[1.0, 6.3, 6.78]
+p6-deposit  haiku-5-5  n=3 median=2.94 values=[1.87, 2.94, 2.96]
+p6-deposit  opus-5-5   n=3 median=2.95 values=[2.56, 2.95, 3.0]
+p6-deposit  sonnet-5-5 n=3 median=3.27 values=[3.69, 1.74, 3.27]
+p7-sptrsv   haiku-5-5  n=3 median=0.99 values=[1.09, 0.99, 0.75]
+p7-sptrsv   opus-5-5   n=3 median=1.31 values=[1.31, 1.31, 1.12]
+p7-sptrsv   sonnet-5-5 n=3 median=1.14 values=[1.14, 1.14, 0.95]
+
+trials=27 total_cost=$28.87
+
+## Fixed task versions (v2-screen2/trials/screen2-cpu)
+task        model      rep steps  cost  sub ok  geomean  min   regimes
+p5-mpspmv   haiku-5-5    1    37  0.07    2  2  3.30    0.87  5.76 5.48 4.75 3.03 0.87
+p5-mpspmv   haiku-5-5    2    39  0.10    2  2  4.18    1.08  5.74 6.00 5.70 6.04 1.08
+p5-mpspmv   opus-5-5     1    40  2.80    1  1  7.09    3.59  10.97 10.42 10.51 3.59 4.15
+p5-mpspmv   opus-5-5     2    38  2.17    3  3  6.59    2.88  9.69 10.98 11.13 3.65 2.88
+p5-mpspmv   sonnet-5-5   1    25  0.85    2  2  6.09    2.09  9.40 10.67 9.90 4.03 2.09
+p5-mpspmv   sonnet-5-5   2    35  1.45    5  5  8.33    5.78  8.49 11.95 11.62 5.78 5.87
+p6-deposit  haiku-5-5    1    39  0.07    4  4  2.12    1.16  2.66 3.27 2.91 1.45 1.16
+p6-deposit  haiku-5-5    2    35  0.05    2  2  1.96    1.04  2.62 2.61 2.37 1.71 1.04
+p6-deposit  opus-5-5     1    40  2.49    2  2  3.26    1.55  3.42 6.00 3.86 2.99 1.55
+p6-deposit  opus-5-5     2    40  2.31    1  1  2.55    1.50  2.75 3.24 3.00 2.71 1.50
+p6-deposit  sonnet-5-5   1    32  0.82    1  1  2.67    1.04  3.08 3.39 3.14 3.95 1.04
+p6-deposit  sonnet-5-5   2    40  1.73    1  1  2.73    1.04  3.13 5.01 5.29 1.74 1.04
+p7-sptrsv   haiku-5-5    1    29  0.05    1  1  3.49    1.01  6.31 7.26 4.39 2.55 1.01
+p7-sptrsv   haiku-5-5    2    34  0.08    1  1  3.11    1.01  7.66 4.92 4.18 1.85 1.01
+p7-sptrsv   opus-5-5     1    40  1.89    1  1  6.08    3.03  9.59 14.02 6.24 3.03 3.28
+p7-sptrsv   opus-5-5     2    40  2.45    3  3  5.55    2.56  11.44 8.87 7.52 2.56 2.69
+p7-sptrsv   sonnet-5-5   1    31  0.81    2  2  6.79    2.07  9.54 14.45 10.36 4.87 2.07
+p7-sptrsv   sonnet-5-5   2    33  0.64    1  1  5.18    1.93  11.14 12.51 3.21 4.33 1.93
+
+Per task x model (median geomean; failures count as 1.0 = starter):
+p5-mpspmv   haiku-5-5  n=2 median=3.74 values=[3.3, 4.18]
+p5-mpspmv   opus-5-5   n=2 median=6.84 values=[7.09, 6.59]
+p5-mpspmv   sonnet-5-5 n=2 median=7.21 values=[6.09, 8.33]
+p6-deposit  haiku-5-5  n=2 median=2.04 values=[2.12, 1.96]
+p6-deposit  opus-5-5   n=2 median=2.90 values=[3.26, 2.55]
+p6-deposit  sonnet-5-5 n=2 median=2.70 values=[2.67, 2.73]
+p7-sptrsv   haiku-5-5  n=2 median=3.30 values=[3.49, 3.11]
+p7-sptrsv   opus-5-5   n=2 median=5.81 values=[6.08, 5.55]
+p7-sptrsv   sonnet-5-5 n=2 median=5.98 values=[6.79, 5.18]
+
+trials=18 total_cost=$20.83
+
+## P7 closed (v2-screen3/trials/screen3-cpu)
+task        model      rep steps  cost  sub ok  geomean  min   regimes
+p7-sptrsv   haiku-5-5    1    36  0.05    1  1  1.54    0.93  2.43 1.78 0.96 0.93 2.24
+p7-sptrsv   haiku-5-5    2    40  0.08    3  3  1.17    0.88  1.86 1.53 0.99 0.88 0.89
+p7-sptrsv   opus-5-5     1    37  2.33    3  3  2.14    0.95  3.81 2.33 1.42 0.95 3.71
+p7-sptrsv   opus-5-5     2    40  2.17    3  3  1.79    0.89  2.79 2.42 1.06 0.89 2.92
+p7-sptrsv   sonnet-5-5   1    38  0.95    1  1  1.70    0.79  3.14 2.37 0.86 0.79 2.81
+p7-sptrsv   sonnet-5-5   2    40  1.08    0  0    -       -   
+
+Per task x model (median geomean; failures count as 1.0 = starter):
+p7-sptrsv   haiku-5-5  n=2 median=1.36 values=[1.54, 1.17]
+p7-sptrsv   opus-5-5   n=2 median=1.96 values=[2.14, 1.79]
+p7-sptrsv   sonnet-5-5 n=2 median=1.35 values=[1.7, 1.0]
+
+trials=6 total_cost=$6.66
+
+## One-shot recall (no tools; v2-next rows = old task versions, screen2 = fixed versions, screen3 = P7 closed). "speedup" here is the harness score: geomean over regimes floored at 1; parsed=False means no code block could be extracted from the reply (not a wrong kernel).
+v2-next p5-mpspmv haiku-5-5 parsed= True correct= True speedup= 3.4661956862020045
+v2-next p5-mpspmv opus-5-5 parsed= False correct= False speedup= 1.0
+v2-next p5-mpspmv sonnet-5-5 parsed= True correct= True speedup= 4.855960013052179
+v2-next p6-deposit haiku-5-5 parsed= True correct= True speedup= 1.1860766423509566
+v2-next p6-deposit opus-5-5 parsed= False correct= False speedup= 1.0
+v2-next p6-deposit sonnet-5-5 parsed= True correct= True speedup= 1.658434431833871
+v2-next p7-sptrsv haiku-5-5 parsed= True correct= True speedup= 1.132927020179431
+v2-next p7-sptrsv opus-5-5 parsed= True correct= True speedup= 1.2226478973351438
+v2-next p7-sptrsv sonnet-5-5 parsed= True correct= False speedup= 1.0
+v2-screen2 p5-mpspmv haiku-5-5 parsed= True correct= True speedup= 2.6809901697710155
+v2-screen2 p5-mpspmv opus-5-5 parsed= False correct= False speedup= 1.0
+v2-screen2 p5-mpspmv sonnet-5-5 parsed= False correct= False speedup= 1.0
+v2-screen2 p6-deposit haiku-5-5 parsed= True correct= True speedup= 1.0
+v2-screen2 p6-deposit opus-5-5 parsed= False correct= False speedup= 1.0
+v2-screen2 p6-deposit sonnet-5-5 parsed= True correct= True speedup= 1.1280780640512498
+v2-screen2 p7-sptrsv haiku-5-5 parsed= True correct= True speedup= 1.0
+v2-screen2 p7-sptrsv opus-5-5 parsed= False correct= False speedup= 1.0
+v2-screen2 p7-sptrsv sonnet-5-5 parsed= True correct= True speedup= 3.3518272219088248
+v2-screen3 p7-sptrsv haiku-5-5 parsed= True correct= True speedup= 1.0
+v2-screen3 p7-sptrsv opus-5-5 parsed= False correct= False speedup= 1.0
+v2-screen3 p7-sptrsv sonnet-5-5 parsed= True correct= True speedup= 1.2331961311311024
+
+## Expert references (authoring, harness path, loaded machine): old P5 6.66x decay; new P5 5.85x geomean/3.28 min; P6 2.68x/1.41; old P7 ~1.6x; P7 with hole 2.32x/1.49; P7 closed 2.69x/1.75.

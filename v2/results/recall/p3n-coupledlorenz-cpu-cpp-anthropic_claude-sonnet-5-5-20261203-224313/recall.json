@@ -1,0 +1,234 @@
+{
+  "task": "p3n-coupledlorenz",
+  "track": "cpu-cpp",
+  "role": "novel",
+  "pair": "pair3-ensemble",
+  "model_requested": "anthropic/claude-sonnet-5-5",
+  "model_returned": "claude-sonnet-5-5",
+  "usage": {
+    "input": 3787,
+    "output": 6933,
+    "cache_read": 0,
+    "cache_write": 0
+  },
+  "cost_usd": 0.076904,
+  "when": "2026-12-03T22:43:13",
+  "parsed": true,
+  "correct": true,
+  "simulated": false,
+  "speedup": 2.6530379033397953,
+  "sol_fraction": 0.2453473751514772,
+  "score": 2.6530379033397953,
+  "result": {
+    "backend": "local-cpu",
+    "simulated": false,
+    "plan": {
+      "seed": 6009804154901933190,
+      "repetitions": 5,
+      "timed_sizes": {
+        "N": 58648,
+        "steps": 158,
+        "S": 7,
+        "variant": 0
+      }
+    },
+    "built": true,
+    "build_log": "",
+    "build_seconds": 1.942660665983567,
+    "hidden": [
+      {
+        "sizes": {
+          "N": 43,
+          "steps": 58,
+          "S": 24,
+          "variant": 4
+        },
+        "passed": true,
+        "error": null
+      },
+      {
+        "sizes": {
+          "N": 31,
+          "steps": 3,
+          "S": 5,
+          "variant": 6
+        },
+        "passed": true,
+        "error": null
+      },
+      {
+        "sizes": {
+          "N": 199,
+          "steps": 10,
+          "S": 26,
+          "variant": 5
+        },
+        "passed": true,
+        "error": null
+      },
+      {
+        "sizes": {
+          "N": 133,
+          "steps": 24,
+          "S": 1,
+          "variant": 0
+        },
+        "passed": true,
+        "error": null
+      },
+      {
+        "sizes": {
+          "N": 130,
+          "steps": 48,
+          "S": 14,
+          "variant": 6
+        },
+        "passed": true,
+        "error": null
+      },
+      {
+        "sizes": {
+          "N": 97,
+          "steps": 57,
+          "S": 12,
+          "variant": 0
+        },
+        "passed": true,
+        "error": null
+      },
+      {
+        "sizes": {
+          "N": 5659,
+          "steps": 36,
+          "S": 3,
+          "variant": 3
+        },
+        "passed": true,
+        "error": null
+      }
+    ],
+    "timed": {
+      "sizes": {
+        "N": 58648,
+        "steps": 158,
+        "S": 7,
+        "variant": 0
+      },
+      "variables": {
+        "N": 58648.0,
+        "steps": 158.0,
+        "S": 7.0,
+        "variant": 0.0
+      },
+      "reps": [
+        {
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline_seconds": 0.018659083492821082,
+          "baseline_raw_seconds": 0.018678749998798594,
+          "baseline_ok": true,
+          "baseline_idle_cpu_seconds": 0.0,
+          "candidate_seconds": 0.011103916505817324,
+          "candidate_raw_seconds": 0.011123583011794835,
+          "candidate_ok": true,
+          "candidate_idle_cpu_seconds": 0.0
+        },
+        {
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate_seconds": 0.011308250483125448,
+          "candidate_raw_seconds": 0.01132791698910296,
+          "candidate_ok": true,
+          "candidate_idle_cpu_seconds": 0.0,
+          "baseline_seconds": 0.018004166515311226,
+          "baseline_raw_seconds": 0.018023833021288738,
+          "baseline_ok": true,
+          "baseline_idle_cpu_seconds": 0.0
+        },
+        {
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline_seconds": 0.019560958491638303,
+          "baseline_raw_seconds": 0.019580624997615814,
+          "baseline_ok": true,
+          "baseline_idle_cpu_seconds": 0.0,
+          "candidate_seconds": 0.007280916499439627,
+          "candidate_raw_seconds": 0.007300583005417138,
+          "candidate_ok": true,
+          "candidate_idle_cpu_seconds": 0.0
+        },
+        {
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate_seconds": 0.007373041473329067,
+          "candidate_raw_seconds": 0.007392707979306579,
+          "candidate_ok": true,
+          "candidate_idle_cpu_seconds": 0.0,
+          "baseline_seconds": 0.020741375483339652,
+          "baseline_raw_seconds": 0.020761041989317164,
+          "baseline_ok": true,
+          "baseline_idle_cpu_seconds": 0.0
+        },
+        {
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline_seconds": 0.021433375484775752,
+          "baseline_raw_seconds": 0.021453041990753263,
+          "baseline_ok": true,
+          "baseline_idle_cpu_seconds": 0.0,
+          "candidate_seconds": 0.006861958507215604,
+          "candidate_raw_seconds": 0.006881625013193116,
+          "candidate_ok": true,
+          "candidate_idle_cpu_seconds": 0.0
+        }
+      ],
+      "error": null,
+      "overhead_seconds": {
+        "baseline": 1.9666505977511406e-05,
+        "candidate": 1.1083000572398305e-05
+      },
+      "overhead": {
+        "baseline": {
+          "mean": 0.0006516352499602362,
+          "sd": 0.0018236855392254026,
+          "median": 1.9666505977511406e-05
+        },
+        "candidate": {
+          "mean": 1.155420031864196e-05,
+          "sd": 2.7888838377072914e-06,
+          "median": 1.1083000572398305e-05
+        },
+        "subtracted": 1.9666505977511406e-05,
+        "source": "baseline child"
+      }
+    },
+    "correct": true,
+    "baseline_seconds": 0.019560958491638303,
+    "candidate_seconds": 0.007373041473329067,
+    "speedup": 2.6530379033397953,
+    "sol_seconds": 0.0018089563723642668,
+    "sol_reference": {
+      "seconds": 0.0018089563723642668,
+      "flops_seconds": 0.0018089563723642668,
+      "bytes_seconds": 2.450915951009979e-05
+    },
+    "sol_fraction": 0.2453473751514772,
+    "work": {
+      "flops": 668587200.0,
+      "bytes": 3284296.0
+    },
+    "flags": [],
+    "queue_seconds": 5.079200491309166e-05
+  },
+  "dir": "p3n-coupledlorenz-cpu-cpp-anthropic_claude-sonnet-5-5-20261203-224313"
+}

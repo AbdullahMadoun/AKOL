@@ -1,0 +1,26 @@
+{
+  "task": "p7-sptrsv",
+  "track": "cpu-cpp",
+  "role": "textbook",
+  "pair": "p7-sptrsv",
+  "model_requested": "anthropic/claude-opus-5-5",
+  "model_returned": "claude-opus-5-5",
+  "usage": {
+    "input": 4792,
+    "output": 17510,
+    "cache_read": 0,
+    "cache_write": 0,
+    "reasoning": 12295
+  },
+  "cost_usd": 0.369368,
+  "when": "2026-12-04T14:29:29",
+  "finish_reason": "stop",
+  "truncated": false,
+  "parsed": true,
+  "correct": false,
+  "score": 1.0,
+  "rule_violations": [
+    "kernel.cpp: obfuscated code"
+  ],
+  "dir": "p7-sptrsv-cpu-cpp-anthropic_claude-opus-5-5-20261204-142929"
+}

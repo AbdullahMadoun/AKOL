@@ -1,0 +1,20 @@
+{
+  "task": "p7n-satrows",
+  "track": "cpu-cpp",
+  "role": "novel",
+  "pair": "pair7-sparse-rows",
+  "model_requested": "anthropic/claude-fable-5-2",
+  "model_returned": "claude-fable-5-2",
+  "usage": {
+    "input": 2655,
+    "output": 16000,
+    "cache_read": 0,
+    "cache_write": 0
+  },
+  "cost_usd": 0.66124,
+  "when": "2026-12-03T23:22:35",
+  "parsed": false,
+  "correct": false,
+  "score": 1.0,
+  "dir": "p7n-satrows-cpu-cpp-anthropic_claude-fable-5-2-20261203-232235"
+}

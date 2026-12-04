@@ -1,0 +1,21 @@
+{
+  "task": "p5-mpspmv",
+  "track": "cpu-cpp",
+  "role": "novel",
+  "pair": "none",
+  "model_requested": "anthropic/claude-opus-5-5",
+  "model_returned": "claude-opus-5-5",
+  "usage": {
+    "input": 4280,
+    "output": 16000,
+    "cache_read": 0,
+    "cache_write": 0,
+    "reasoning": 16000
+  },
+  "cost_usd": 0.33712,
+  "when": "2026-12-04T02:39:20",
+  "parsed": false,
+  "correct": false,
+  "score": 1.0,
+  "dir": "p5-mpspmv-cpu-cpp-anthropic_claude-opus-5-5-20261204-023920"
+}

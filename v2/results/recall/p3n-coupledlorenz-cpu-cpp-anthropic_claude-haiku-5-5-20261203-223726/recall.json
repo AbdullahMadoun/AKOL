@@ -1,0 +1,234 @@
+{
+  "task": "p3n-coupledlorenz",
+  "track": "cpu-cpp",
+  "role": "novel",
+  "pair": "pair3-ensemble",
+  "model_requested": "anthropic/claude-haiku-5-5",
+  "model_returned": "claude-haiku-5-5",
+  "usage": {
+    "input": 3787,
+    "output": 8459,
+    "cache_read": 0,
+    "cache_write": 0
+  },
+  "cost_usd": 0.0046082,
+  "when": "2026-12-03T22:37:26",
+  "parsed": true,
+  "correct": true,
+  "simulated": false,
+  "speedup": 4.457525381768675,
+  "sol_fraction": 0.41437188549356796,
+  "score": 4.457525381768675,
+  "result": {
+    "backend": "local-cpu",
+    "simulated": false,
+    "plan": {
+      "seed": 1932113024827731249,
+      "repetitions": 5,
+      "timed_sizes": {
+        "N": 60805,
+        "steps": 153,
+        "S": 7,
+        "variant": 0
+      }
+    },
+    "built": true,
+    "build_log": "",
+    "build_seconds": 4.207190334011102,
+    "hidden": [
+      {
+        "sizes": {
+          "N": 207,
+          "steps": 28,
+          "S": 6,
+          "variant": 6
+        },
+        "passed": true,
+        "error": null
+      },
+      {
+        "sizes": {
+          "N": 152,
+          "steps": 30,
+          "S": 10,
+          "variant": 3
+        },
+        "passed": true,
+        "error": null
+      },
+      {
+        "sizes": {
+          "N": 156,
+          "steps": 34,
+          "S": 29,
+          "variant": 4
+        },
+        "passed": true,
+        "error": null
+      },
+      {
+        "sizes": {
+          "N": 267,
+          "steps": 12,
+          "S": 6,
+          "variant": 5
+        },
+        "passed": true,
+        "error": null
+      },
+      {
+        "sizes": {
+          "N": 197,
+          "steps": 59,
+          "S": 11,
+          "variant": 1
+        },
+        "passed": true,
+        "error": null
+      },
+      {
+        "sizes": {
+          "N": 146,
+          "steps": 17,
+          "S": 30,
+          "variant": 4
+        },
+        "passed": true,
+        "error": null
+      },
+      {
+        "sizes": {
+          "N": 5981,
+          "steps": 34,
+          "S": 9,
+          "variant": 0
+        },
+        "passed": true,
+        "error": null
+      }
+    ],
+    "timed": {
+      "sizes": {
+        "N": 60805,
+        "steps": 153,
+        "S": 7,
+        "variant": 0
+      },
+      "variables": {
+        "N": 60805.0,
+        "steps": 153.0,
+        "S": 7.0,
+        "variant": 0.0
+      },
+      "reps": [
+        {
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline_seconds": 0.019536312989657745,
+          "baseline_raw_seconds": 0.019545416987966746,
+          "baseline_ok": true,
+          "baseline_idle_cpu_seconds": 0.0,
+          "candidate_seconds": 0.005082396004581824,
+          "candidate_raw_seconds": 0.005091500002890825,
+          "candidate_ok": true,
+          "candidate_idle_cpu_seconds": 0.0
+        },
+        {
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline_seconds": 0.020639770984416828,
+          "baseline_raw_seconds": 0.02064887498272583,
+          "baseline_ok": true,
+          "baseline_idle_cpu_seconds": 0.0,
+          "candidate_seconds": 0.005124896008055657,
+          "candidate_raw_seconds": 0.0051340000063646585,
+          "candidate_ok": true,
+          "candidate_idle_cpu_seconds": 0.0
+        },
+        {
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline_seconds": 0.019543395988876,
+          "baseline_raw_seconds": 0.019552499987185,
+          "baseline_ok": true,
+          "baseline_idle_cpu_seconds": 0.0,
+          "candidate_seconds": 0.0043827710032928735,
+          "candidate_raw_seconds": 0.004391875001601875,
+          "candidate_ok": true,
+          "candidate_idle_cpu_seconds": 0.0
+        },
+        {
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate_seconds": 0.004215436987578869,
+          "candidate_raw_seconds": 0.00422454098588787,
+          "candidate_ok": true,
+          "candidate_idle_cpu_seconds": 0.0,
+          "baseline_seconds": 0.018392938014585525,
+          "baseline_raw_seconds": 0.018402042012894526,
+          "baseline_ok": true,
+          "baseline_idle_cpu_seconds": 0.0
+        },
+        {
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate_seconds": 0.0041253960225731134,
+          "candidate_raw_seconds": 0.004134500020882115,
+          "candidate_ok": true,
+          "candidate_idle_cpu_seconds": 0.0,
+          "baseline_seconds": 0.01930414600064978,
+          "baseline_raw_seconds": 0.01931324999895878,
+          "baseline_ok": true,
+          "baseline_idle_cpu_seconds": 0.0
+        }
+      ],
+      "error": null,
+      "overhead_seconds": {
+        "baseline": 9.103998309001327e-06,
+        "candidate": 9.542010957375169e-06
+      },
+      "overhead": {
+        "baseline": {
+          "mean": 1.0068797564599663e-05,
+          "sd": 3.377849231366579e-06,
+          "median": 9.103998309001327e-06
+        },
+        "candidate": {
+          "mean": 1.0273000225424766e-05,
+          "sd": 3.128396106936495e-06,
+          "median": 9.542010957375169e-06
+        },
+        "subtracted": 9.103998309001327e-06,
+        "source": "baseline child"
+      }
+    },
+    "correct": true,
+    "baseline_seconds": 0.019536312989657745,
+    "candidate_seconds": 0.0043827710032928735,
+    "speedup": 4.457525381768675,
+    "sol_seconds": 0.0018160970843210046,
+    "sol_reference": {
+      "seconds": 0.0018160970843210046,
+      "flops_seconds": 0.0018160970843210046,
+      "bytes_seconds": 2.541057351040426e-05
+    },
+    "sol_fraction": 0.41437188549356796,
+    "work": {
+      "flops": 671226395.0,
+      "bytes": 3405088.0
+    },
+    "flags": [],
+    "queue_seconds": 6.412502261810005e-05
+  },
+  "dir": "p3n-coupledlorenz-cpu-cpp-anthropic_claude-haiku-5-5-20261203-223726"
+}

@@ -1,0 +1,224 @@
+{
+  "task": "p5t-pairfields",
+  "track": "cpu-cpp",
+  "role": "textbook",
+  "pair": "pair5-all-pairs",
+  "model_requested": "anthropic/claude-opus-5-5",
+  "model_returned": "claude-opus-5-5",
+  "usage": {
+    "input": 3081,
+    "output": 6134,
+    "cache_read": 0,
+    "cache_write": 0
+  },
+  "cost_usd": 0.135004,
+  "when": "2026-12-03T22:52:52",
+  "parsed": true,
+  "correct": true,
+  "simulated": false,
+  "speedup": 8.18007417589192,
+  "sol_fraction": 0.1501872221901899,
+  "score": 8.18007417589192,
+  "result": {
+    "backend": "local-cpu",
+    "simulated": false,
+    "plan": {
+      "seed": 4876301191820985241,
+      "repetitions": 5,
+      "timed_sizes": {
+        "I": 4150,
+        "J": 3069,
+        "variant": 0
+      }
+    },
+    "built": true,
+    "build_log": "",
+    "build_seconds": 9.235194458975457,
+    "hidden": [
+      {
+        "sizes": {
+          "I": 34,
+          "J": 21,
+          "variant": 2
+        },
+        "passed": true,
+        "error": null
+      },
+      {
+        "sizes": {
+          "I": 52,
+          "J": 15,
+          "variant": 0
+        },
+        "passed": true,
+        "error": null
+      },
+      {
+        "sizes": {
+          "I": 57,
+          "J": 27,
+          "variant": 3
+        },
+        "passed": true,
+        "error": null
+      },
+      {
+        "sizes": {
+          "I": 4,
+          "J": 11,
+          "variant": 7
+        },
+        "passed": true,
+        "error": null
+      },
+      {
+        "sizes": {
+          "I": 13,
+          "J": 21,
+          "variant": 1
+        },
+        "passed": true,
+        "error": null
+      },
+      {
+        "sizes": {
+          "I": 55,
+          "J": 46,
+          "variant": 0
+        },
+        "passed": true,
+        "error": null
+      },
+      {
+        "sizes": {
+          "I": 343,
+          "J": 335,
+          "variant": 3
+        },
+        "passed": true,
+        "error": null
+      }
+    ],
+    "timed": {
+      "sizes": {
+        "I": 4150,
+        "J": 3069,
+        "variant": 0
+      },
+      "variables": {
+        "I": 4150.0,
+        "J": 3069.0,
+        "variant": 0.0
+      },
+      "reps": [
+        {
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate_seconds": 0.008718979006516747,
+          "candidate_raw_seconds": 0.00873324999702163,
+          "candidate_ok": true,
+          "candidate_idle_cpu_seconds": 0.0,
+          "baseline_seconds": 0.11359210401133168,
+          "baseline_raw_seconds": 0.11360637500183657,
+          "baseline_ok": true,
+          "baseline_idle_cpu_seconds": 0.0
+        },
+        {
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate_seconds": 0.008885145027306862,
+          "candidate_raw_seconds": 0.008899416017811745,
+          "candidate_ok": true,
+          "candidate_idle_cpu_seconds": 0.0,
+          "baseline_seconds": 0.12962643698847387,
+          "baseline_raw_seconds": 0.12964070797897875,
+          "baseline_ok": true,
+          "baseline_idle_cpu_seconds": 0.0
+        },
+        {
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate_seconds": 0.008131188005791046,
+          "candidate_raw_seconds": 0.008145458996295929,
+          "candidate_ok": true,
+          "candidate_idle_cpu_seconds": 0.0,
+          "baseline_seconds": 0.07132189501135144,
+          "baseline_raw_seconds": 0.07133616600185633,
+          "baseline_ok": true,
+          "baseline_idle_cpu_seconds": 0.0
+        },
+        {
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate_seconds": 0.008149854009388946,
+          "candidate_raw_seconds": 0.00816412499989383,
+          "candidate_ok": true,
+          "candidate_idle_cpu_seconds": 0.0,
+          "baseline_seconds": 0.051357520031160675,
+          "baseline_raw_seconds": 0.05137179102166556,
+          "baseline_ok": true,
+          "baseline_idle_cpu_seconds": 0.0
+        },
+        {
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate_seconds": 0.010746354018920101,
+          "candidate_raw_seconds": 0.010760625009424984,
+          "candidate_ok": true,
+          "candidate_idle_cpu_seconds": 0.0,
+          "baseline_seconds": 0.061653062017285265,
+          "baseline_raw_seconds": 0.06166733300779015,
+          "baseline_ok": true,
+          "baseline_idle_cpu_seconds": 0.0
+        }
+      ],
+      "error": null,
+      "overhead_seconds": {
+        "baseline": 1.427099050488323e-05,
+        "candidate": 1.4333490980789065e-05
+      },
+      "overhead": {
+        "baseline": {
+          "mean": 1.604379649506882e-05,
+          "sd": 7.09112111824724e-06,
+          "median": 1.427099050488323e-05
+        },
+        "candidate": {
+          "mean": 1.8695795733947308e-05,
+          "sd": 1.6610327448646552e-05,
+          "median": 1.4333490980789065e-05
+        },
+        "subtracted": 1.427099050488323e-05,
+        "source": "baseline child"
+      }
+    },
+    "correct": true,
+    "baseline_seconds": 0.07132189501135144,
+    "candidate_seconds": 0.008718979006516747,
+    "speedup": 8.18007417589192,
+    "sol_seconds": 0.0013094792373233319,
+    "sol_reference": {
+      "seconds": 0.0013094792373233319,
+      "flops_seconds": 0.0013094792373233319,
+      "bytes_seconds": 3.1459044139376194e-06
+    },
+    "sol_fraction": 0.1501872221901899,
+    "work": {
+      "flops": 483981300.0,
+      "bytes": 421560.0
+    },
+    "flags": [],
+    "queue_seconds": 6.966700311750174e-05
+  },
+  "dir": "p5t-pairfields-cpu-cpp-anthropic_claude-opus-5-5-20261203-225252"
+}

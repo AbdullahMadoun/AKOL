@@ -1,0 +1,21 @@
+{
+  "task": "p6-deposit",
+  "track": "cpu-cpp",
+  "role": "textbook",
+  "pair": "none",
+  "model_requested": "anthropic/claude-opus-5-5",
+  "model_returned": "claude-opus-5-5",
+  "usage": {
+    "input": 4069,
+    "output": 16000,
+    "cache_read": 0,
+    "cache_write": 0,
+    "reasoning": 16000
+  },
+  "cost_usd": 0.336276,
+  "when": "2026-12-04T06:22:44",
+  "parsed": false,
+  "correct": false,
+  "score": 1.0,
+  "dir": "p6-deposit-cpu-cpp-anthropic_claude-opus-5-5-20261204-062244"
+}

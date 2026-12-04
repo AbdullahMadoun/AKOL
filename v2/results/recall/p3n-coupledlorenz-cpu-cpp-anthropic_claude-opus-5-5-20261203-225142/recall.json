@@ -1,0 +1,234 @@
+{
+  "task": "p3n-coupledlorenz",
+  "track": "cpu-cpp",
+  "role": "novel",
+  "pair": "pair3-ensemble",
+  "model_requested": "anthropic/claude-opus-5-5",
+  "model_returned": "claude-opus-5-5",
+  "usage": {
+    "input": 3787,
+    "output": 5725,
+    "cache_read": 0,
+    "cache_write": 0
+  },
+  "cost_usd": 0.129648,
+  "when": "2026-12-03T22:51:42",
+  "parsed": true,
+  "correct": true,
+  "simulated": false,
+  "speedup": 5.514533058162193,
+  "sol_fraction": 0.3696892039113701,
+  "score": 5.514533058162193,
+  "result": {
+    "backend": "local-cpu",
+    "simulated": false,
+    "plan": {
+      "seed": 1206408367549557140,
+      "repetitions": 5,
+      "timed_sizes": {
+        "N": 59846,
+        "steps": 166,
+        "S": 9,
+        "variant": 0
+      }
+    },
+    "built": true,
+    "build_log": "",
+    "build_seconds": 2.976972417032812,
+    "hidden": [
+      {
+        "sizes": {
+          "N": 88,
+          "steps": 19,
+          "S": 9,
+          "variant": 0
+        },
+        "passed": true,
+        "error": null
+      },
+      {
+        "sizes": {
+          "N": 14,
+          "steps": 25,
+          "S": 11,
+          "variant": 7
+        },
+        "passed": true,
+        "error": null
+      },
+      {
+        "sizes": {
+          "N": 211,
+          "steps": 60,
+          "S": 2,
+          "variant": 1
+        },
+        "passed": true,
+        "error": null
+      },
+      {
+        "sizes": {
+          "N": 127,
+          "steps": 43,
+          "S": 7,
+          "variant": 0
+        },
+        "passed": true,
+        "error": null
+      },
+      {
+        "sizes": {
+          "N": 178,
+          "steps": 12,
+          "S": 7,
+          "variant": 4
+        },
+        "passed": true,
+        "error": null
+      },
+      {
+        "sizes": {
+          "N": 117,
+          "steps": 33,
+          "S": 29,
+          "variant": 2
+        },
+        "passed": true,
+        "error": null
+      },
+      {
+        "sizes": {
+          "N": 3639,
+          "steps": 31,
+          "S": 5,
+          "variant": 2
+        },
+        "passed": true,
+        "error": null
+      }
+    ],
+    "timed": {
+      "sizes": {
+        "N": 59846,
+        "steps": 166,
+        "S": 9,
+        "variant": 0
+      },
+      "variables": {
+        "N": 59846.0,
+        "steps": 166.0,
+        "S": 9.0,
+        "variant": 0.0
+      },
+      "reps": [
+        {
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline_seconds": 0.028972500003874302,
+          "baseline_raw_seconds": 0.02898375000222586,
+          "baseline_ok": true,
+          "baseline_idle_cpu_seconds": 0.0,
+          "candidate_seconds": 0.005134833016199991,
+          "candidate_raw_seconds": 0.00514608301455155,
+          "candidate_ok": true,
+          "candidate_idle_cpu_seconds": 0.0
+        },
+        {
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate_seconds": 0.00524366699391976,
+          "candidate_raw_seconds": 0.005254916992271319,
+          "candidate_ok": true,
+          "candidate_idle_cpu_seconds": 0.0,
+          "baseline_seconds": 0.028916374983964488,
+          "baseline_raw_seconds": 0.028927624982316047,
+          "baseline_ok": true,
+          "baseline_idle_cpu_seconds": 0.0
+        },
+        {
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline_seconds": 0.02393037499859929,
+          "baseline_raw_seconds": 0.02394162499695085,
+          "baseline_ok": true,
+          "baseline_idle_cpu_seconds": 0.0,
+          "candidate_seconds": 0.004341083025792614,
+          "candidate_raw_seconds": 0.004352333024144173,
+          "candidate_ok": true,
+          "candidate_idle_cpu_seconds": 0.0
+        },
+        {
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate_seconds": 0.005714166996767744,
+          "candidate_raw_seconds": 0.0057254169951193035,
+          "candidate_ok": true,
+          "candidate_idle_cpu_seconds": 0.0,
+          "baseline_seconds": 0.025759207986993715,
+          "baseline_raw_seconds": 0.025770457985345274,
+          "baseline_ok": true,
+          "baseline_idle_cpu_seconds": 0.0
+        },
+        {
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate_seconds": 0.1637588750163559,
+          "candidate_raw_seconds": 0.16377012501470745,
+          "candidate_ok": true,
+          "candidate_idle_cpu_seconds": 0.0,
+          "baseline_seconds": 0.04063929201220162,
+          "baseline_raw_seconds": 0.04065054201055318,
+          "baseline_ok": true,
+          "baseline_idle_cpu_seconds": 0.0
+        }
+      ],
+      "error": null,
+      "overhead_seconds": {
+        "baseline": 1.1249998351559043e-05,
+        "candidate": 1.102050009649247e-05
+      },
+      "overhead": {
+        "baseline": {
+          "mean": 1.2341648107394576e-05,
+          "sd": 5.850657161180649e-06,
+          "median": 1.1249998351559043e-05
+        },
+        "candidate": {
+          "mean": 1.134384801844135e-05,
+          "sd": 2.2876064966324475e-06,
+          "median": 1.102050009649247e-05
+        },
+        "subtracted": 1.1249998351559043e-05,
+        "source": "baseline child"
+      }
+    },
+    "correct": true,
+    "baseline_seconds": 0.028916374983964488,
+    "candidate_seconds": 0.00524366699391976,
+    "speedup": 5.514533058162193,
+    "sol_seconds": 0.0019385270765585232,
+    "sol_reference": {
+      "seconds": 0.0019385270765585232,
+      "flops_seconds": 0.0019385270765585232,
+      "bytes_seconds": 2.5009805765252668e-05
+    },
+    "sol_fraction": 0.3696892039113701,
+    "work": {
+      "flops": 716476312.0,
+      "bytes": 3351384.0
+    },
+    "flags": [],
+    "queue_seconds": 9.447442875010893
+  },
+  "dir": "p3n-coupledlorenz-cpu-cpp-anthropic_claude-opus-5-5-20261203-225142"
+}

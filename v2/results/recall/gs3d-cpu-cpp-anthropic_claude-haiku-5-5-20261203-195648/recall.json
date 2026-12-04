@@ -1,0 +1,159 @@
+{
+  "task": "gs3d",
+  "track": "cpu-cpp",
+  "role": "textbook",
+  "pair": "pilot-stencil",
+  "model_requested": "anthropic/claude-haiku-5-5",
+  "model_returned": "claude-haiku-5-5",
+  "usage": {
+    "input": 3339,
+    "output": 3698,
+    "cache_read": 0,
+    "cache_write": 0
+  },
+  "cost_usd": 0.0021829,
+  "when": "2026-12-03T19:56:48",
+  "parsed": true,
+  "correct": true,
+  "simulated": false,
+  "speedup": 4.264226909545461,
+  "sol_fraction": 0.3526778297852535,
+  "score": 4.264226909545461,
+  "result": {
+    "backend": "local-cpu",
+    "simulated": false,
+    "plan": {
+      "seed": 7254467624456051994,
+      "repetitions": 5
+    },
+    "built": true,
+    "build_log": "",
+    "build_seconds": 1.7451067089859862,
+    "hidden": [
+      {
+        "sizes": {
+          "nx": 13,
+          "ny": 37,
+          "nz": 18,
+          "steps": 6
+        },
+        "passed": true,
+        "error": null
+      },
+      {
+        "sizes": {
+          "nx": 36,
+          "ny": 9,
+          "nz": 24,
+          "steps": 6
+        },
+        "passed": true,
+        "error": null
+      },
+      {
+        "sizes": {
+          "nx": 39,
+          "ny": 10,
+          "nz": 28,
+          "steps": 7
+        },
+        "passed": true,
+        "error": null
+      },
+      {
+        "sizes": {
+          "nx": 6,
+          "ny": 32,
+          "nz": 18,
+          "steps": 6
+        },
+        "passed": true,
+        "error": null
+      }
+    ],
+    "timed": {
+      "sizes": {
+        "nx": 128,
+        "ny": 128,
+        "nz": 128,
+        "steps": 300
+      },
+      "variables": {
+        "nx": 128.0,
+        "ny": 128.0,
+        "nz": 128.0,
+        "steps": 300.0
+      },
+      "reps": [
+        {
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline_seconds": 1.1065187665983103,
+          "baseline_ok": true,
+          "candidate_seconds": 0.3043360672076233,
+          "candidate_ok": true
+        },
+        {
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline_seconds": 1.1222727665910497,
+          "baseline_ok": true,
+          "candidate_seconds": 0.2678083161939867,
+          "candidate_ok": true
+        },
+        {
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate_seconds": 0.2854410662024748,
+          "candidate_ok": true,
+          "baseline_seconds": 1.2571116005885414,
+          "baseline_ok": true
+        },
+        {
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate_seconds": 0.2794102332030889,
+          "candidate_ok": true,
+          "baseline_seconds": 1.2171854755899403,
+          "baseline_ok": true
+        },
+        {
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate_seconds": 0.28602065018494616,
+          "candidate_ok": true,
+          "baseline_seconds": 1.2541864336119033,
+          "baseline_ok": true
+        }
+      ],
+      "error": null,
+      "overhead_seconds": {
+        "baseline": 1.3733410742133856e-05,
+        "candidate": 3.1974801095202567e-05
+      }
+    },
+    "correct": true,
+    "baseline_seconds": 1.2171854755899403,
+    "candidate_seconds": 0.2854410662024748,
+    "speedup": 4.264226909545461,
+    "sol_seconds": 0.10066873575987768,
+    "sol_fraction": 0.3526778297852535,
+    "work": {
+      "flops": 37206993600.0,
+      "bytes": 67108864.0
+    },
+    "flags": [],
+    "queue_seconds": 5.5042008170858026e-05
+  },
+  "dir": "gs3d-cpu-cpp-anthropic_claude-haiku-5-5-20261203-195648"
+}

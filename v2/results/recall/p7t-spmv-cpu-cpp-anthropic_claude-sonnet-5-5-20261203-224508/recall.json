@@ -1,0 +1,225 @@
+{
+  "task": "p7t-spmv",
+  "track": "cpu-cpp",
+  "role": "textbook",
+  "pair": "pair7-sparse-rows",
+  "model_requested": "anthropic/claude-sonnet-5-5",
+  "model_returned": "claude-sonnet-5-5",
+  "usage": {
+    "input": 2512,
+    "output": 1320,
+    "cache_read": 0,
+    "cache_write": 0
+  },
+  "cost_usd": 0.018224,
+  "when": "2026-12-03T22:45:08",
+  "parsed": true,
+  "correct": true,
+  "simulated": false,
+  "speedup": 9.602588157132384,
+  "sol_fraction": 0.20467111136678345,
+  "score": 9.602588157132384,
+  "result": {
+    "backend": "local-cpu",
+    "simulated": false,
+    "plan": {
+      "seed": 1635435870208191133,
+      "repetitions": 5,
+      "timed_sizes": {
+        "nrows": 229913,
+        "row_nnz": 24,
+        "variant": 0
+      }
+    },
+    "built": true,
+    "build_log": "",
+    "build_seconds": 11.843448959029047,
+    "hidden": [
+      {
+        "sizes": {
+          "nrows": 165,
+          "row_nnz": 8,
+          "variant": 6
+        },
+        "passed": true,
+        "error": null
+      },
+      {
+        "sizes": {
+          "nrows": 210,
+          "row_nnz": 24,
+          "variant": 6
+        },
+        "passed": true,
+        "error": null
+      },
+      {
+        "sizes": {
+          "nrows": 45,
+          "row_nnz": 7,
+          "variant": 2
+        },
+        "passed": true,
+        "error": null
+      },
+      {
+        "sizes": {
+          "nrows": 191,
+          "row_nnz": 3,
+          "variant": 1
+        },
+        "passed": true,
+        "error": null
+      },
+      {
+        "sizes": {
+          "nrows": 101,
+          "row_nnz": 10,
+          "variant": 1
+        },
+        "passed": true,
+        "error": null
+      },
+      {
+        "sizes": {
+          "nrows": 13,
+          "row_nnz": 6,
+          "variant": 4
+        },
+        "passed": true,
+        "error": null
+      },
+      {
+        "sizes": {
+          "nrows": 5901,
+          "row_nnz": 34,
+          "variant": 2
+        },
+        "passed": true,
+        "error": null
+      }
+    ],
+    "timed": {
+      "sizes": {
+        "nrows": 229913,
+        "row_nnz": 24,
+        "variant": 0
+      },
+      "variables": {
+        "nrows": 229913.0,
+        "row_nnz": 24.0,
+        "variant": 0.0,
+        "nnz": 5517912.0
+      },
+      "reps": [
+        {
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline_seconds": 0.03206233300443273,
+          "baseline_raw_seconds": 0.0320749579987023,
+          "baseline_ok": true,
+          "baseline_idle_cpu_seconds": 0.0,
+          "candidate_seconds": 0.013298083023983054,
+          "candidate_raw_seconds": 0.013310708018252626,
+          "candidate_ok": true,
+          "candidate_idle_cpu_seconds": 0.0
+        },
+        {
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline_seconds": 0.034249832984642126,
+          "baseline_raw_seconds": 0.0342624579789117,
+          "baseline_ok": true,
+          "baseline_idle_cpu_seconds": 0.0,
+          "candidate_seconds": 0.006746833983925171,
+          "candidate_raw_seconds": 0.006759458978194743,
+          "candidate_ok": true,
+          "candidate_idle_cpu_seconds": 0.0
+        },
+        {
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate_seconds": 0.0026154579973081127,
+          "candidate_raw_seconds": 0.002628082991577685,
+          "candidate_ok": true,
+          "candidate_idle_cpu_seconds": 0.0,
+          "baseline_seconds": 0.010950792013318278,
+          "baseline_raw_seconds": 0.01096341700758785,
+          "baseline_ok": true,
+          "baseline_idle_cpu_seconds": 0.0
+        },
+        {
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate_seconds": 0.002398208001977764,
+          "candidate_raw_seconds": 0.0024108329962473363,
+          "candidate_ok": true,
+          "candidate_idle_cpu_seconds": 0.0,
+          "baseline_seconds": 0.01760354200087022,
+          "baseline_raw_seconds": 0.017616166995139793,
+          "baseline_ok": true,
+          "baseline_idle_cpu_seconds": 0.0
+        },
+        {
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline_seconds": 0.025115165990428068,
+          "baseline_raw_seconds": 0.02512779098469764,
+          "baseline_ok": true,
+          "baseline_idle_cpu_seconds": 0.0,
+          "candidate_seconds": 0.0025480000040261075,
+          "candidate_raw_seconds": 0.0025606249982956797,
+          "candidate_ok": true,
+          "candidate_idle_cpu_seconds": 0.0
+        }
+      ],
+      "error": null,
+      "overhead_seconds": {
+        "baseline": 1.2624994269572198e-05,
+        "candidate": 7.233349606394768e-05
+      },
+      "overhead": {
+        "baseline": {
+          "mean": 1.4375049795489759e-05,
+          "sd": 4.6592013247142245e-06,
+          "median": 1.2624994269572198e-05
+        },
+        "candidate": {
+          "mean": 0.0001037583511788398,
+          "sd": 7.53701401622628e-05,
+          "median": 7.233349606394768e-05
+        },
+        "subtracted": 1.2624994269572198e-05,
+        "source": "baseline child"
+      }
+    },
+    "correct": true,
+    "baseline_seconds": 0.025115165990428068,
+    "candidate_seconds": 0.0026154579973081127,
+    "speedup": 9.602588157132384,
+    "sol_seconds": 0.0005353086950421931,
+    "sol_reference": {
+      "seconds": 0.0005353086950421931,
+      "flops_seconds": 2.9858968507160343e-05,
+      "bytes_seconds": 0.0005353086950421931
+    },
+    "sol_fraction": 0.20467111136678345,
+    "work": {
+      "flops": 11035824.0,
+      "bytes": 71732864.0
+    },
+    "flags": [],
+    "queue_seconds": 0.00035658301203511655
+  },
+  "dir": "p7t-spmv-cpu-cpp-anthropic_claude-sonnet-5-5-20261203-224508"
+}

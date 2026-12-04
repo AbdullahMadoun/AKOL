@@ -1,0 +1,41 @@
+{
+  "task": "p5t-pairfields",
+  "track": "cpu-cpp",
+  "role": "textbook",
+  "pair": "pair5-all-pairs",
+  "model_requested": "anthropic/claude-sonnet-5-5",
+  "model_returned": "claude-sonnet-5-5",
+  "usage": {
+    "input": 3081,
+    "output": 4906,
+    "cache_read": 0,
+    "cache_write": 0
+  },
+  "cost_usd": 0.055222,
+  "when": "2026-12-03T22:43:53",
+  "parsed": true,
+  "correct": false,
+  "simulated": false,
+  "speedup": null,
+  "sol_fraction": null,
+  "score": 1.0,
+  "result": {
+    "backend": "local-cpu",
+    "simulated": false,
+    "plan": {
+      "seed": 3134221356200955836,
+      "repetitions": 5,
+      "timed_sizes": {
+        "I": 3826,
+        "J": 3005,
+        "variant": 0
+      }
+    },
+    "built": false,
+    "build_log": "kernel.cpp:79:18: error: no matching function for call to 'min'\n   79 |         nSplit = std::min(nSplit, std::max(1LL, J / 512));\n      |                  ^~~~~~~~\n/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__algorithm/min.h:35:1: note: candidate template ignored: deduced conflicting types for parameter '_Tp' ('long' vs. 'long long')\n   35 | min(_LIBCPP_LIFETIMEBOUND const _Tp& __a, _LIBCPP_LIFETIMEBOUND const _Tp& __b) {\n      | ^\n/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__algorithm/min.h:43:1: note: candidate template ignored: could not match 'initializer_list<_Tp>' against 'long'\n   43 | min(initializer_list<_Tp> __t, _Compare __comp) {\n      | ^\n/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__algorithm/min.h:48:82: note: candidate function template not viable: requires single argument '__t', but 2 arguments were provided\n   48 | [[__nodiscard__]] inline _LIBCPP_HIDE_FROM_ABI _LIBCPP_CONSTEXPR_SINCE_CXX14 _Tp min(initializer_list<_Tp> __t) {\n      |                                                                                  ^   ~~~~~~~~~~~~~~~~~~~~~~~~~\n/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__algorithm/min.h:29:1: note: candidate function template not viable: requires 3 arguments, but 2 were provided\n   29 | min(_LIBCPP_LIFETIMEBOUND const _Tp& __a, _LIBCPP_LIFETIMEBOUND const _Tp& __b, _Compare __comp) {\n      | ^                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n1 error generated.\n",
+    "build_seconds": 0.9395047090074513,
+    "correct": false,
+    "queue_seconds": 6.44999963697046e-05
+  },
+  "dir": "p5t-pairfields-cpu-cpp-anthropic_claude-sonnet-5-5-20261203-224353"
+}

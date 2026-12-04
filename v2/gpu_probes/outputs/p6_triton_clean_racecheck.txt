@@ -1,0 +1,5 @@
+### p6_triton_clean_racecheck: compute-sanitizer --tool racecheck python p6_triton_san.py clean
+========= COMPUTE-SANITIZER
+triton clean done; y.sum = 1000.0
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+### exit=0

@@ -1,0 +1,8 @@
+### p6_julia_race_racecheck: compute-sanitizer --launch-timeout=0 --target-processes=all --report-api-errors=no --tool racecheck julia p6_julia_san.jl race
+========= COMPUTE-SANITIZER
+========= Error: Race reported between Write access at macro expansion+0xb0 in /root/.julia/packages/LLVM/HTYgm/src/interop/pointer.jl:37
+=========     and Read access at _pointerref+0x160 in /root/.julia/packages/LLVM/HTYgm/src/interop/pointer.jl:16 [1024 hazards]
+========= 
+julia race done
+========= RACECHECK SUMMARY: 1 hazard displayed (1 error, 0 warnings)
+### exit=0

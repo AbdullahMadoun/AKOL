@@ -1,0 +1,9 @@
+### p2_triton_int8_fp8_dot: python p2_triton_int8_fp8_dot.py
+capability (8, 9)
+INT8 dot: compiled; exact match: True max|diff| 0
+INT8 PTX mma: ['mma.sync.aligned.m16n8k32.row.col.satfinite.s32.s8.s8.s32']
+FP8 e4m3 dot: compiled; max rel err vs fp64 ref 2.29e-04
+FP8 e4m3 PTX mma: ['mma.sync.aligned.m16n8k32.row.col.f32.e4m3.e4m3.f32']
+FP8 e5m2 dot: compiled; max rel err vs fp64 ref 1.12e-04
+FP8 e5m2 PTX mma: ['mma.sync.aligned.m16n8k32.row.col.f32.e5m2.e5m2.f32']
+### exit=0

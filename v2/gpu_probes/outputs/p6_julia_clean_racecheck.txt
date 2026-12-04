@@ -1,0 +1,5 @@
+### p6_julia_clean_racecheck: compute-sanitizer --launch-timeout=0 --target-processes=all --report-api-errors=no --tool racecheck julia p6_julia_san.jl clean
+========= COMPUTE-SANITIZER
+julia clean done
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+### exit=0

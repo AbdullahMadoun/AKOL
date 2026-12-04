@@ -1,0 +1,25 @@
+# Open work
+
+Each item is a self-contained piece of work that someone can pick up. Items are ordered by how much they block. Before any result can be called confirmed, items 1–3 are needed, and so are 6, 7, 9, 15, 16 and 17. When you take an item, write your name in the Owner column.
+
+The raw session records (about 100 MB, not in the repository) are needed for items 1 and 2. Ask the author for them.
+
+| # | Item | Why | Size | Needs | Owner |
+|---|---|---|---|---|---|
+| 1 | **Re-time the screen-4 final kernels one at a time** on a quiet machine with `akol final-batch` (no API cost). | All screen timings were taken with three sessions running at once. Re-timing separates timing noise from real differences between agents. This matters most for P7, where the gaps are small. | hours | raw records | |
+| 2 | **Read the final P5 kernels.** | The per-regime account in `RESULTS.md` §3 is inferred from speedups. Reading the code shows whether agents really branch on the number of products, or on how compressible the blocks are. | 1 day | raw records | |
+| 3 | **Confirmatory run of P5 and P7.** Use 6 sessions per model, one session at a time (`SERIAL=1`), 60–80 steps, and one primary comparison per task named before the run (`CONTRIBUTING.md`, "Running a screen"). | Screen 4 cannot confirm anything (`RESULTS.md` §6). | 2–3 days of machine time; about $70–100 of API | 1, 6, 7, 9, 15, 16, 17 | |
+| 4 | **Port the harness to Linux.** | The sandbox and some system queries work only on macOS (`harness/README.md`, "Platform"). Clusters and GPU machines run Linux. | about 1 week | — | |
+| 5 | **Write the GPU backend** (`harness/akolbench/backends/gpu.py` is an interface only). | The central question is whether higher-level GPU languages help agents more or less as kernels get harder. Answering it needs GPU runs in CUDA C++, CUDA.jl and Triton. The toolchain facts it relies on are checked in `gpu_probes/RESULTS.md`. | 2–3 weeks | 4 | |
+| 6 | **Run one real compaction with Sonnet and with Opus.** | When a conversation grows too long, the harness shortens it. Haiku went through this twice without error, but Sonnet and Opus never have (`harness/README.md`, "Known limits"). | half a day | — | |
+| 7 | **Re-run `akol calibrate`** on the screening machine. | The machine files predate a change to the calibration loops, so the fractions of measured peak bandwidth and FLOP rate ("speed of light") use old peak values. No number in `RESULTS.md` uses them, but a confirmatory run would report them. | 1 hour | — | |
+| 8 | **Make `akol termcheck` use the task's own `check` rule** (P5, P6). | Today it uses rtol/atol, so it can misjudge these two tasks. That weakens step 8 of "Adding a task". | 1 day | — | |
+| 9 | **Record the S1–S5 gate results** in each current task's `authoring/card.md`. | The gate outcomes are spread over reviews and build notes. One place per task makes them checkable. One example to settle: Sonnet's 4.86× recall on the screen-1 version of P5, against S3. | half a day | — | |
+| 10 | **Make P7 regimes that cannot be recognised by size.** | Today an agent can tell the P7 regime from the number of rows, R and the entry count, without analysing the matrix. Regimes with overlapping sizes but different dependency depths would close this. | 2–3 days | review (bar 7/10) | |
+| 11 | **Build stronger experts and re-measure them under the conditions of the confirmatory run** (one session at a time, quiet machine). | Agents beat the experts on P5 and P6, so "fraction of expert" cannot be used yet. | 2–4 days | 1 | |
+| 12 | **Measure Opus recall.** | 7 of 9 Opus recall replies were cut off before any code: 6 at 16,000 output tokens, and 1 of the 2 calls at 32,000. This needs a streamed call with a larger budget. | half a day | — | |
+| 13 | **Put every live session's shell under the machine lock.** | The lock covers judge work, but not another session's own shell commands. Until this is fixed, scored data must be collected one session per machine. | 1–2 days | — | |
+| 14 | **Build the remaining problems** (P2, P3, P4, P8, P10, and the flagship P9), and a regime version of P1. | The full cards are in `problems/proposals/`, linked per problem from `problems/README.md`. P1 (3D Gray-Scott) exists only as the pilot task `gs3d`, without regimes. P9, a tile low-rank product with per-tile precision, is the largest at about 2–3 weeks, and it needs the GPU. | weeks | 5 for P9 | |
+| 15 | **Check P7's last output row.** The oracle does not check that the last `xs` row equals `x[::4]` (`harness/README.md`, "Known open defects"). | A kernel could write anything there and still pass. Nobody has checked whether a screen-4 kernel did. | half a day | — | |
+| 17 | **Bring re-timed results into the tables.** Make `results/export_sessions.py` read `akol final-batch` output and add a re-timed column to `results/TABLES.md`. | Without it, items 1 and 3 cannot publish re-timed numbers. | half a day | — | |
+| 16 | **Vary the size of P6's `sparse` regime.** It has a fixed size, so a kernel could special-case it. | `sparse` is a scored regime. | half a day | review (bar 7/10) | |

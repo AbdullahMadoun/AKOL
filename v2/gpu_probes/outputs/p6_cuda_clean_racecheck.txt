@@ -1,0 +1,5 @@
+### p6_cuda_clean_racecheck: compute-sanitizer --tool racecheck ./p6_racy 0
+========= COMPUTE-SANITIZER
+mode 0: no error
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+### exit=0

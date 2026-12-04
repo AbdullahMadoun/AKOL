@@ -1,0 +1,86 @@
+# The design of AKOL v2
+
+This file states the current design in one place: what is asked, what is measured, and how. Terms are defined in `README.md`, "Words used". How the design got here, and what was dropped on the way, is in `CHANGES.md`. The older draft `archive/experiment-design-draft-2dec.md` is kept in the archive; its harness sections still hold, but its twin-task plan does not.
+
+## 1. Questions
+
+**Main question.** Can LLM coding agents optimize HPC kernels, and does the language matter? In particular, does the benefit of a higher-level language (Triton, CUDA.jl) over CUDA C++ grow or reverse as kernels get harder to optimize? This needs GPUs and is not yet tested.
+
+**What the CPU stage tests now:**
+- whether the problems are sound: correct oracles, no cheap shortcuts, not recallable from memory, not too hard;
+- whether models separate on them.
+
+**Research questions the problems serve:**
+- **Q1:** 8- and 4-bit precision under an error bound;
+- **Q2:** small and irregular shapes;
+- **Q3:** races and rounding errors that tests miss.
+
+## 2. One session
+
+A session is one agent run on one task. It is the unit of measurement.
+
+| Part | Choice | Detail in |
+|---|---|---|
+| Agent | mini-SWE-agent, bash tool only, one command per step | `harness/README.md`, "Agent, sandbox and API key" |
+| Models | Claude Haiku 5.5, Sonnet 5.5, Opus 5.5 (Fable 5.2 for spot checks) | `harness/akolbench/models.yaml` |
+| What the agent gets | `spec.md`, the starter, a shell in a sandboxed workspace | `harness/tasks/README.md` |
+| Budget | 60 steps; at most 10 `run` and 5 `submit` per session; a dollar cap | `harness/README.md`, "The judge and timing protocol" |
+| Judge | a separate process the agent reaches only through `./bench` | same |
+| Records | every step, every judged version with its code, timings and errors | `harness/MEASUREMENTS.md` |
+
+## 3. Problems
+
+**The set.** Ten problems, P1–P10, at four levels (L1 easy to L4 flagship). They are chosen to be hard as kernels, not as mathematics: irregular memory access, dependency chains, contention, and precision under an error bound. See `problems/README.md` for every problem and its history.
+
+**Hidden input regimes.** Each problem is timed on several input regimes, for example uniform, clustered or already-sorted particles.
+- The textbook optimization wins in some regimes and loses to the starter in others.
+- The text never says which is which.
+
+So an agent must look at its inputs and decide. This replaced the twin tasks, which only tested whether a model reads the text (`CHANGES.md` §3).
+
+**Acceptance gates.** A problem is used only after it passes gates S1–S5 on CPU (`problems/PROBLEM_SET.md` §6):
+- **S1:** the oracle rejects known wrong kernels and accepts correct variants;
+- **S2:** no cheap shortcut beats the expert;
+- **S3:** a single reply with no tools cannot get most of the gain;
+- **S4:** the recipe loses in at least one regime;
+- **S5:** the problem is not too hard.
+
+The exact wording of each gate, and how to check it, is in `CONTRIBUTING.md`, "Adding a task", step 7. Gates S6–S8 come later, and mostly need the GPU.
+
+**Built so far (CPU, C++):**
+- P5, mixed-precision sparse matrix-vector product;
+- P6, charge deposition;
+- P7, sparse triangular solve.
+
+## 4. Measurements
+
+- **Correctness.** A submission must pass the task's oracle on every hidden case. The oracle is the judge's reference and checking code.
+- **Speedup.** Starter time divided by candidate time. Both are timed in interleaved repetitions on the same fresh inputs, under a machine-wide lock (which does not yet cover other sessions' shells; `OPEN_WORK.md` item 13).
+- **Regime score.** The geometric mean of the speedups across regimes. The slowest regime is reported beside it.
+- **Determinism.** The judge reruns the kernel and compares the outputs bit for bit. Today only P6 fails a case on a mismatch (through its own check); for the other tasks a mismatch is recorded, not enforced. Races that depend on the core count are not probed (`harness/README.md`).
+- **Recall.** One call per model and task with no tools and no testing, scored by the same judge. It measures how much of the result comes from memory.
+- **Cost and effort.** Tokens, dollars, steps and time to the first correct version.
+
+## 5. Analysis plan for a confirmatory run
+
+- **Primary tests.** Name one comparison per task before the run. Correct over those (Bonferroni). Report all other comparisons as exploratory.
+- **Test.** An exact two-sided rank (Mann–Whitney) test on regime scores. A session with no correct submission ranks lowest.
+- **Sessions.** 6 per model and task, one session at a time, on a quiet machine. Then re-time every final kernel with `akol final-batch`.
+- **Why these numbers.** See `RESULTS.md` §6.
+
+## 6. Languages and devices
+
+- **Now:** CPU, C++ only, on macOS. The harness's sandbox is macOS-only (`harness/README.md`, "Platform").
+- **Next:** GPU tracks in CUDA C++, CUDA.jl and Triton, on Linux.
+  - The target GPU is not fixed. An H200 was planned.
+  - The toolchain checks in `gpu_probes/RESULTS.md` ran on an L4.
+  - The GPU backend is not written (`OPEN_WORK.md`).
+
+## 7. Decided and open
+
+| Decided | Open |
+|---|---|
+| regimes instead of twins | the size and power of the confirmatory run beyond the heuristic in `RESULTS.md` §6 |
+| the score: geometric mean over regimes, minimum reported | a reference other than the expert (experts are not upper bounds yet) |
+| one scaffold (mini-SWE-agent) | Linux port and GPU backend |
+| independent review (7/10) before anything is built on | P2, P3, P4, P8, P9 and P10 (cards only) |

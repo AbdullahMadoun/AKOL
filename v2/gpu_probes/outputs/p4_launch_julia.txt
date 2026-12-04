@@ -1,0 +1,6 @@
+### p4_launch_julia: julia p4_launch_julia.jl
+CUDA.jl empty    median async(launch only) 1.89 us | median launch+sync 6.75 us | loop throughput 1.95 us/launch
+CUDA.jl trivial  median async(launch only) 2.13 us | median launch+sync 7.69 us | loop throughput 2.21 us/launch
+CUDA.jl empty@cuda median async(launch only) 1.87 us | median launch+sync 6.74 us | loop throughput 2.03 us/launch
+CUDA.jl triv@cuda median async(launch only) 2.2 us | median launch+sync 7.74 us | loop throughput 2.26 us/launch
+### exit=0

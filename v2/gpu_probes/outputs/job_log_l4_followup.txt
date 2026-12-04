@@ -1,0 +1,23 @@
+2026-12-04T14:25:15.156347+00:00 Requesting machine
+2026-12-04T14:26:52+00:00 Machine available after 1m37s
+2026-12-04T14:26:54.929576+00:00 Machine started in 1s
+2026-12-04T14:26:54.929576+00:00 Downloading image
+2026-12-04T14:27:28.431629+00:00 Image downloaded in 34s
+2026-12-04T14:27:38.253939+00:00 Container started in 9s
+2026-12-04T14:27:38.253939+00:00 Setting up machine
+2026-12-04T14:27:53.528000+00:00 Executing
+2026-12-04T14:27:53.528354+00:00 [t+15s] pip
+2026-12-04T14:29:17.566461+00:00 [t+99s] p7
+2026-12-04T14:29:17.566474+00:00 ### p7_followup_triton_fp64_literal
+2026-12-04T14:29:20.107655+00:00 (a literal) exact=False got=65536.0 expected=65536.00006103516 ptx=['atom.global.gpu.acq_rel.add.f64']
+2026-12-04T14:29:20.134882+00:00 (b tl.full fp64) exact=True got=65536.00006103516 expected=65536.00006103516 ptx=['atom.global.gpu.acq_rel.add.f64']
+2026-12-04T14:29:20.162656+00:00 (c float arg) exact=False got=65536.0 expected=65536.00006103516 ptx=['atom.global.gpu.acq_rel.add.f64']
+2026-12-04T14:29:20.192216+00:00 (d loaded fp64) exact=True got=65536.00006103516 expected=65536.00006103516 ptx=['atom.global.gpu.acq_rel.add.f64']
+2026-12-04T14:29:20.552774+00:00 [t+102s] julia
+2026-12-04T14:32:28.373245+00:00    5.9 s  ✓ CUDA
+2026-12-04T14:32:28.373260+00:00   89 dependencies successfully precompiled in 147 seconds. 35 already precompiled.
+2026-12-04T14:32:28.373469+00:00 ### p8_followup_julia_wmma_int8_lowlevel
+2026-12-04T14:32:33.570724+00:00 ]0;Julia]0;Julialow-level m16n16k16 s8/s32 wrappers (68): #llvm_wmma_load_a_col_m16n16k16_global_stride_s8, #llvm_wmma_load_a_col_m16n16k16_shared_stride_s8, #llvm_wmma_load_a_col_m16n16k16_stride_s8, #llvm_wmma_load_b_col_m16n16k16_global_stride_s8, #llvm_wmma_load_b_col_m16n16k16_shared_stride_s8, #llvm_wmma_load_b_col_m16n16k16_stride_s8, #llvm_wmma_load_c_col_m16n16k16_global_stride_s32, #llvm_wmma_load_c_col_m16n16k16_shared_stride_s32, #llvm_wmma_load_c_col_m16n16k16_stride_s32, #llvm_wmma_load_d_col_m16n16k16_global_stride_s32, #llvm_wmma_load_d_col_m16n16k16_shared_stride_s32, #llvm_wmma_load_d_col_m16n16k16_stride_s32, #llvm_wmma_mma_col_col_m16n16k16_s8, #llvm_wmma_store_d_col_m16n16k16_global_stride_s32, #llvm_wmma_store_d_col_m16n16k16_shared_stride_s32, #llvm_wmma_store_d_col_m16n16k16_stride_s32, llvm_wmma_load_a_col_m16n16k16_global_stride_s8, llvm_wmma_load_a_col_m16n16k16_shared_stride_s8, llvm_wmma_load_a_col_m16n16k16_stride_s8, llvm_wmma_load_b_col_m16n16k16_global_stride_s8, llvm_wmma_load_b_col_m16n16k16_shared_stride_s8, llvm_wmma_load_b_col_m16n16k16_stride_s8, llvm_wmma_load_c_col_m16n16k16_global_stride_s32, llvm_wmma_load_c_col_m16n16k16_shared_stride_s32, llvm_wmma_load_c_col_m16n16k16_stride_s32, llvm_wmma_load_d_col_m16n16k16_global_stride_s32, llvm_wmma_load_d_col_m16n16k16_shared_stride_s32, llvm_wmma_load_d_col_m16n16k16_stride_s32, llvm_wmma_mma_col_col_m16n16k16_s8, llvm_wmma_store_d_col_m16n16k16_global_stride_s32, llvm_wmma_store_d_col_m16n16k16_shared_stride_s32, llvm_wmma_store_d_col_m16n16k16_stride_s32
+2026-12-04T14:32:36.816923+00:00 low-level INT8 WMMA: ran; exact match: true; PTX: SubString{String}["wmma.mma.sync.aligned.col.col.m16n16k16.s32.s8.s8.s32"]
+2026-12-04T14:32:36.997263+00:00 [t+298s] job end
+2026-12-04T14:33:01+00:00 Job completed

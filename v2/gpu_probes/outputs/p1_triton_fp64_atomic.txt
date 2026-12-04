@@ -1,0 +1,9 @@
+### p1_triton_fp64_atomic: python p1_triton_fp64_atomic.py
+vector: per-slot adds 1048576 expected 1048576.0009765625 got [1048576.0009765625, 1048576.0009765625, 1048576.0009765625, 1048576.0009765625]
+vector exact: True
+(fp32 would give e.g. 1048576.0 )
+PTX atomic lines: ['.file', '.loc', '@%p1', '@%p2']
+scalar: expected 65536.00006103516 got 65536.0 exact: False
+PTX atomic lines: ['.file', '.loc', '@%p1']
+repeat results identical: True
+### exit=0

@@ -1,0 +1,51 @@
+### p0_versions: bash p0_versions.sh
+name, driver_version, compute_cap, memory.total [MiB]
+NVIDIA L4, 595.91.07, 8.9, 23034 MiB
+| NVIDIA-SMI 595.91.07              Driver Version: 595.91.07      CUDA Version: 13.2     |
+/usr/local/cuda/bin/nvcc
+Cuda compilation tools, release 12.6, V12.6.85
+Build cuda_12.6.r12.6/compiler.35059454_0
+/usr/local/cuda/bin/compute-sanitizer
+Version 2024.3.0.0 (build 34841621) (public-release)
+torch 2.14.1+cu126 cuda 12.6
+triton 3.8.0
+Python 3.10.12
+/root/.juliaup/bin/julia
+julia version 1.13.4
+/root/.juliaup/bin/julia
+Status `~/jlenv/Project.toml`
+  [052768ef] CUDA v6.5.1
+  [10745b16] Statistics v1.11.5
+CUDA toolchain: 
+- runtime 13.4.0, artifact installation
+- driver 595.91.7 for CUDA 13.5, forward-compatible
+- compiler 13.5.37, artifact installation
+
+CUDA libraries: 
+- cuBLAS: 13.8.0
+- cuSPARSE: 12.8.6
+- cuSOLVER: 12.3.5
+- cuFFT: 12.4.0
+- cuRAND: 10.4.4
+- CUPTI: 2026.3.1 (API 13.4.1)
+- NVML: 13.0.0+595.91.7
+
+Julia packages: 
+- CUDACore: 6.5.1
+- GPUArrays: 12.4.0
+- GPUCompiler: 2.26.0
+- KernelInterface: 0.4.7
+- CUDA_Driver_jll: 13.5.0+1
+- CUDA_Compiler_jll: 0.6.8+0
+- CUDA_Runtime_jll: 0.25.0+3
+- NVPTX_LLVM_Backend_jll: 23.1.2+3
+- KernelAbstractions: 0.10.9
+
+Toolchain:
+- Julia: 1.13.4
+- LLVM: 20.1.8
+
+1 device:
+  0: NVIDIA L4 (sm_89, 22.033 GiB / 22.494 GiB available)
+     compiles to sm_89 / PTX 9.4 (LLVM: sm_89 / PTX 9.2)
+### exit=0

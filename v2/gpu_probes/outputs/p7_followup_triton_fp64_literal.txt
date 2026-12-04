@@ -1,0 +1,5 @@
+### p7_followup_triton_fp64_literal
+(a literal) exact=False got=65536.0 expected=65536.00006103516 ptx=['atom.global.gpu.acq_rel.add.f64']
+(b tl.full fp64) exact=True got=65536.00006103516 expected=65536.00006103516 ptx=['atom.global.gpu.acq_rel.add.f64']
+(c float arg) exact=False got=65536.0 expected=65536.00006103516 ptx=['atom.global.gpu.acq_rel.add.f64']
+(d loaded fp64) exact=True got=65536.00006103516 expected=65536.00006103516 ptx=['atom.global.gpu.acq_rel.add.f64']

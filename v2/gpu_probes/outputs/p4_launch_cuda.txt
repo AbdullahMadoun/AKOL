@@ -1,0 +1,5 @@
+### p4_launch_cuda: ./p4_launch_cuda
+CUDA C++ empty    median async(launch only) 1.85 us | median launch+sync 5.58 us | loop throughput 1.93 us/launch
+CUDA C++ trivial  median async(launch only) 1.87 us | median launch+sync 5.92 us | loop throughput 1.85 us/launch
+last error: no error
+### exit=0

@@ -1,0 +1,5 @@
+### p4_launch_triton: python p4_launch_triton.py
+Triton empty    median async(launch only) 10.49 us | median launch+sync 21.63 us | loop throughput 10.69 us/launch
+Triton trivial  median async(launch only) 10.77 us | median launch+sync 23.32 us | loop throughput 10.70 us/launch
+bare torch.cuda.synchronize() median 5.28 us
+### exit=0

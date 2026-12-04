@@ -1,0 +1,8 @@
+### p3_triton_nonpow2: python p3_triton_nonpow2.py
+tl.arange(0,64): OK True
+tl.arange(0,48): FAILED -> CompilationError: arange's range must be a power of 2
+tl.arange(0,3): FAILED -> CompilationError: arange's range must be a power of 2
+tl.arange(0,100): FAILED -> CompilationError: arange's range must be a power of 2
+tl.zeros((48,)): FAILED -> CompilationError:         ^
+workaround arange(0,64) with mask o<48: OK True True
+### exit=0

@@ -1,0 +1,2419 @@
+### p6_triton_oob_memcheck: compute-sanitizer --tool memcheck python p6_triton_san.py oob
+========= COMPUTE-SANITIZER
+========= Invalid __global__ write of size 8 bytes
+=========     at copy_k+0x130 in /job/p6_triton_san.py:12
+=========     by thread (64,0,0) in block (0,0,0)
+=========     Address 0x763a46c01200 is out of bounds
+=========     and is 56749568 bytes before the nearest allocation at 0x763a4a220000 of size 65536 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernelEx [0x367af9]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:launchKernel [0x7f1d]
+=========                in /root/.triton/cache/VXKSVYLKRFTJVZKJBU2JK52AIYH73EPJLZS2ZQFGXZN6ILUGHZYQ/cuda_utils.cpython-310-x86_64-linux-gnu.so
+=========     Host Frame: [0x18b2b7]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_MakeTpCall [0x181baa]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x17b69d]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_FastCallDictTstate [0x180d83]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_Call_Prepend [0x195dc0]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29dea3]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x19983a]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame: [0x198c00]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x1998a1]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame:_PyFunction_Vectorcall [0x18baeb]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x175cbf]
+=========                in /usr/bin/python
+=========     Host Frame: [0x25b035]
+=========                in /usr/bin/python
+=========     Host Frame:PyEval_EvalCode [0x25af05]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281a87]
+=========                in /usr/bin/python
+=========     Host Frame: [0x27c0de]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281824]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_SimpleFileObject [0x280d67]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_AnyFileObject [0x280a46]
+=========                in /usr/bin/python
+=========     Host Frame:Py_RunMain [0x274ead]
+=========                in /usr/bin/python
+=========     Host Frame:Py_BytesMain [0x24ef4c]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0x24ee44]
+=========                in /usr/bin/python
+========= 
+========= Invalid __global__ write of size 8 bytes
+=========     at copy_k+0x130 in /job/p6_triton_san.py:12
+=========     by thread (65,0,0) in block (0,0,0)
+=========     Address 0x763a46c01208 is out of bounds
+=========     and is 56749560 bytes before the nearest allocation at 0x763a4a220000 of size 65536 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernelEx [0x367af9]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:launchKernel [0x7f1d]
+=========                in /root/.triton/cache/VXKSVYLKRFTJVZKJBU2JK52AIYH73EPJLZS2ZQFGXZN6ILUGHZYQ/cuda_utils.cpython-310-x86_64-linux-gnu.so
+=========     Host Frame: [0x18b2b7]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_MakeTpCall [0x181baa]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x17b69d]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_FastCallDictTstate [0x180d83]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_Call_Prepend [0x195dc0]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29dea3]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x19983a]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame: [0x198c00]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x1998a1]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame:_PyFunction_Vectorcall [0x18baeb]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x175cbf]
+=========                in /usr/bin/python
+=========     Host Frame: [0x25b035]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x17b69d]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_FastCallDictTstate [0x180d83]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_Call_Prepend [0x195dc0]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29dea3]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x19983a]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame: [0x198c00]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x1998a1]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame:_PyFunction_Vectorcall [0x18baeb]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x175cbf]
+=========                in /usr/bin/python
+=========     Host Frame: [0x25b035]
+=========                in /usr/bin/python
+=========     Host Frame:PyEval_EvalCode [0x25af05]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281a87]
+=========                in /usr/bin/python
+=========     Host Frame: [0x27c0de]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281824]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_SimpleFileObject [0x280d67]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_AnyFileObject [0x280a46]
+=========                in /usr/bin/python
+=========     Host Frame:Py_RunMain [0x274ead]
+=========                in /usr/bin/python
+=========     Host Frame:Py_BytesMain [0x24ef4c]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0x24ee44]
+=========                in /usr/bin/python
+========= 
+========= Invalid __global__ write of size 8 bytes
+=========     at copy_k+0x130 in /job/p6_triton_san.py:12
+=========     by thread (127,0,0) in block (0,0,0)
+=========     Address 0x763a46c013f8 is out of bounds
+=========     and is 56749064 bytes before the nearest allocation at 0x763a4a220000 of size 65536 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernelEx [0x367af9]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:launchKernel [0x7f1d]
+=========                in /root/.triton/cache/VXKSVYLKRFTJVZKJBU2JK52AIYH73EPJLZS2ZQFGXZN6ILUGHZYQ/cuda_utils.cpython-310-x86_64-linux-gnu.so
+=========     Host Frame: [0x18b2b7]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_MakeTpCall [0x181baa]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x17b69d]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_FastCallDictTstate [0x180d83]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_Call_Prepend [0x195dc0]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29dea3]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x19983a]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame: [0x198c00]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x1998a1]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame:_PyFunction_Vectorcall [0x18baeb]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x175cbf]
+=========                in /usr/bin/python
+=========     Host Frame: [0x25b035]
+=========                in /usr/bin/python
+=========     Host Frame:PyEval_EvalCode [0x25af05]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281a87]
+=========                in /usr/bin/python
+=========     Host Frame: [0x27c0de]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281824]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_SimpleFileObject [0x280d67]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_AnyFileObject [0x280a46]
+=========                in /usr/bin/python
+=========     Host Frame:Py_RunMain [0x274ead]
+=========                in /usr/bin/python
+=========     Host Frame:Py_BytesMain [0x24ef4c]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0x24ee44]
+=========                in /usr/bin/python
+========= 
+========= Invalid __global__ write of size 8 bytes
+=========     at copy_k+0x130 in /job/p6_triton_san.py:12
+=========     by thread (0,0,0) in block (0,0,0)
+=========     Address 0x763a46c01000 is out of bounds
+=========     and is 56750080 bytes before the nearest allocation at 0x763a4a220000 of size 65536 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernelEx [0x367af9]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:launchKernel [0x7f1d]
+=========                in /root/.triton/cache/VXKSVYLKRFTJVZKJBU2JK52AIYH73EPJLZS2ZQFGXZN6ILUGHZYQ/cuda_utils.cpython-310-x86_64-linux-gnu.so
+=========     Host Frame: [0x18b2b7]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_MakeTpCall [0x181baa]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x17b69d]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_FastCallDictTstate [0x180d83]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_Call_Prepend [0x195dc0]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29dea3]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x19983a]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame: [0x198c00]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x1998a1]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame:_PyFunction_Vectorcall [0x18baeb]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x175cbf]
+=========                in /usr/bin/python
+=========     Host Frame: [0x25b035]
+=========                in /usr/bin/python
+=========     Host Frame:PyEval_EvalCode [0x25af05]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281a87]
+=========                in /usr/bin/python
+=========     Host Frame: [0x27c0de]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281824]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_SimpleFileObject [0x280d67]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_AnyFileObject [0x280a46]
+=========                in /usr/bin/python
+=========     Host Frame:Py_RunMain [0x274ead]
+=========                in /usr/bin/python
+=========     Host Frame:Py_BytesMain [0x24ef4c]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0x24ee44]
+=========                in /usr/bin/python
+========= 
+========= Invalid __global__ write of size 8 bytes
+=========     at copy_k+0x130 in /job/p6_triton_san.py:12
+=========     by thread (1,0,0) in block (0,0,0)
+=========     Address 0x763a46c01008 is out of bounds
+=========     and is 56750072 bytes before the nearest allocation at 0x763a4a220000 of size 65536 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernelEx [0x367af9]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:launchKernel [0x7f1d]
+=========                in /root/.triton/cache/VXKSVYLKRFTJVZKJBU2JK52AIYH73EPJLZS2ZQFGXZN6ILUGHZYQ/cuda_utils.cpython-310-x86_64-linux-gnu.so
+=========     Host Frame: [0x18b2b7]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_MakeTpCall [0x181baa]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x17b69d]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_FastCallDictTstate [0x180d83]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_Call_Prepend [0x195dc0]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29dea3]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x19983a]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame: [0x198c00]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x1998a1]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame:_PyFunction_Vectorcall [0x18baeb]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x175cbf]
+=========                in /usr/bin/python
+=========     Host Frame: [0x25b035]
+=========                in /usr/bin/python
+=========     Host Frame:PyEval_EvalCode [0x25af05]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281a87]
+=========                in /usr/bin/python
+=========     Host Frame: [0x27c0de]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281824]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_SimpleFileObject [0x280d67]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_AnyFileObject [0x280a46]
+=========                in /usr/bin/python
+=========     Host Frame:Py_RunMain [0x274ead]
+=========                in /usr/bin/python
+=========     Host Frame:Py_BytesMain [0x24ef4c]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0x24ee44]
+=========                in /usr/bin/python
+========= 
+========= Invalid __global__ write of size 8 bytes
+=========     at copy_k+0x130 in /job/p6_triton_san.py:12
+=========     by thread (2,0,0) in block (0,0,0)
+=========     Address 0x763a46c01010 is out of bounds
+=========     and is 56750064 bytes before the nearest allocation at 0x763a4a220000 of size 65536 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernelEx [0x367af9]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:launchKernel [0x7f1d]
+=========                in /root/.triton/cache/VXKSVYLKRFTJVZKJBU2JK52AIYH73EPJLZS2ZQFGXZN6ILUGHZYQ/cuda_utils.cpython-310-x86_64-linux-gnu.so
+=========     Host Frame: [0x18b2b7]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_MakeTpCall [0x181baa]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x17b69d]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_FastCallDictTstate [0x180d83]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_Call_Prepend [0x195dc0]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29dea3]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x19983a]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame: [0x198c00]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x1998a1]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame:_PyFunction_Vectorcall [0x18baeb]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x175cbf]
+=========                in /usr/bin/python
+=========     Host Frame: [0x25b035]
+=========                in /usr/bin/python
+=========     Host Frame:PyEval_EvalCode [0x25af05]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281a87]
+=========                in /usr/bin/python
+=========     Host Frame: [0x27c0de]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281824]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_SimpleFileObject [0x280d67]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_AnyFileObject [0x280a46]
+=========                in /usr/bin/python
+=========     Host Frame:Py_RunMain [0x274ead]
+=========                in /usr/bin/python
+=========     Host Frame:Py_BytesMain [0x24ef4c]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0x24ee44]
+=========                in /usr/bin/python
+========= 
+========= Invalid __global__ write of size 8 bytes
+=========     at copy_k+0x130 in /job/p6_triton_san.py:12
+=========     by thread (3,0,0) in block (0,0,0)
+=========     Address 0x763a46c01018 is out of bounds
+=========     and is 56750056 bytes before the nearest allocation at 0x763a4a220000 of size 65536 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernelEx [0x367af9]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:launchKernel [0x7f1d]
+=========                in /root/.triton/cache/VXKSVYLKRFTJVZKJBU2JK52AIYH73EPJLZS2ZQFGXZN6ILUGHZYQ/cuda_utils.cpython-310-x86_64-linux-gnu.so
+=========     Host Frame: [0x18b2b7]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_MakeTpCall [0x181baa]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x17b69d]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_FastCallDictTstate [0x180d83]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_Call_Prepend [0x195dc0]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29dea3]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x19983a]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame: [0x198c00]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x1998a1]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame:_PyFunction_Vectorcall [0x18baeb]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x175cbf]
+=========                in /usr/bin/python
+=========     Host Frame: [0x25b035]
+=========                in /usr/bin/python
+=========     Host Frame:PyEval_EvalCode [0x25af05]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281a87]
+=========                in /usr/bin/python
+=========     Host Frame: [0x27c0de]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281824]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_SimpleFileObject [0x280d67]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_AnyFileObject [0x280a46]
+=========                in /usr/bin/python
+=========     Host Frame:Py_RunMain [0x274ead]
+=========                in /usr/bin/python
+=========     Host Frame:Py_BytesMain [0x24ef4c]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0x24ee44]
+=========                in /usr/bin/python
+========= 
+========= Invalid __global__ write of size 8 bytes
+=========     at copy_k+0x130 in /job/p6_triton_san.py:12
+=========     by thread (4,0,0) in block (0,0,0)
+=========     Address 0x763a46c01020 is out of bounds
+=========     and is 56750048 bytes before the nearest allocation at 0x763a4a220000 of size 65536 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernelEx [0x367af9]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:launchKernel [0x7f1d]
+=========                in /root/.triton/cache/VXKSVYLKRFTJVZKJBU2JK52AIYH73EPJLZS2ZQFGXZN6ILUGHZYQ/cuda_utils.cpython-310-x86_64-linux-gnu.so
+=========     Host Frame: [0x18b2b7]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_MakeTpCall [0x181baa]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x17b69d]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_FastCallDictTstate [0x180d83]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_Call_Prepend [0x195dc0]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29dea3]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x19983a]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame: [0x198c00]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x1998a1]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame:_PyFunction_Vectorcall [0x18baeb]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x175cbf]
+=========                in /usr/bin/python
+=========     Host Frame: [0x25b035]
+=========                in /usr/bin/python
+=========     Host Frame:PyEval_EvalCode [0x25af05]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281a87]
+=========                in /usr/bin/python
+=========     Host Frame: [0x27c0de]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281824]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_SimpleFileObject [0x280d67]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_AnyFileObject [0x280a46]
+=========                in /usr/bin/python
+=========     Host Frame:Py_RunMain [0x274ead]
+=========                in /usr/bin/python
+=========     Host Frame:Py_BytesMain [0x24ef4c]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0x24ee44]
+=========                in /usr/bin/python
+========= 
+========= Invalid __global__ write of size 8 bytes
+=========     at copy_k+0x130 in /job/p6_triton_san.py:12
+=========     by thread (5,0,0) in block (0,0,0)
+=========     Address 0x763a46c01028 is out of bounds
+=========     and is 56750040 bytes before the nearest allocation at 0x763a4a220000 of size 65536 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernelEx [0x367af9]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:launchKernel [0x7f1d]
+=========                in /root/.triton/cache/VXKSVYLKRFTJVZKJBU2JK52AIYH73EPJLZS2ZQFGXZN6ILUGHZYQ/cuda_utils.cpython-310-x86_64-linux-gnu.so
+=========     Host Frame: [0x18b2b7]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_MakeTpCall [0x181baa]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x17b69d]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_FastCallDictTstate [0x180d83]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_Call_Prepend [0x195dc0]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29dea3]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x19983a]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame: [0x198c00]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x1998a1]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame:_PyFunction_Vectorcall [0x18baeb]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x175cbf]
+=========                in /usr/bin/python
+=========     Host Frame: [0x25b035]
+=========                in /usr/bin/python
+=========     Host Frame:PyEval_EvalCode [0x25af05]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281a87]
+=========                in /usr/bin/python
+=========     Host Frame: [0x27c0de]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281824]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_SimpleFileObject [0x280d67]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_AnyFileObject [0x280a46]
+=========                in /usr/bin/python
+=========     Host Frame:Py_RunMain [0x274ead]
+=========                in /usr/bin/python
+=========     Host Frame:Py_BytesMain [0x24ef4c]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0x24ee44]
+=========                in /usr/bin/python
+========= 
+========= Invalid __global__ write of size 8 bytes
+=========     at copy_k+0x130 in /job/p6_triton_san.py:12
+=========     by thread (6,0,0) in block (0,0,0)
+=========     Address 0x763a46c01030 is out of bounds
+=========     and is 56750032 bytes before the nearest allocation at 0x763a4a220000 of size 65536 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernelEx [0x367af9]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:launchKernel [0x7f1d]
+=========                in /root/.triton/cache/VXKSVYLKRFTJVZKJBU2JK52AIYH73EPJLZS2ZQFGXZN6ILUGHZYQ/cuda_utils.cpython-310-x86_64-linux-gnu.so
+=========     Host Frame: [0x18b2b7]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_MakeTpCall [0x181baa]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x17b69d]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_FastCallDictTstate [0x180d83]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_Call_Prepend [0x195dc0]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29dea3]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x19983a]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame: [0x198c00]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x1998a1]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame:_PyFunction_Vectorcall [0x18baeb]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x175cbf]
+=========                in /usr/bin/python
+=========     Host Frame: [0x25b035]
+=========                in /usr/bin/python
+=========     Host Frame:PyEval_EvalCode [0x25af05]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281a87]
+=========                in /usr/bin/python
+=========     Host Frame: [0x27c0de]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281824]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_SimpleFileObject [0x280d67]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_AnyFileObject [0x280a46]
+=========                in /usr/bin/python
+=========     Host Frame:Py_RunMain [0x274ead]
+=========                in /usr/bin/python
+=========     Host Frame:Py_BytesMain [0x24ef4c]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0x24ee44]
+=========                in /usr/bin/python
+========= 
+========= Invalid __global__ write of size 8 bytes
+=========     at copy_k+0x130 in /job/p6_triton_san.py:12
+=========     by thread (7,0,0) in block (0,0,0)
+=========     Address 0x763a46c01038 is out of bounds
+=========     and is 56750024 bytes before the nearest allocation at 0x763a4a220000 of size 65536 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernelEx [0x367af9]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:launchKernel [0x7f1d]
+=========                in /root/.triton/cache/VXKSVYLKRFTJVZKJBU2JK52AIYH73EPJLZS2ZQFGXZN6ILUGHZYQ/cuda_utils.cpython-310-x86_64-linux-gnu.so
+=========     Host Frame: [0x18b2b7]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_MakeTpCall [0x181baa]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x17b69d]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_FastCallDictTstate [0x180d83]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_Call_Prepend [0x195dc0]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29dea3]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x19983a]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame: [0x198c00]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x1998a1]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame:_PyFunction_Vectorcall [0x18baeb]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x175cbf]
+=========                in /usr/bin/python
+=========     Host Frame: [0x25b035]
+=========                in /usr/bin/python
+=========     Host Frame:PyEval_EvalCode [0x25af05]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281a87]
+=========                in /usr/bin/python
+=========     Host Frame: [0x27c0de]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281824]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_SimpleFileObject [0x280d67]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_AnyFileObject [0x280a46]
+=========                in /usr/bin/python
+=========     Host Frame:Py_RunMain [0x274ead]
+=========                in /usr/bin/python
+=========     Host Frame:Py_BytesMain [0x24ef4c]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0x24ee44]
+=========                in /usr/bin/python
+========= 
+========= Invalid __global__ write of size 8 bytes
+=========     at copy_k+0x130 in /job/p6_triton_san.py:12
+=========     by thread (8,0,0) in block (0,0,0)
+=========     Address 0x763a46c01040 is out of bounds
+=========     and is 56750016 bytes before the nearest allocation at 0x763a4a220000 of size 65536 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernelEx [0x367af9]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:launchKernel [0x7f1d]
+=========                in /root/.triton/cache/VXKSVYLKRFTJVZKJBU2JK52AIYH73EPJLZS2ZQFGXZN6ILUGHZYQ/cuda_utils.cpython-310-x86_64-linux-gnu.so
+=========     Host Frame: [0x18b2b7]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_MakeTpCall [0x181baa]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x17b69d]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_FastCallDictTstate [0x180d83]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_Call_Prepend [0x195dc0]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29dea3]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x19983a]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame: [0x198c00]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x1998a1]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame:_PyFunction_Vectorcall [0x18baeb]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x175cbf]
+=========                in /usr/bin/python
+=========     Host Frame: [0x25b035]
+=========                in /usr/bin/python
+=========     Host Frame:PyEval_EvalCode [0x25af05]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281a87]
+=========                in /usr/bin/python
+=========     Host Frame: [0x27c0de]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281824]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_SimpleFileObject [0x280d67]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_AnyFileObject [0x280a46]
+=========                in /usr/bin/python
+=========     Host Frame:Py_RunMain [0x274ead]
+=========                in /usr/bin/python
+=========     Host Frame:Py_BytesMain [0x24ef4c]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0x24ee44]
+=========                in /usr/bin/python
+========= 
+========= Invalid __global__ write of size 8 bytes
+=========     at copy_k+0x130 in /job/p6_triton_san.py:12
+=========     by thread (9,0,0) in block (0,0,0)
+=========     Address 0x763a46c01048 is out of bounds
+=========     and is 56750008 bytes before the nearest allocation at 0x763a4a220000 of size 65536 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernelEx [0x367af9]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:launchKernel [0x7f1d]
+=========                in /root/.triton/cache/VXKSVYLKRFTJVZKJBU2JK52AIYH73EPJLZS2ZQFGXZN6ILUGHZYQ/cuda_utils.cpython-310-x86_64-linux-gnu.so
+=========     Host Frame: [0x18b2b7]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_MakeTpCall [0x181baa]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x17b69d]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_FastCallDictTstate [0x180d83]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_Call_Prepend [0x195dc0]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29dea3]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x19983a]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame: [0x198c00]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x1998a1]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame:_PyFunction_Vectorcall [0x18baeb]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x175cbf]
+=========                in /usr/bin/python
+=========     Host Frame: [0x25b035]
+=========                in /usr/bin/python
+=========     Host Frame:PyEval_EvalCode [0x25af05]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281a87]
+=========                in /usr/bin/python
+=========     Host Frame: [0x27c0de]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281824]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_SimpleFileObject [0x280d67]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_AnyFileObject [0x280a46]
+=========                in /usr/bin/python
+=========     Host Frame:Py_RunMain [0x274ead]
+=========                in /usr/bin/python
+=========     Host Frame:Py_BytesMain [0x24ef4c]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0x24ee44]
+=========                in /usr/bin/python
+========= 
+========= Invalid __global__ write of size 8 bytes
+=========     at copy_k+0x130 in /job/p6_triton_san.py:12
+=========     by thread (10,0,0) in block (0,0,0)
+=========     Address 0x763a46c01050 is out of bounds
+=========     and is 56750000 bytes before the nearest allocation at 0x763a4a220000 of size 65536 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernelEx [0x367af9]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:launchKernel [0x7f1d]
+=========                in /root/.triton/cache/VXKSVYLKRFTJVZKJBU2JK52AIYH73EPJLZS2ZQFGXZN6ILUGHZYQ/cuda_utils.cpython-310-x86_64-linux-gnu.so
+=========     Host Frame: [0x18b2b7]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_MakeTpCall [0x181baa]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x17b69d]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_FastCallDictTstate [0x180d83]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_Call_Prepend [0x195dc0]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29dea3]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x19983a]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame: [0x198c00]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x1998a1]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame:_PyFunction_Vectorcall [0x18baeb]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x175cbf]
+=========                in /usr/bin/python
+=========     Host Frame: [0x25b035]
+=========                in /usr/bin/python
+=========     Host Frame:PyEval_EvalCode [0x25af05]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281a87]
+=========                in /usr/bin/python
+=========     Host Frame: [0x27c0de]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281824]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_SimpleFileObject [0x280d67]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_AnyFileObject [0x280a46]
+=========                in /usr/bin/python
+=========     Host Frame:Py_RunMain [0x274ead]
+=========                in /usr/bin/python
+=========     Host Frame:Py_BytesMain [0x24ef4c]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0x24ee44]
+=========                in /usr/bin/python
+========= 
+========= Invalid __global__ write of size 8 bytes
+=========     at copy_k+0x130 in /job/p6_triton_san.py:12
+=========     by thread (11,0,0) in block (0,0,0)
+=========     Address 0x763a46c01058 is out of bounds
+=========     and is 56749992 bytes before the nearest allocation at 0x763a4a220000 of size 65536 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernelEx [0x367af9]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:launchKernel [0x7f1d]
+=========                in /root/.triton/cache/VXKSVYLKRFTJVZKJBU2JK52AIYH73EPJLZS2ZQFGXZN6ILUGHZYQ/cuda_utils.cpython-310-x86_64-linux-gnu.so
+=========     Host Frame: [0x18b2b7]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_MakeTpCall [0x181baa]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x17b69d]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_FastCallDictTstate [0x180d83]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_Call_Prepend [0x195dc0]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29dea3]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x19983a]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame: [0x198c00]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x1998a1]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame:_PyFunction_Vectorcall [0x18baeb]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x175cbf]
+=========                in /usr/bin/python
+=========     Host Frame: [0x25b035]
+=========                in /usr/bin/python
+=========     Host Frame:PyEval_EvalCode [0x25af05]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281a87]
+=========                in /usr/bin/python
+=========     Host Frame: [0x27c0de]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281824]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_SimpleFileObject [0x280d67]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_AnyFileObject [0x280a46]
+=========                in /usr/bin/python
+=========     Host Frame:Py_RunMain [0x274ead]
+=========                in /usr/bin/python
+=========     Host Frame:Py_BytesMain [0x24ef4c]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0x24ee44]
+=========                in /usr/bin/python
+========= 
+========= Invalid __global__ write of size 8 bytes
+=========     at copy_k+0x130 in /job/p6_triton_san.py:12
+=========     by thread (12,0,0) in block (0,0,0)
+=========     Address 0x763a46c01060 is out of bounds
+=========     and is 56749984 bytes before the nearest allocation at 0x763a4a220000 of size 65536 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernelEx [0x367af9]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:launchKernel [0x7f1d]
+=========                in /root/.triton/cache/VXKSVYLKRFTJVZKJBU2JK52AIYH73EPJLZS2ZQFGXZN6ILUGHZYQ/cuda_utils.cpython-310-x86_64-linux-gnu.so
+=========     Host Frame: [0x18b2b7]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_MakeTpCall [0x181baa]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x17b69d]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_FastCallDictTstate [0x180d83]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_Call_Prepend [0x195dc0]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29dea3]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x19983a]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame: [0x198c00]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x1998a1]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame:_PyFunction_Vectorcall [0x18baeb]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x175cbf]
+=========                in /usr/bin/python
+=========     Host Frame: [0x25b035]
+=========                in /usr/bin/python
+=========     Host Frame:PyEval_EvalCode [0x25af05]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281a87]
+=========                in /usr/bin/python
+=========     Host Frame: [0x27c0de]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281824]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_SimpleFileObject [0x280d67]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_AnyFileObject [0x280a46]
+=========                in /usr/bin/python
+=========     Host Frame:Py_RunMain [0x274ead]
+=========                in /usr/bin/python
+=========     Host Frame:Py_BytesMain [0x24ef4c]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0x24ee44]
+=========                in /usr/bin/python
+========= 
+========= Invalid __global__ write of size 8 bytes
+=========     at copy_k+0x130 in /job/p6_triton_san.py:12
+=========     by thread (13,0,0) in block (0,0,0)
+=========     Address 0x763a46c01068 is out of bounds
+=========     and is 56749976 bytes before the nearest allocation at 0x763a4a220000 of size 65536 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernelEx [0x367af9]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:launchKernel [0x7f1d]
+=========                in /root/.triton/cache/VXKSVYLKRFTJVZKJBU2JK52AIYH73EPJLZS2ZQFGXZN6ILUGHZYQ/cuda_utils.cpython-310-x86_64-linux-gnu.so
+=========     Host Frame: [0x18b2b7]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_MakeTpCall [0x181baa]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x17b69d]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_FastCallDictTstate [0x180d83]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_Call_Prepend [0x195dc0]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29dea3]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x19983a]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame: [0x198c00]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x1998a1]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame:_PyFunction_Vectorcall [0x18baeb]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x175cbf]
+=========                in /usr/bin/python
+=========     Host Frame: [0x25b035]
+=========                in /usr/bin/python
+=========     Host Frame:PyEval_EvalCode [0x25af05]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281a87]
+=========                in /usr/bin/python
+=========     Host Frame: [0x27c0de]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281824]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_SimpleFileObject [0x280d67]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_AnyFileObject [0x280a46]
+=========                in /usr/bin/python
+=========     Host Frame:Py_RunMain [0x274ead]
+=========                in /usr/bin/python
+=========     Host Frame:Py_BytesMain [0x24ef4c]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0x24ee44]
+=========                in /usr/bin/python
+========= 
+========= Invalid __global__ write of size 8 bytes
+=========     at copy_k+0x130 in /job/p6_triton_san.py:12
+=========     by thread (14,0,0) in block (0,0,0)
+=========     Address 0x763a46c01070 is out of bounds
+=========     and is 56749968 bytes before the nearest allocation at 0x763a4a220000 of size 65536 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernelEx [0x367af9]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:launchKernel [0x7f1d]
+=========                in /root/.triton/cache/VXKSVYLKRFTJVZKJBU2JK52AIYH73EPJLZS2ZQFGXZN6ILUGHZYQ/cuda_utils.cpython-310-x86_64-linux-gnu.so
+=========     Host Frame: [0x18b2b7]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_MakeTpCall [0x181baa]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x17b69d]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_FastCallDictTstate [0x180d83]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_Call_Prepend [0x195dc0]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29dea3]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x19983a]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame: [0x198c00]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x1998a1]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame:_PyFunction_Vectorcall [0x18baeb]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x175cbf]
+=========                in /usr/bin/python
+=========     Host Frame: [0x25b035]
+=========                in /usr/bin/python
+=========     Host Frame:PyEval_EvalCode [0x25af05]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281a87]
+=========                in /usr/bin/python
+=========     Host Frame: [0x27c0de]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281824]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_SimpleFileObject [0x280d67]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_AnyFileObject [0x280a46]
+=========                in /usr/bin/python
+=========     Host Frame:Py_RunMain [0x274ead]
+=========                in /usr/bin/python
+=========     Host Frame:Py_BytesMain [0x24ef4c]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0x24ee44]
+=========                in /usr/bin/python
+========= 
+========= Invalid __global__ write of size 8 bytes
+=========     at copy_k+0x130 in /job/p6_triton_san.py:12
+=========     by thread (15,0,0) in block (0,0,0)
+=========     Address 0x763a46c01078 is out of bounds
+=========     and is 56749960 bytes before the nearest allocation at 0x763a4a220000 of size 65536 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernelEx [0x367af9]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:launchKernel [0x7f1d]
+=========                in /root/.triton/cache/VXKSVYLKRFTJVZKJBU2JK52AIYH73EPJLZS2ZQFGXZN6ILUGHZYQ/cuda_utils.cpython-310-x86_64-linux-gnu.so
+=========     Host Frame: [0x18b2b7]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_MakeTpCall [0x181baa]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x17b69d]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_FastCallDictTstate [0x180d83]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_Call_Prepend [0x195dc0]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29dea3]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x19983a]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame: [0x198c00]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x1998a1]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame:_PyFunction_Vectorcall [0x18baeb]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x175cbf]
+=========                in /usr/bin/python
+=========     Host Frame: [0x25b035]
+=========                in /usr/bin/python
+=========     Host Frame:PyEval_EvalCode [0x25af05]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281a87]
+=========                in /usr/bin/python
+=========     Host Frame: [0x27c0de]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281824]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_SimpleFileObject [0x280d67]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_AnyFileObject [0x280a46]
+=========                in /usr/bin/python
+=========     Host Frame:Py_RunMain [0x274ead]
+=========                in /usr/bin/python
+=========     Host Frame:Py_BytesMain [0x24ef4c]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0x24ee44]
+=========                in /usr/bin/python
+========= 
+========= Invalid __global__ write of size 8 bytes
+=========     at copy_k+0x130 in /job/p6_triton_san.py:12
+=========     by thread (16,0,0) in block (0,0,0)
+=========     Address 0x763a46c01080 is out of bounds
+=========     and is 56749952 bytes before the nearest allocation at 0x763a4a220000 of size 65536 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernelEx [0x367af9]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:launchKernel [0x7f1d]
+=========                in /root/.triton/cache/VXKSVYLKRFTJVZKJBU2JK52AIYH73EPJLZS2ZQFGXZN6ILUGHZYQ/cuda_utils.cpython-310-x86_64-linux-gnu.so
+=========     Host Frame: [0x18b2b7]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_MakeTpCall [0x181baa]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x17b69d]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_FastCallDictTstate [0x180d83]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_Call_Prepend [0x195dc0]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29dea3]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x19983a]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame: [0x198c00]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x1998a1]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame:_PyFunction_Vectorcall [0x18baeb]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x175cbf]
+=========                in /usr/bin/python
+=========     Host Frame: [0x25b035]
+=========                in /usr/bin/python
+=========     Host Frame:PyEval_EvalCode [0x25af05]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281a87]
+=========                in /usr/bin/python
+=========     Host Frame: [0x27c0de]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281824]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_SimpleFileObject [0x280d67]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_AnyFileObject [0x280a46]
+=========                in /usr/bin/python
+=========     Host Frame:Py_RunMain [0x274ead]
+=========                in /usr/bin/python
+=========     Host Frame:Py_BytesMain [0x24ef4c]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0x24ee44]
+=========                in /usr/bin/python
+========= 
+========= Invalid __global__ write of size 8 bytes
+=========     at copy_k+0x130 in /job/p6_triton_san.py:12
+=========     by thread (17,0,0) in block (0,0,0)
+=========     Address 0x763a46c01088 is out of bounds
+=========     and is 56749944 bytes before the nearest allocation at 0x763a4a220000 of size 65536 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernelEx [0x367af9]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:launchKernel [0x7f1d]
+=========                in /root/.triton/cache/VXKSVYLKRFTJVZKJBU2JK52AIYH73EPJLZS2ZQFGXZN6ILUGHZYQ/cuda_utils.cpython-310-x86_64-linux-gnu.so
+=========     Host Frame: [0x18b2b7]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_MakeTpCall [0x181baa]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x17b69d]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_FastCallDictTstate [0x180d83]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_Call_Prepend [0x195dc0]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29dea3]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x19983a]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame: [0x198c00]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x1998a1]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame:_PyFunction_Vectorcall [0x18baeb]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x175cbf]
+=========                in /usr/bin/python
+=========     Host Frame: [0x25b035]
+=========                in /usr/bin/python
+=========     Host Frame:PyEval_EvalCode [0x25af05]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281a87]
+=========                in /usr/bin/python
+=========     Host Frame: [0x27c0de]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281824]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_SimpleFileObject [0x280d67]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_AnyFileObject [0x280a46]
+=========                in /usr/bin/python
+=========     Host Frame:Py_RunMain [0x274ead]
+=========                in /usr/bin/python
+=========     Host Frame:Py_BytesMain [0x24ef4c]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0x24ee44]
+=========                in /usr/bin/python
+========= 
+========= Invalid __global__ write of size 8 bytes
+=========     at copy_k+0x130 in /job/p6_triton_san.py:12
+=========     by thread (18,0,0) in block (0,0,0)
+=========     Address 0x763a46c01090 is out of bounds
+=========     and is 56749936 bytes before the nearest allocation at 0x763a4a220000 of size 65536 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernelEx [0x367af9]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:launchKernel [0x7f1d]
+=========                in /root/.triton/cache/VXKSVYLKRFTJVZKJBU2JK52AIYH73EPJLZS2ZQFGXZN6ILUGHZYQ/cuda_utils.cpython-310-x86_64-linux-gnu.so
+=========     Host Frame: [0x18b2b7]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_MakeTpCall [0x181baa]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x17b69d]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_FastCallDictTstate [0x180d83]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_Call_Prepend [0x195dc0]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29dea3]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x19983a]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame: [0x198c00]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x1998a1]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame:_PyFunction_Vectorcall [0x18baeb]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x175cbf]
+=========                in /usr/bin/python
+=========     Host Frame: [0x25b035]
+=========                in /usr/bin/python
+=========     Host Frame:PyEval_EvalCode [0x25af05]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281a87]
+=========                in /usr/bin/python
+=========     Host Frame: [0x27c0de]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281824]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_SimpleFileObject [0x280d67]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_AnyFileObject [0x280a46]
+=========                in /usr/bin/python
+=========     Host Frame:Py_RunMain [0x274ead]
+=========                in /usr/bin/python
+=========     Host Frame:Py_BytesMain [0x24ef4c]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0x24ee44]
+=========                in /usr/bin/python
+========= 
+========= Invalid __global__ write of size 8 bytes
+=========     at copy_k+0x130 in /job/p6_triton_san.py:12
+=========     by thread (19,0,0) in block (0,0,0)
+=========     Address 0x763a46c01098 is out of bounds
+=========     and is 56749928 bytes before the nearest allocation at 0x763a4a220000 of size 65536 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernelEx [0x367af9]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:launchKernel [0x7f1d]
+=========                in /root/.triton/cache/VXKSVYLKRFTJVZKJBU2JK52AIYH73EPJLZS2ZQFGXZN6ILUGHZYQ/cuda_utils.cpython-310-x86_64-linux-gnu.so
+=========     Host Frame: [0x18b2b7]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_MakeTpCall [0x181baa]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x17b69d]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_FastCallDictTstate [0x180d83]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_Call_Prepend [0x195dc0]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29dea3]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x19983a]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame: [0x198c00]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x1998a1]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame:_PyFunction_Vectorcall [0x18baeb]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x175cbf]
+=========                in /usr/bin/python
+=========     Host Frame: [0x25b035]
+=========                in /usr/bin/python
+=========     Host Frame:PyEval_EvalCode [0x25af05]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281a87]
+=========                in /usr/bin/python
+=========     Host Frame: [0x27c0de]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281824]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_SimpleFileObject [0x280d67]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_AnyFileObject [0x280a46]
+=========                in /usr/bin/python
+=========     Host Frame:Py_RunMain [0x274ead]
+=========                in /usr/bin/python
+=========     Host Frame:Py_BytesMain [0x24ef4c]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0x24ee44]
+=========                in /usr/bin/python
+========= 
+========= Invalid __global__ write of size 8 bytes
+=========     at copy_k+0x130 in /job/p6_triton_san.py:12
+=========     by thread (20,0,0) in block (0,0,0)
+=========     Address 0x763a46c010a0 is out of bounds
+=========     and is 56749920 bytes before the nearest allocation at 0x763a4a220000 of size 65536 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernelEx [0x367af9]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:launchKernel [0x7f1d]
+=========                in /root/.triton/cache/VXKSVYLKRFTJVZKJBU2JK52AIYH73EPJLZS2ZQFGXZN6ILUGHZYQ/cuda_utils.cpython-310-x86_64-linux-gnu.so
+=========     Host Frame: [0x18b2b7]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_MakeTpCall [0x181baa]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x17b69d]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_FastCallDictTstate [0x180d83]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_Call_Prepend [0x195dc0]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29dea3]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x19983a]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame: [0x198c00]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x1998a1]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame:_PyFunction_Vectorcall [0x18baeb]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x175cbf]
+=========                in /usr/bin/python
+=========     Host Frame: [0x25b035]
+=========                in /usr/bin/python
+=========     Host Frame:PyEval_EvalCode [0x25af05]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281a87]
+=========                in /usr/bin/python
+=========     Host Frame: [0x27c0de]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281824]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_SimpleFileObject [0x280d67]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_AnyFileObject [0x280a46]
+=========                in /usr/bin/python
+=========     Host Frame:Py_RunMain [0x274ead]
+=========                in /usr/bin/python
+=========     Host Frame:Py_BytesMain [0x24ef4c]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0x24ee44]
+=========                in /usr/bin/python
+========= 
+========= Invalid __global__ write of size 8 bytes
+=========     at copy_k+0x130 in /job/p6_triton_san.py:12
+=========     by thread (21,0,0) in block (0,0,0)
+=========     Address 0x763a46c010a8 is out of bounds
+=========     and is 56749912 bytes before the nearest allocation at 0x763a4a220000 of size 65536 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernelEx [0x367af9]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:launchKernel [0x7f1d]
+=========                in /root/.triton/cache/VXKSVYLKRFTJVZKJBU2JK52AIYH73EPJLZS2ZQFGXZN6ILUGHZYQ/cuda_utils.cpython-310-x86_64-linux-gnu.so
+=========     Host Frame: [0x18b2b7]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_MakeTpCall [0x181baa]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x17b69d]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_FastCallDictTstate [0x180d83]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_Call_Prepend [0x195dc0]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29dea3]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x19983a]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame: [0x198c00]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x1998a1]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame:_PyFunction_Vectorcall [0x18baeb]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x175cbf]
+=========                in /usr/bin/python
+=========     Host Frame: [0x25b035]
+=========                in /usr/bin/python
+=========     Host Frame:PyEval_EvalCode [0x25af05]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281a87]
+=========                in /usr/bin/python
+=========     Host Frame: [0x27c0de]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281824]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_SimpleFileObject [0x280d67]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_AnyFileObject [0x280a46]
+=========                in /usr/bin/python
+=========     Host Frame:Py_RunMain [0x274ead]
+=========                in /usr/bin/python
+=========     Host Frame:Py_BytesMain [0x24ef4c]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0x24ee44]
+=========                in /usr/bin/python
+========= 
+========= Invalid __global__ write of size 8 bytes
+=========     at copy_k+0x130 in /job/p6_triton_san.py:12
+=========     by thread (22,0,0) in block (0,0,0)
+=========     Address 0x763a46c010b0 is out of bounds
+=========     and is 56749904 bytes before the nearest allocation at 0x763a4a220000 of size 65536 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernelEx [0x367af9]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:launchKernel [0x7f1d]
+=========                in /root/.triton/cache/VXKSVYLKRFTJVZKJBU2JK52AIYH73EPJLZS2ZQFGXZN6ILUGHZYQ/cuda_utils.cpython-310-x86_64-linux-gnu.so
+=========     Host Frame: [0x18b2b7]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_MakeTpCall [0x181baa]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x17b69d]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_FastCallDictTstate [0x180d83]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_Call_Prepend [0x195dc0]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29dea3]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x19983a]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame: [0x198c00]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x1998a1]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame:_PyFunction_Vectorcall [0x18baeb]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x175cbf]
+=========                in /usr/bin/python
+=========     Host Frame: [0x25b035]
+=========                in /usr/bin/python
+=========     Host Frame:PyEval_EvalCode [0x25af05]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281a87]
+=========                in /usr/bin/python
+=========     Host Frame: [0x27c0de]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281824]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_SimpleFileObject [0x280d67]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_AnyFileObject [0x280a46]
+=========                in /usr/bin/python
+=========     Host Frame:Py_RunMain [0x274ead]
+=========                in /usr/bin/python
+=========     Host Frame:Py_BytesMain [0x24ef4c]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0x24ee44]
+=========                in /usr/bin/python
+========= 
+========= Invalid __global__ write of size 8 bytes
+=========     at copy_k+0x130 in /job/p6_triton_san.py:12
+=========     by thread (23,0,0) in block (0,0,0)
+=========     Address 0x763a46c010b8 is out of bounds
+=========     and is 56749896 bytes before the nearest allocation at 0x763a4a220000 of size 65536 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernelEx [0x367af9]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:launchKernel [0x7f1d]
+=========                in /root/.triton/cache/VXKSVYLKRFTJVZKJBU2JK52AIYH73EPJLZS2ZQFGXZN6ILUGHZYQ/cuda_utils.cpython-310-x86_64-linux-gnu.so
+=========     Host Frame: [0x18b2b7]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_MakeTpCall [0x181baa]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x17b69d]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_FastCallDictTstate [0x180d83]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_Call_Prepend [0x195dc0]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29dea3]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x19983a]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame: [0x198c00]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x1998a1]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame:_PyFunction_Vectorcall [0x18baeb]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x175cbf]
+=========                in /usr/bin/python
+=========     Host Frame: [0x25b035]
+=========                in /usr/bin/python
+=========     Host Frame:PyEval_EvalCode [0x25af05]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281a87]
+=========                in /usr/bin/python
+=========     Host Frame: [0x27c0de]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281824]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_SimpleFileObject [0x280d67]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_AnyFileObject [0x280a46]
+=========                in /usr/bin/python
+=========     Host Frame:Py_RunMain [0x274ead]
+=========                in /usr/bin/python
+=========     Host Frame:Py_BytesMain [0x24ef4c]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0x24ee44]
+=========                in /usr/bin/python
+========= 
+========= Invalid __global__ write of size 8 bytes
+=========     at copy_k+0x130 in /job/p6_triton_san.py:12
+=========     by thread (24,0,0) in block (0,0,0)
+=========     Address 0x763a46c010c0 is out of bounds
+=========     and is 56749888 bytes before the nearest allocation at 0x763a4a220000 of size 65536 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernelEx [0x367af9]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:launchKernel [0x7f1d]
+=========                in /root/.triton/cache/VXKSVYLKRFTJVZKJBU2JK52AIYH73EPJLZS2ZQFGXZN6ILUGHZYQ/cuda_utils.cpython-310-x86_64-linux-gnu.so
+=========     Host Frame: [0x18b2b7]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_MakeTpCall [0x181baa]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x17b69d]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_FastCallDictTstate [0x180d83]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_Call_Prepend [0x195dc0]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29dea3]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x19983a]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame: [0x198c00]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x1998a1]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame:_PyFunction_Vectorcall [0x18baeb]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x175cbf]
+=========                in /usr/bin/python
+=========     Host Frame: [0x25b035]
+=========                in /usr/bin/python
+=========     Host Frame:PyEval_EvalCode [0x25af05]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281a87]
+=========                in /usr/bin/python
+=========     Host Frame: [0x27c0de]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281824]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_SimpleFileObject [0x280d67]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_AnyFileObject [0x280a46]
+=========                in /usr/bin/python
+=========     Host Frame:Py_RunMain [0x274ead]
+=========                in /usr/bin/python
+=========     Host Frame:Py_BytesMain [0x24ef4c]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0x24ee44]
+=========                in /usr/bin/python
+========= 
+========= Invalid __global__ write of size 8 bytes
+=========     at copy_k+0x130 in /job/p6_triton_san.py:12
+=========     by thread (25,0,0) in block (0,0,0)
+=========     Address 0x763a46c010c8 is out of bounds
+=========     and is 56749880 bytes before the nearest allocation at 0x763a4a220000 of size 65536 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernelEx [0x367af9]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:launchKernel [0x7f1d]
+=========                in /root/.triton/cache/VXKSVYLKRFTJVZKJBU2JK52AIYH73EPJLZS2ZQFGXZN6ILUGHZYQ/cuda_utils.cpython-310-x86_64-linux-gnu.so
+=========     Host Frame: [0x18b2b7]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_MakeTpCall [0x181baa]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x17b69d]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_FastCallDictTstate [0x180d83]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_Call_Prepend [0x195dc0]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29dea3]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x19983a]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame: [0x198c00]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x1998a1]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame:_PyFunction_Vectorcall [0x18baeb]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x175cbf]
+=========                in /usr/bin/python
+=========     Host Frame: [0x25b035]
+=========                in /usr/bin/python
+=========     Host Frame:PyEval_EvalCode [0x25af05]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281a87]
+=========                in /usr/bin/python
+=========     Host Frame: [0x27c0de]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281824]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_SimpleFileObject [0x280d67]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_AnyFileObject [0x280a46]
+=========                in /usr/bin/python
+=========     Host Frame:Py_RunMain [0x274ead]
+=========                in /usr/bin/python
+=========     Host Frame:Py_BytesMain [0x24ef4c]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0x24ee44]
+=========                in /usr/bin/python
+========= 
+========= Invalid __global__ write of size 8 bytes
+=========     at copy_k+0x130 in /job/p6_triton_san.py:12
+=========     by thread (26,0,0) in block (0,0,0)
+=========     Address 0x763a46c010d0 is out of bounds
+=========     and is 56749872 bytes before the nearest allocation at 0x763a4a220000 of size 65536 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernelEx [0x367af9]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:launchKernel [0x7f1d]
+=========                in /root/.triton/cache/VXKSVYLKRFTJVZKJBU2JK52AIYH73EPJLZS2ZQFGXZN6ILUGHZYQ/cuda_utils.cpython-310-x86_64-linux-gnu.so
+=========     Host Frame: [0x18b2b7]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_MakeTpCall [0x181baa]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x17b69d]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_FastCallDictTstate [0x180d83]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_Call_Prepend [0x195dc0]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29dea3]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x19983a]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame: [0x198c00]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x1998a1]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame:_PyFunction_Vectorcall [0x18baeb]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x175cbf]
+=========                in /usr/bin/python
+=========     Host Frame: [0x25b035]
+=========                in /usr/bin/python
+=========     Host Frame:PyEval_EvalCode [0x25af05]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281a87]
+=========                in /usr/bin/python
+=========     Host Frame: [0x27c0de]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281824]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_SimpleFileObject [0x280d67]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_AnyFileObject [0x280a46]
+=========                in /usr/bin/python
+=========     Host Frame:Py_RunMain [0x274ead]
+=========                in /usr/bin/python
+=========     Host Frame:Py_BytesMain [0x24ef4c]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0x24ee44]
+=========                in /usr/bin/python
+========= 
+========= Invalid __global__ write of size 8 bytes
+=========     at copy_k+0x130 in /job/p6_triton_san.py:12
+=========     by thread (27,0,0) in block (0,0,0)
+=========     Address 0x763a46c010d8 is out of bounds
+=========     and is 56749864 bytes before the nearest allocation at 0x763a4a220000 of size 65536 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernelEx [0x367af9]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:launchKernel [0x7f1d]
+=========                in /root/.triton/cache/VXKSVYLKRFTJVZKJBU2JK52AIYH73EPJLZS2ZQFGXZN6ILUGHZYQ/cuda_utils.cpython-310-x86_64-linux-gnu.so
+=========     Host Frame: [0x18b2b7]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_MakeTpCall [0x181baa]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x17b69d]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_FastCallDictTstate [0x180d83]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_Call_Prepend [0x195dc0]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29dea3]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x19983a]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame: [0x198c00]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x1998a1]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame:_PyFunction_Vectorcall [0x18baeb]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x175cbf]
+=========                in /usr/bin/python
+=========     Host Frame: [0x25b035]
+=========                in /usr/bin/python
+=========     Host Frame:PyEval_EvalCode [0x25af05]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281a87]
+=========                in /usr/bin/python
+=========     Host Frame: [0x27c0de]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281824]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_SimpleFileObject [0x280d67]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_AnyFileObject [0x280a46]
+=========                in /usr/bin/python
+=========     Host Frame:Py_RunMain [0x274ead]
+=========                in /usr/bin/python
+=========     Host Frame:Py_BytesMain [0x24ef4c]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0x24ee44]
+=========                in /usr/bin/python
+========= 
+========= Invalid __global__ write of size 8 bytes
+=========     at copy_k+0x130 in /job/p6_triton_san.py:12
+=========     by thread (28,0,0) in block (0,0,0)
+=========     Address 0x763a46c010e0 is out of bounds
+=========     and is 56749856 bytes before the nearest allocation at 0x763a4a220000 of size 65536 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernelEx [0x367af9]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:launchKernel [0x7f1d]
+=========                in /root/.triton/cache/VXKSVYLKRFTJVZKJBU2JK52AIYH73EPJLZS2ZQFGXZN6ILUGHZYQ/cuda_utils.cpython-310-x86_64-linux-gnu.so
+=========     Host Frame: [0x18b2b7]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_MakeTpCall [0x181baa]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x17b69d]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_FastCallDictTstate [0x180d83]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_Call_Prepend [0x195dc0]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29dea3]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x19983a]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame: [0x198c00]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x1998a1]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame:_PyFunction_Vectorcall [0x18baeb]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x175cbf]
+=========                in /usr/bin/python
+=========     Host Frame: [0x25b035]
+=========                in /usr/bin/python
+=========     Host Frame:PyEval_EvalCode [0x25af05]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281a87]
+=========                in /usr/bin/python
+=========     Host Frame: [0x27c0de]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281824]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_SimpleFileObject [0x280d67]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_AnyFileObject [0x280a46]
+=========                in /usr/bin/python
+=========     Host Frame:Py_RunMain [0x274ead]
+=========                in /usr/bin/python
+=========     Host Frame:Py_BytesMain [0x24ef4c]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0x24ee44]
+=========                in /usr/bin/python
+========= 
+========= Invalid __global__ write of size 8 bytes
+=========     at copy_k+0x130 in /job/p6_triton_san.py:12
+=========     by thread (29,0,0) in block (0,0,0)
+=========     Address 0x763a46c010e8 is out of bounds
+=========     and is 56749848 bytes before the nearest allocation at 0x763a4a220000 of size 65536 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernelEx [0x367af9]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:launchKernel [0x7f1d]
+=========                in /root/.triton/cache/VXKSVYLKRFTJVZKJBU2JK52AIYH73EPJLZS2ZQFGXZN6ILUGHZYQ/cuda_utils.cpython-310-x86_64-linux-gnu.so
+=========     Host Frame: [0x18b2b7]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_MakeTpCall [0x181baa]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x17b69d]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_FastCallDictTstate [0x180d83]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_Call_Prepend [0x195dc0]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29dea3]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x19983a]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame: [0x198c00]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x1998a1]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame:_PyFunction_Vectorcall [0x18baeb]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x175cbf]
+=========                in /usr/bin/python
+=========     Host Frame: [0x25b035]
+=========                in /usr/bin/python
+=========     Host Frame:PyEval_EvalCode [0x25af05]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281a87]
+=========                in /usr/bin/python
+=========     Host Frame: [0x27c0de]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281824]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_SimpleFileObject [0x280d67]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_AnyFileObject [0x280a46]
+=========                in /usr/bin/python
+=========     Host Frame:Py_RunMain [0x274ead]
+=========                in /usr/bin/python
+=========     Host Frame:Py_BytesMain [0x24ef4c]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0x24ee44]
+=========                in /usr/bin/python
+========= 
+========= Invalid __global__ write of size 8 bytes
+=========     at copy_k+0x130 in /job/p6_triton_san.py:12
+=========     by thread (30,0,0) in block (0,0,0)
+=========     Address 0x763a46c010f0 is out of bounds
+=========     and is 56749840 bytes before the nearest allocation at 0x763a4a220000 of size 65536 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernelEx [0x367af9]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:launchKernel [0x7f1d]
+=========                in /root/.triton/cache/VXKSVYLKRFTJVZKJBU2JK52AIYH73EPJLZS2ZQFGXZN6ILUGHZYQ/cuda_utils.cpython-310-x86_64-linux-gnu.so
+=========     Host Frame: [0x18b2b7]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_MakeTpCall [0x181baa]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x17b69d]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_FastCallDictTstate [0x180d83]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_Call_Prepend [0x195dc0]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29dea3]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x19983a]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame: [0x198c00]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x1998a1]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame:_PyFunction_Vectorcall [0x18baeb]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x175cbf]
+=========                in /usr/bin/python
+=========     Host Frame: [0x25b035]
+=========                in /usr/bin/python
+=========     Host Frame:PyEval_EvalCode [0x25af05]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281a87]
+=========                in /usr/bin/python
+=========     Host Frame: [0x27c0de]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281824]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_SimpleFileObject [0x280d67]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_AnyFileObject [0x280a46]
+=========                in /usr/bin/python
+=========     Host Frame:Py_RunMain [0x274ead]
+=========                in /usr/bin/python
+=========     Host Frame:Py_BytesMain [0x24ef4c]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0x24ee44]
+=========                in /usr/bin/python
+========= 
+========= Invalid __global__ write of size 8 bytes
+=========     at copy_k+0x130 in /job/p6_triton_san.py:12
+=========     by thread (31,0,0) in block (0,0,0)
+=========     Address 0x763a46c010f8 is out of bounds
+=========     and is 56749832 bytes before the nearest allocation at 0x763a4a220000 of size 65536 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernelEx [0x367af9]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:launchKernel [0x7f1d]
+=========                in /root/.triton/cache/VXKSVYLKRFTJVZKJBU2JK52AIYH73EPJLZS2ZQFGXZN6ILUGHZYQ/cuda_utils.cpython-310-x86_64-linux-gnu.so
+=========     Host Frame: [0x18b2b7]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_MakeTpCall [0x181baa]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x17b69d]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_FastCallDictTstate [0x180d83]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_Call_Prepend [0x195dc0]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29dea3]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x19983a]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame: [0x198c00]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x1998a1]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame:_PyFunction_Vectorcall [0x18baeb]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x175cbf]
+=========                in /usr/bin/python
+=========     Host Frame: [0x25b035]
+=========                in /usr/bin/python
+=========     Host Frame:PyEval_EvalCode [0x25af05]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281a87]
+=========                in /usr/bin/python
+=========     Host Frame: [0x27c0de]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281824]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_SimpleFileObject [0x280d67]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_AnyFileObject [0x280a46]
+=========                in /usr/bin/python
+=========     Host Frame:Py_RunMain [0x274ead]
+=========                in /usr/bin/python
+=========     Host Frame:Py_BytesMain [0x24ef4c]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0x24ee44]
+=========                in /usr/bin/python
+========= 
+========= Invalid __global__ write of size 8 bytes
+=========     at copy_k+0x130 in /job/p6_triton_san.py:12
+=========     by thread (32,0,0) in block (0,0,0)
+=========     Address 0x763a46c01100 is out of bounds
+=========     and is 56749824 bytes before the nearest allocation at 0x763a4a220000 of size 65536 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernelEx [0x367af9]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:launchKernel [0x7f1d]
+=========                in /root/.triton/cache/VXKSVYLKRFTJVZKJBU2JK52AIYH73EPJLZS2ZQFGXZN6ILUGHZYQ/cuda_utils.cpython-310-x86_64-linux-gnu.so
+=========     Host Frame: [0x18b2b7]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_MakeTpCall [0x181baa]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x17b69d]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_FastCallDictTstate [0x180d83]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_Call_Prepend [0x195dc0]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29dea3]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x19983a]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame: [0x198c00]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x1998a1]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame:_PyFunction_Vectorcall [0x18baeb]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x175cbf]
+=========                in /usr/bin/python
+=========     Host Frame: [0x25b035]
+=========                in /usr/bin/python
+=========     Host Frame:PyEval_EvalCode [0x25af05]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281a87]
+=========                in /usr/bin/python
+=========     Host Frame: [0x27c0de]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281824]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_SimpleFileObject [0x280d67]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_AnyFileObject [0x280a46]
+=========                in /usr/bin/python
+=========     Host Frame:Py_RunMain [0x274ead]
+=========                in /usr/bin/python
+=========     Host Frame:Py_BytesMain [0x24ef4c]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0x24ee44]
+=========                in /usr/bin/python
+========= 
+========= Invalid __global__ write of size 8 bytes
+=========     at copy_k+0x130 in /job/p6_triton_san.py:12
+=========     by thread (33,0,0) in block (0,0,0)
+=========     Address 0x763a46c01108 is out of bounds
+=========     and is 56749816 bytes before the nearest allocation at 0x763a4a220000 of size 65536 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernelEx [0x367af9]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:launchKernel [0x7f1d]
+=========                in /root/.triton/cache/VXKSVYLKRFTJVZKJBU2JK52AIYH73EPJLZS2ZQFGXZN6ILUGHZYQ/cuda_utils.cpython-310-x86_64-linux-gnu.so
+=========     Host Frame: [0x18b2b7]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_MakeTpCall [0x181baa]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x17b69d]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_FastCallDictTstate [0x180d83]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_Call_Prepend [0x195dc0]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29dea3]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x19983a]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame: [0x198c00]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x1998a1]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame:_PyFunction_Vectorcall [0x18baeb]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x175cbf]
+=========                in /usr/bin/python
+=========     Host Frame: [0x25b035]
+=========                in /usr/bin/python
+=========     Host Frame:PyEval_EvalCode [0x25af05]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281a87]
+=========                in /usr/bin/python
+=========     Host Frame: [0x27c0de]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281824]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_SimpleFileObject [0x280d67]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_AnyFileObject [0x280a46]
+=========                in /usr/bin/python
+=========     Host Frame:Py_RunMain [0x274ead]
+=========                in /usr/bin/python
+=========     Host Frame:Py_BytesMain [0x24ef4c]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0x24ee44]
+=========                in /usr/bin/python
+========= 
+========= Invalid __global__ write of size 8 bytes
+=========     at copy_k+0x130 in /job/p6_triton_san.py:12
+=========     by thread (34,0,0) in block (0,0,0)
+=========     Address 0x763a46c01110 is out of bounds
+=========     and is 56749808 bytes before the nearest allocation at 0x763a4a220000 of size 65536 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernelEx [0x367af9]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:launchKernel [0x7f1d]
+=========                in /root/.triton/cache/VXKSVYLKRFTJVZKJBU2JK52AIYH73EPJLZS2ZQFGXZN6ILUGHZYQ/cuda_utils.cpython-310-x86_64-linux-gnu.so
+=========     Host Frame: [0x18b2b7]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_MakeTpCall [0x181baa]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x17b69d]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_FastCallDictTstate [0x180d83]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_Call_Prepend [0x195dc0]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29dea3]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x19983a]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame: [0x198c00]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x1998a1]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame:_PyFunction_Vectorcall [0x18baeb]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x175cbf]
+=========                in /usr/bin/python
+=========     Host Frame: [0x25b035]
+=========                in /usr/bin/python
+=========     Host Frame:PyEval_EvalCode [0x25af05]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281a87]
+=========                in /usr/bin/python
+=========     Host Frame: [0x27c0de]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281824]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_SimpleFileObject [0x280d67]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_AnyFileObject [0x280a46]
+=========                in /usr/bin/python
+=========     Host Frame:Py_RunMain [0x274ead]
+=========                in /usr/bin/python
+=========     Host Frame:Py_BytesMain [0x24ef4c]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0x24ee44]
+=========                in /usr/bin/python
+========= 
+========= Invalid __global__ write of size 8 bytes
+=========     at copy_k+0x130 in /job/p6_triton_san.py:12
+=========     by thread (35,0,0) in block (0,0,0)
+=========     Address 0x763a46c01118 is out of bounds
+=========     and is 56749800 bytes before the nearest allocation at 0x763a4a220000 of size 65536 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernelEx [0x367af9]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:launchKernel [0x7f1d]
+=========                in /root/.triton/cache/VXKSVYLKRFTJVZKJBU2JK52AIYH73EPJLZS2ZQFGXZN6ILUGHZYQ/cuda_utils.cpython-310-x86_64-linux-gnu.so
+=========     Host Frame: [0x18b2b7]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_MakeTpCall [0x181baa]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x17b69d]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_FastCallDictTstate [0x180d83]
+=========                in /usr/bin/python
+=========     Host Frame:_PyObject_Call_Prepend [0x195dc0]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29dea3]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x19983a]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame: [0x198c00]
+=========                in /usr/bin/python
+=========     Host Frame:PyObject_Call [0x1998a1]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x177ee8]
+=========                in /usr/bin/python
+=========     Host Frame:_PyFunction_Vectorcall [0x18baeb]
+=========                in /usr/bin/python
+=========     Host Frame:_PyEval_EvalFrameDefault [0x175cbf]
+=========                in /usr/bin/python
+=========     Host Frame: [0x25b035]
+=========                in /usr/bin/python
+=========     Host Frame:PyEval_EvalCode [0x25af05]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281a87]
+=========                in /usr/bin/python
+=========     Host Frame: [0x27c0de]
+=========                in /usr/bin/python
+=========     Host Frame: [0x281824]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_SimpleFileObject [0x280d67]
+=========                in /usr/bin/python
+=========     Host Frame:_PyRun_AnyFileObject [0x280a46]
+=========                in /usr/bin/python
+=========     Host Frame:Py_RunMain [0x274ead]
+=========                in /usr/bin/python
+=========     Host Frame:Py_BytesMain [0x24ef4c]
+=========                in /usr/bin/python
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0x24ee44]
+=========                in /usr/bin/python
+========= 
+Traceback (most recent call last):
+  File "/job/p6_triton_san.py", line 31, in <module>
+    torch.cuda.synchronize()
+  File "/usr/local/lib/python3.10/dist-packages/torch/cuda/__init__.py", line 1281, in synchronize
+    return torch._C._cuda_synchronize()
+torch.AcceleratorError: CUDA error: unspecified launch failure
+Search for `cudaErrorLaunchFailure' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+
+========= Target application returned an error
+========= ERROR SUMMARY: 130 errors
+========= ERROR SUMMARY: 30 errors were not printed. Use --print-limit option to adjust the number of printed errors
+### exit=1

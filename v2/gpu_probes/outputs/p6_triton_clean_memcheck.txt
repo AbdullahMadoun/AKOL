@@ -1,0 +1,5 @@
+### p6_triton_clean_memcheck: compute-sanitizer --tool memcheck python p6_triton_san.py clean
+========= COMPUTE-SANITIZER
+triton clean done; y.sum = 1000.0
+========= ERROR SUMMARY: 0 errors
+### exit=0

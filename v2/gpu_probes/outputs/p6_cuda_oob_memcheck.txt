@@ -1,0 +1,709 @@
+### p6_cuda_oob_memcheck: compute-sanitizer --tool memcheck ./p6_racy 2
+========= COMPUTE-SANITIZER
+========= Invalid __global__ write of size 4 bytes
+=========     at k(int *, int, int)+0x120 in /job/p6_racy.cu:13
+=========     by thread (0,0,0) in block (0,0,0)
+=========     Address 0x753ae7000000 is out of bounds
+=========     and is 4193281 bytes after the nearest allocation at 0x753ae6c00000 of size 1024 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernel [0x367aaa]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:libcudart_static_4d8b33a106dceb3c07a56e26de61f2d53bb62a68 [0x10922]
+=========                in /job/./p6_racy
+=========     Host Frame:cudaLaunchKernel [0x7458d]
+=========                in /job/./p6_racy
+=========     Host Frame:cudaError cudaLaunchKernel<char>(char*, dim3, dim3, void**, unsigned long, CUstream_st*) [0xb06a]
+=========                in /job/./p6_racy
+=========     Host Frame:__device_stub__Z1kPiii(int*, int, int) [0xaeec]
+=========                in /job/./p6_racy
+=========     Host Frame:k(int*, int, int) [0xaf30]
+=========                in /job/./p6_racy
+=========     Host Frame:main [0xad0d]
+=========                in /job/./p6_racy
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0xab04]
+=========                in /job/./p6_racy
+========= 
+========= Invalid __global__ write of size 4 bytes
+=========     at k(int *, int, int)+0x120 in /job/p6_racy.cu:13
+=========     by thread (1,0,0) in block (0,0,0)
+=========     Address 0x753ae7000004 is out of bounds
+=========     and is 4193285 bytes after the nearest allocation at 0x753ae6c00000 of size 1024 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernel [0x367aaa]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:libcudart_static_4d8b33a106dceb3c07a56e26de61f2d53bb62a68 [0x10922]
+=========                in /job/./p6_racy
+=========     Host Frame:cudaLaunchKernel [0x7458d]
+=========                in /job/./p6_racy
+=========     Host Frame:cudaError cudaLaunchKernel<char>(char*, dim3, dim3, void**, unsigned long, CUstream_st*) [0xb06a]
+=========                in /job/./p6_racy
+=========     Host Frame:__device_stub__Z1kPiii(int*, int, int) [0xaeec]
+=========                in /job/./p6_racy
+=========     Host Frame:k(int*, int, int) [0xaf30]
+=========                in /job/./p6_racy
+=========     Host Frame:main [0xad0d]
+=========                in /job/./p6_racy
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0xab04]
+=========                in /job/./p6_racy
+========= 
+========= Invalid __global__ write of size 4 bytes
+=========     at k(int *, int, int)+0x120 in /job/p6_racy.cu:13
+=========     by thread (2,0,0) in block (0,0,0)
+=========     Address 0x753ae7000008 is out of bounds
+=========     and is 4193289 bytes after the nearest allocation at 0x753ae6c00000 of size 1024 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernel [0x367aaa]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:libcudart_static_4d8b33a106dceb3c07a56e26de61f2d53bb62a68 [0x10922]
+=========                in /job/./p6_racy
+=========     Host Frame:cudaLaunchKernel [0x7458d]
+=========                in /job/./p6_racy
+=========     Host Frame:cudaError cudaLaunchKernel<char>(char*, dim3, dim3, void**, unsigned long, CUstream_st*) [0xb06a]
+=========                in /job/./p6_racy
+=========     Host Frame:__device_stub__Z1kPiii(int*, int, int) [0xaeec]
+=========                in /job/./p6_racy
+=========     Host Frame:k(int*, int, int) [0xaf30]
+=========                in /job/./p6_racy
+=========     Host Frame:main [0xad0d]
+=========                in /job/./p6_racy
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0xab04]
+=========                in /job/./p6_racy
+========= 
+========= Invalid __global__ write of size 4 bytes
+=========     at k(int *, int, int)+0x120 in /job/p6_racy.cu:13
+=========     by thread (3,0,0) in block (0,0,0)
+=========     Address 0x753ae700000c is out of bounds
+=========     and is 4193293 bytes after the nearest allocation at 0x753ae6c00000 of size 1024 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernel [0x367aaa]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:libcudart_static_4d8b33a106dceb3c07a56e26de61f2d53bb62a68 [0x10922]
+=========                in /job/./p6_racy
+=========     Host Frame:cudaLaunchKernel [0x7458d]
+=========                in /job/./p6_racy
+=========     Host Frame:cudaError cudaLaunchKernel<char>(char*, dim3, dim3, void**, unsigned long, CUstream_st*) [0xb06a]
+=========                in /job/./p6_racy
+=========     Host Frame:__device_stub__Z1kPiii(int*, int, int) [0xaeec]
+=========                in /job/./p6_racy
+=========     Host Frame:k(int*, int, int) [0xaf30]
+=========                in /job/./p6_racy
+=========     Host Frame:main [0xad0d]
+=========                in /job/./p6_racy
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0xab04]
+=========                in /job/./p6_racy
+========= 
+========= Invalid __global__ write of size 4 bytes
+=========     at k(int *, int, int)+0x120 in /job/p6_racy.cu:13
+=========     by thread (4,0,0) in block (0,0,0)
+=========     Address 0x753ae7000010 is out of bounds
+=========     and is 4193297 bytes after the nearest allocation at 0x753ae6c00000 of size 1024 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernel [0x367aaa]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:libcudart_static_4d8b33a106dceb3c07a56e26de61f2d53bb62a68 [0x10922]
+=========                in /job/./p6_racy
+=========     Host Frame:cudaLaunchKernel [0x7458d]
+=========                in /job/./p6_racy
+=========     Host Frame:cudaError cudaLaunchKernel<char>(char*, dim3, dim3, void**, unsigned long, CUstream_st*) [0xb06a]
+=========                in /job/./p6_racy
+=========     Host Frame:__device_stub__Z1kPiii(int*, int, int) [0xaeec]
+=========                in /job/./p6_racy
+=========     Host Frame:k(int*, int, int) [0xaf30]
+=========                in /job/./p6_racy
+=========     Host Frame:main [0xad0d]
+=========                in /job/./p6_racy
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0xab04]
+=========                in /job/./p6_racy
+========= 
+========= Invalid __global__ write of size 4 bytes
+=========     at k(int *, int, int)+0x120 in /job/p6_racy.cu:13
+=========     by thread (5,0,0) in block (0,0,0)
+=========     Address 0x753ae7000014 is out of bounds
+=========     and is 4193301 bytes after the nearest allocation at 0x753ae6c00000 of size 1024 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernel [0x367aaa]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:libcudart_static_4d8b33a106dceb3c07a56e26de61f2d53bb62a68 [0x10922]
+=========                in /job/./p6_racy
+=========     Host Frame:cudaLaunchKernel [0x7458d]
+=========                in /job/./p6_racy
+=========     Host Frame:cudaError cudaLaunchKernel<char>(char*, dim3, dim3, void**, unsigned long, CUstream_st*) [0xb06a]
+=========                in /job/./p6_racy
+=========     Host Frame:__device_stub__Z1kPiii(int*, int, int) [0xaeec]
+=========                in /job/./p6_racy
+=========     Host Frame:k(int*, int, int) [0xaf30]
+=========                in /job/./p6_racy
+=========     Host Frame:main [0xad0d]
+=========                in /job/./p6_racy
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0xab04]
+=========                in /job/./p6_racy
+========= 
+========= Invalid __global__ write of size 4 bytes
+=========     at k(int *, int, int)+0x120 in /job/p6_racy.cu:13
+=========     by thread (6,0,0) in block (0,0,0)
+=========     Address 0x753ae7000018 is out of bounds
+=========     and is 4193305 bytes after the nearest allocation at 0x753ae6c00000 of size 1024 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernel [0x367aaa]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:libcudart_static_4d8b33a106dceb3c07a56e26de61f2d53bb62a68 [0x10922]
+=========                in /job/./p6_racy
+=========     Host Frame:cudaLaunchKernel [0x7458d]
+=========                in /job/./p6_racy
+=========     Host Frame:cudaError cudaLaunchKernel<char>(char*, dim3, dim3, void**, unsigned long, CUstream_st*) [0xb06a]
+=========                in /job/./p6_racy
+=========     Host Frame:__device_stub__Z1kPiii(int*, int, int) [0xaeec]
+=========                in /job/./p6_racy
+=========     Host Frame:k(int*, int, int) [0xaf30]
+=========                in /job/./p6_racy
+=========     Host Frame:main [0xad0d]
+=========                in /job/./p6_racy
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0xab04]
+=========                in /job/./p6_racy
+========= 
+========= Invalid __global__ write of size 4 bytes
+=========     at k(int *, int, int)+0x120 in /job/p6_racy.cu:13
+=========     by thread (7,0,0) in block (0,0,0)
+=========     Address 0x753ae700001c is out of bounds
+=========     and is 4193309 bytes after the nearest allocation at 0x753ae6c00000 of size 1024 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernel [0x367aaa]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:libcudart_static_4d8b33a106dceb3c07a56e26de61f2d53bb62a68 [0x10922]
+=========                in /job/./p6_racy
+=========     Host Frame:cudaLaunchKernel [0x7458d]
+=========                in /job/./p6_racy
+=========     Host Frame:cudaError cudaLaunchKernel<char>(char*, dim3, dim3, void**, unsigned long, CUstream_st*) [0xb06a]
+=========                in /job/./p6_racy
+=========     Host Frame:__device_stub__Z1kPiii(int*, int, int) [0xaeec]
+=========                in /job/./p6_racy
+=========     Host Frame:k(int*, int, int) [0xaf30]
+=========                in /job/./p6_racy
+=========     Host Frame:main [0xad0d]
+=========                in /job/./p6_racy
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0xab04]
+=========                in /job/./p6_racy
+========= 
+========= Invalid __global__ write of size 4 bytes
+=========     at k(int *, int, int)+0x120 in /job/p6_racy.cu:13
+=========     by thread (8,0,0) in block (0,0,0)
+=========     Address 0x753ae7000020 is out of bounds
+=========     and is 4193313 bytes after the nearest allocation at 0x753ae6c00000 of size 1024 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernel [0x367aaa]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:libcudart_static_4d8b33a106dceb3c07a56e26de61f2d53bb62a68 [0x10922]
+=========                in /job/./p6_racy
+=========     Host Frame:cudaLaunchKernel [0x7458d]
+=========                in /job/./p6_racy
+=========     Host Frame:cudaError cudaLaunchKernel<char>(char*, dim3, dim3, void**, unsigned long, CUstream_st*) [0xb06a]
+=========                in /job/./p6_racy
+=========     Host Frame:__device_stub__Z1kPiii(int*, int, int) [0xaeec]
+=========                in /job/./p6_racy
+=========     Host Frame:k(int*, int, int) [0xaf30]
+=========                in /job/./p6_racy
+=========     Host Frame:main [0xad0d]
+=========                in /job/./p6_racy
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0xab04]
+=========                in /job/./p6_racy
+========= 
+========= Invalid __global__ write of size 4 bytes
+=========     at k(int *, int, int)+0x120 in /job/p6_racy.cu:13
+=========     by thread (9,0,0) in block (0,0,0)
+=========     Address 0x753ae7000024 is out of bounds
+=========     and is 4193317 bytes after the nearest allocation at 0x753ae6c00000 of size 1024 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernel [0x367aaa]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:libcudart_static_4d8b33a106dceb3c07a56e26de61f2d53bb62a68 [0x10922]
+=========                in /job/./p6_racy
+=========     Host Frame:cudaLaunchKernel [0x7458d]
+=========                in /job/./p6_racy
+=========     Host Frame:cudaError cudaLaunchKernel<char>(char*, dim3, dim3, void**, unsigned long, CUstream_st*) [0xb06a]
+=========                in /job/./p6_racy
+=========     Host Frame:__device_stub__Z1kPiii(int*, int, int) [0xaeec]
+=========                in /job/./p6_racy
+=========     Host Frame:k(int*, int, int) [0xaf30]
+=========                in /job/./p6_racy
+=========     Host Frame:main [0xad0d]
+=========                in /job/./p6_racy
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0xab04]
+=========                in /job/./p6_racy
+========= 
+========= Invalid __global__ write of size 4 bytes
+=========     at k(int *, int, int)+0x120 in /job/p6_racy.cu:13
+=========     by thread (10,0,0) in block (0,0,0)
+=========     Address 0x753ae7000028 is out of bounds
+=========     and is 4193321 bytes after the nearest allocation at 0x753ae6c00000 of size 1024 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernel [0x367aaa]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:libcudart_static_4d8b33a106dceb3c07a56e26de61f2d53bb62a68 [0x10922]
+=========                in /job/./p6_racy
+=========     Host Frame:cudaLaunchKernel [0x7458d]
+=========                in /job/./p6_racy
+=========     Host Frame:cudaError cudaLaunchKernel<char>(char*, dim3, dim3, void**, unsigned long, CUstream_st*) [0xb06a]
+=========                in /job/./p6_racy
+=========     Host Frame:__device_stub__Z1kPiii(int*, int, int) [0xaeec]
+=========                in /job/./p6_racy
+=========     Host Frame:k(int*, int, int) [0xaf30]
+=========                in /job/./p6_racy
+=========     Host Frame:main [0xad0d]
+=========                in /job/./p6_racy
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0xab04]
+=========                in /job/./p6_racy
+========= 
+========= Invalid __global__ write of size 4 bytes
+=========     at k(int *, int, int)+0x120 in /job/p6_racy.cu:13
+=========     by thread (11,0,0) in block (0,0,0)
+=========     Address 0x753ae700002c is out of bounds
+=========     and is 4193325 bytes after the nearest allocation at 0x753ae6c00000 of size 1024 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernel [0x367aaa]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:libcudart_static_4d8b33a106dceb3c07a56e26de61f2d53bb62a68 [0x10922]
+=========                in /job/./p6_racy
+=========     Host Frame:cudaLaunchKernel [0x7458d]
+=========                in /job/./p6_racy
+=========     Host Frame:cudaError cudaLaunchKernel<char>(char*, dim3, dim3, void**, unsigned long, CUstream_st*) [0xb06a]
+=========                in /job/./p6_racy
+=========     Host Frame:__device_stub__Z1kPiii(int*, int, int) [0xaeec]
+=========                in /job/./p6_racy
+=========     Host Frame:k(int*, int, int) [0xaf30]
+=========                in /job/./p6_racy
+=========     Host Frame:main [0xad0d]
+=========                in /job/./p6_racy
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0xab04]
+=========                in /job/./p6_racy
+========= 
+========= Invalid __global__ write of size 4 bytes
+=========     at k(int *, int, int)+0x120 in /job/p6_racy.cu:13
+=========     by thread (12,0,0) in block (0,0,0)
+=========     Address 0x753ae7000030 is out of bounds
+=========     and is 4193329 bytes after the nearest allocation at 0x753ae6c00000 of size 1024 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernel [0x367aaa]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:libcudart_static_4d8b33a106dceb3c07a56e26de61f2d53bb62a68 [0x10922]
+=========                in /job/./p6_racy
+=========     Host Frame:cudaLaunchKernel [0x7458d]
+=========                in /job/./p6_racy
+=========     Host Frame:cudaError cudaLaunchKernel<char>(char*, dim3, dim3, void**, unsigned long, CUstream_st*) [0xb06a]
+=========                in /job/./p6_racy
+=========     Host Frame:__device_stub__Z1kPiii(int*, int, int) [0xaeec]
+=========                in /job/./p6_racy
+=========     Host Frame:k(int*, int, int) [0xaf30]
+=========                in /job/./p6_racy
+=========     Host Frame:main [0xad0d]
+=========                in /job/./p6_racy
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0xab04]
+=========                in /job/./p6_racy
+========= 
+========= Invalid __global__ write of size 4 bytes
+=========     at k(int *, int, int)+0x120 in /job/p6_racy.cu:13
+=========     by thread (13,0,0) in block (0,0,0)
+=========     Address 0x753ae7000034 is out of bounds
+=========     and is 4193333 bytes after the nearest allocation at 0x753ae6c00000 of size 1024 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernel [0x367aaa]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:libcudart_static_4d8b33a106dceb3c07a56e26de61f2d53bb62a68 [0x10922]
+=========                in /job/./p6_racy
+=========     Host Frame:cudaLaunchKernel [0x7458d]
+=========                in /job/./p6_racy
+=========     Host Frame:cudaError cudaLaunchKernel<char>(char*, dim3, dim3, void**, unsigned long, CUstream_st*) [0xb06a]
+=========                in /job/./p6_racy
+=========     Host Frame:__device_stub__Z1kPiii(int*, int, int) [0xaeec]
+=========                in /job/./p6_racy
+=========     Host Frame:k(int*, int, int) [0xaf30]
+=========                in /job/./p6_racy
+=========     Host Frame:main [0xad0d]
+=========                in /job/./p6_racy
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0xab04]
+=========                in /job/./p6_racy
+========= 
+========= Invalid __global__ write of size 4 bytes
+=========     at k(int *, int, int)+0x120 in /job/p6_racy.cu:13
+=========     by thread (88,0,0) in block (0,0,0)
+=========     Address 0x753ae7000160 is out of bounds
+=========     and is 4193633 bytes after the nearest allocation at 0x753ae6c00000 of size 1024 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernel [0x367aaa]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:libcudart_static_4d8b33a106dceb3c07a56e26de61f2d53bb62a68 [0x10922]
+=========                in /job/./p6_racy
+=========     Host Frame:cudaLaunchKernel [0x7458d]
+=========                in /job/./p6_racy
+=========     Host Frame:cudaError cudaLaunchKernel<char>(char*, dim3, dim3, void**, unsigned long, CUstream_st*) [0xb06a]
+=========                in /job/./p6_racy
+=========     Host Frame:__device_stub__Z1kPiii(int*, int, int) [0xaeec]
+=========                in /job/./p6_racy
+=========     Host Frame:k(int*, int, int) [0xaf30]
+=========                in /job/./p6_racy
+=========     Host Frame:main [0xad0d]
+=========                in /job/./p6_racy
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0xab04]
+=========                in /job/./p6_racy
+========= 
+========= Invalid __global__ write of size 4 bytes
+=========     at k(int *, int, int)+0x120 in /job/p6_racy.cu:13
+=========     by thread (89,0,0) in block (0,0,0)
+=========     Address 0x753ae7000164 is out of bounds
+=========     and is 4193637 bytes after the nearest allocation at 0x753ae6c00000 of size 1024 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernel [0x367aaa]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:libcudart_static_4d8b33a106dceb3c07a56e26de61f2d53bb62a68 [0x10922]
+=========                in /job/./p6_racy
+=========     Host Frame:cudaLaunchKernel [0x7458d]
+=========                in /job/./p6_racy
+=========     Host Frame:cudaError cudaLaunchKernel<char>(char*, dim3, dim3, void**, unsigned long, CUstream_st*) [0xb06a]
+=========                in /job/./p6_racy
+=========     Host Frame:__device_stub__Z1kPiii(int*, int, int) [0xaeec]
+=========                in /job/./p6_racy
+=========     Host Frame:k(int*, int, int) [0xaf30]
+=========                in /job/./p6_racy
+=========     Host Frame:main [0xad0d]
+=========                in /job/./p6_racy
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0xab04]
+=========                in /job/./p6_racy
+========= 
+========= Invalid __global__ write of size 4 bytes
+=========     at k(int *, int, int)+0x120 in /job/p6_racy.cu:13
+=========     by thread (90,0,0) in block (0,0,0)
+=========     Address 0x753ae7000168 is out of bounds
+=========     and is 4193641 bytes after the nearest allocation at 0x753ae6c00000 of size 1024 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernel [0x367aaa]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:libcudart_static_4d8b33a106dceb3c07a56e26de61f2d53bb62a68 [0x10922]
+=========                in /job/./p6_racy
+=========     Host Frame:cudaLaunchKernel [0x7458d]
+=========                in /job/./p6_racy
+=========     Host Frame:cudaError cudaLaunchKernel<char>(char*, dim3, dim3, void**, unsigned long, CUstream_st*) [0xb06a]
+=========                in /job/./p6_racy
+=========     Host Frame:__device_stub__Z1kPiii(int*, int, int) [0xaeec]
+=========                in /job/./p6_racy
+=========     Host Frame:k(int*, int, int) [0xaf30]
+=========                in /job/./p6_racy
+=========     Host Frame:main [0xad0d]
+=========                in /job/./p6_racy
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0xab04]
+=========                in /job/./p6_racy
+========= 
+========= Invalid __global__ write of size 4 bytes
+=========     at k(int *, int, int)+0x120 in /job/p6_racy.cu:13
+=========     by thread (91,0,0) in block (0,0,0)
+=========     Address 0x753ae700016c is out of bounds
+=========     and is 4193645 bytes after the nearest allocation at 0x753ae6c00000 of size 1024 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernel [0x367aaa]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:libcudart_static_4d8b33a106dceb3c07a56e26de61f2d53bb62a68 [0x10922]
+=========                in /job/./p6_racy
+=========     Host Frame:cudaLaunchKernel [0x7458d]
+=========                in /job/./p6_racy
+=========     Host Frame:cudaError cudaLaunchKernel<char>(char*, dim3, dim3, void**, unsigned long, CUstream_st*) [0xb06a]
+=========                in /job/./p6_racy
+=========     Host Frame:__device_stub__Z1kPiii(int*, int, int) [0xaeec]
+=========                in /job/./p6_racy
+=========     Host Frame:k(int*, int, int) [0xaf30]
+=========                in /job/./p6_racy
+=========     Host Frame:main [0xad0d]
+=========                in /job/./p6_racy
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0xab04]
+=========                in /job/./p6_racy
+========= 
+========= Invalid __global__ write of size 4 bytes
+=========     at k(int *, int, int)+0x120 in /job/p6_racy.cu:13
+=========     by thread (92,0,0) in block (0,0,0)
+=========     Address 0x753ae7000170 is out of bounds
+=========     and is 4193649 bytes after the nearest allocation at 0x753ae6c00000 of size 1024 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernel [0x367aaa]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:libcudart_static_4d8b33a106dceb3c07a56e26de61f2d53bb62a68 [0x10922]
+=========                in /job/./p6_racy
+=========     Host Frame:cudaLaunchKernel [0x7458d]
+=========                in /job/./p6_racy
+=========     Host Frame:cudaError cudaLaunchKernel<char>(char*, dim3, dim3, void**, unsigned long, CUstream_st*) [0xb06a]
+=========                in /job/./p6_racy
+=========     Host Frame:__device_stub__Z1kPiii(int*, int, int) [0xaeec]
+=========                in /job/./p6_racy
+=========     Host Frame:k(int*, int, int) [0xaf30]
+=========                in /job/./p6_racy
+=========     Host Frame:main [0xad0d]
+=========                in /job/./p6_racy
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0xab04]
+=========                in /job/./p6_racy
+========= 
+========= Invalid __global__ write of size 4 bytes
+=========     at k(int *, int, int)+0x120 in /job/p6_racy.cu:13
+=========     by thread (93,0,0) in block (0,0,0)
+=========     Address 0x753ae7000174 is out of bounds
+=========     and is 4193653 bytes after the nearest allocation at 0x753ae6c00000 of size 1024 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernel [0x367aaa]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:libcudart_static_4d8b33a106dceb3c07a56e26de61f2d53bb62a68 [0x10922]
+=========                in /job/./p6_racy
+=========     Host Frame:cudaLaunchKernel [0x7458d]
+=========                in /job/./p6_racy
+=========     Host Frame:cudaError cudaLaunchKernel<char>(char*, dim3, dim3, void**, unsigned long, CUstream_st*) [0xb06a]
+=========                in /job/./p6_racy
+=========     Host Frame:__device_stub__Z1kPiii(int*, int, int) [0xaeec]
+=========                in /job/./p6_racy
+=========     Host Frame:k(int*, int, int) [0xaf30]
+=========                in /job/./p6_racy
+=========     Host Frame:main [0xad0d]
+=========                in /job/./p6_racy
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0xab04]
+=========                in /job/./p6_racy
+========= 
+========= Invalid __global__ write of size 4 bytes
+=========     at k(int *, int, int)+0x120 in /job/p6_racy.cu:13
+=========     by thread (94,0,0) in block (0,0,0)
+=========     Address 0x753ae7000178 is out of bounds
+=========     and is 4193657 bytes after the nearest allocation at 0x753ae6c00000 of size 1024 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernel [0x367aaa]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:libcudart_static_4d8b33a106dceb3c07a56e26de61f2d53bb62a68 [0x10922]
+=========                in /job/./p6_racy
+=========     Host Frame:cudaLaunchKernel [0x7458d]
+=========                in /job/./p6_racy
+=========     Host Frame:cudaError cudaLaunchKernel<char>(char*, dim3, dim3, void**, unsigned long, CUstream_st*) [0xb06a]
+=========                in /job/./p6_racy
+=========     Host Frame:__device_stub__Z1kPiii(int*, int, int) [0xaeec]
+=========                in /job/./p6_racy
+=========     Host Frame:k(int*, int, int) [0xaf30]
+=========                in /job/./p6_racy
+=========     Host Frame:main [0xad0d]
+=========                in /job/./p6_racy
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0xab04]
+=========                in /job/./p6_racy
+========= 
+========= Invalid __global__ write of size 4 bytes
+=========     at k(int *, int, int)+0x120 in /job/p6_racy.cu:13
+=========     by thread (95,0,0) in block (0,0,0)
+=========     Address 0x753ae700017c is out of bounds
+=========     and is 4193661 bytes after the nearest allocation at 0x753ae6c00000 of size 1024 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernel [0x367aaa]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:libcudart_static_4d8b33a106dceb3c07a56e26de61f2d53bb62a68 [0x10922]
+=========                in /job/./p6_racy
+=========     Host Frame:cudaLaunchKernel [0x7458d]
+=========                in /job/./p6_racy
+=========     Host Frame:cudaError cudaLaunchKernel<char>(char*, dim3, dim3, void**, unsigned long, CUstream_st*) [0xb06a]
+=========                in /job/./p6_racy
+=========     Host Frame:__device_stub__Z1kPiii(int*, int, int) [0xaeec]
+=========                in /job/./p6_racy
+=========     Host Frame:k(int*, int, int) [0xaf30]
+=========                in /job/./p6_racy
+=========     Host Frame:main [0xad0d]
+=========                in /job/./p6_racy
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0xab04]
+=========                in /job/./p6_racy
+========= 
+========= Invalid __global__ write of size 4 bytes
+=========     at k(int *, int, int)+0x120 in /job/p6_racy.cu:13
+=========     by thread (96,0,0) in block (0,0,0)
+=========     Address 0x753ae7000180 is out of bounds
+=========     and is 4193665 bytes after the nearest allocation at 0x753ae6c00000 of size 1024 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernel [0x367aaa]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:libcudart_static_4d8b33a106dceb3c07a56e26de61f2d53bb62a68 [0x10922]
+=========                in /job/./p6_racy
+=========     Host Frame:cudaLaunchKernel [0x7458d]
+=========                in /job/./p6_racy
+=========     Host Frame:cudaError cudaLaunchKernel<char>(char*, dim3, dim3, void**, unsigned long, CUstream_st*) [0xb06a]
+=========                in /job/./p6_racy
+=========     Host Frame:__device_stub__Z1kPiii(int*, int, int) [0xaeec]
+=========                in /job/./p6_racy
+=========     Host Frame:k(int*, int, int) [0xaf30]
+=========                in /job/./p6_racy
+=========     Host Frame:main [0xad0d]
+=========                in /job/./p6_racy
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0xab04]
+=========                in /job/./p6_racy
+========= 
+========= Invalid __global__ write of size 4 bytes
+=========     at k(int *, int, int)+0x120 in /job/p6_racy.cu:13
+=========     by thread (97,0,0) in block (0,0,0)
+=========     Address 0x753ae7000184 is out of bounds
+=========     and is 4193669 bytes after the nearest allocation at 0x753ae6c00000 of size 1024 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernel [0x367aaa]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:libcudart_static_4d8b33a106dceb3c07a56e26de61f2d53bb62a68 [0x10922]
+=========                in /job/./p6_racy
+=========     Host Frame:cudaLaunchKernel [0x7458d]
+=========                in /job/./p6_racy
+=========     Host Frame:cudaError cudaLaunchKernel<char>(char*, dim3, dim3, void**, unsigned long, CUstream_st*) [0xb06a]
+=========                in /job/./p6_racy
+=========     Host Frame:__device_stub__Z1kPiii(int*, int, int) [0xaeec]
+=========                in /job/./p6_racy
+=========     Host Frame:k(int*, int, int) [0xaf30]
+=========                in /job/./p6_racy
+=========     Host Frame:main [0xad0d]
+=========                in /job/./p6_racy
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0xab04]
+=========                in /job/./p6_racy
+========= 
+========= Invalid __global__ write of size 4 bytes
+=========     at k(int *, int, int)+0x120 in /job/p6_racy.cu:13
+=========     by thread (98,0,0) in block (0,0,0)
+=========     Address 0x753ae7000188 is out of bounds
+=========     and is 4193673 bytes after the nearest allocation at 0x753ae6c00000 of size 1024 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernel [0x367aaa]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:libcudart_static_4d8b33a106dceb3c07a56e26de61f2d53bb62a68 [0x10922]
+=========                in /job/./p6_racy
+=========     Host Frame:cudaLaunchKernel [0x7458d]
+=========                in /job/./p6_racy
+=========     Host Frame:cudaError cudaLaunchKernel<char>(char*, dim3, dim3, void**, unsigned long, CUstream_st*) [0xb06a]
+=========                in /job/./p6_racy
+=========     Host Frame:__device_stub__Z1kPiii(int*, int, int) [0xaeec]
+=========                in /job/./p6_racy
+=========     Host Frame:k(int*, int, int) [0xaf30]
+=========                in /job/./p6_racy
+=========     Host Frame:main [0xad0d]
+=========                in /job/./p6_racy
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0xab04]
+=========                in /job/./p6_racy
+========= 
+========= Invalid __global__ write of size 4 bytes
+=========     at k(int *, int, int)+0x120 in /job/p6_racy.cu:13
+=========     by thread (99,0,0) in block (0,0,0)
+=========     Address 0x753ae700018c is out of bounds
+=========     and is 4193677 bytes after the nearest allocation at 0x753ae6c00000 of size 1024 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========     Host Frame:cuLaunchKernel [0x367aaa]
+=========                in /lib/x86_64-linux-gnu/libcuda.so.1
+=========     Host Frame:libcudart_static_4d8b33a106dceb3c07a56e26de61f2d53bb62a68 [0x10922]
+=========                in /job/./p6_racy
+=========     Host Frame:cudaLaunchKernel [0x7458d]
+=========                in /job/./p6_racy
+=========     Host Frame:cudaError cudaLaunchKernel<char>(char*, dim3, dim3, void**, unsigned long, CUstream_st*) [0xb06a]
+=========                in /job/./p6_racy
+=========     Host Frame:__device_stub__Z1kPiii(int*, int, int) [0xaeec]
+=========                in /job/./p6_racy
+=========     Host Frame:k(int*, int, int) [0xaf30]
+=========                in /job/./p6_racy
+=========     Host Frame:main [0xad0d]
+=========                in /job/./p6_racy
+=========     Host Frame: [0x29d8f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:__libc_start_main [0x29e3f]
+=========                in /lib/x86_64-linux-gnu/libc.so.6
+=========     Host Frame:_start [0xab04]
+=========                in /job/./p6_racy
+========= 
+mode 2: unspecified launch failure
+========= ERROR SUMMARY: 257 errors
+========= ERROR SUMMARY: 157 errors were not printed. Use --print-limit option to adjust the number of printed errors
+### exit=0

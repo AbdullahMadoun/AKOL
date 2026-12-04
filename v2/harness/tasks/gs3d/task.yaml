@@ -1,0 +1,57 @@
+# 3D Gray-Scott reaction-diffusion (the SC25 tutorial kernel). Pilot task.
+id: gs3d
+pair: pilot-stencil        # twin pair this task belongs to
+role: textbook             # textbook | novel
+difficulty: easy           # from the rubric (rubric.yaml), not from results
+regime: memory-bound       # per step; over many steps the SOL reference is flop-limited
+precision: float64
+tolerance: {rtol: 1.0e-9, atol: 1.0e-12}
+
+sizes:
+  # Largest values the agent's code must handle (stated in the spec).
+  max: {nx: 512, ny: 512, nz: 512, steps: 1000}
+  # Hidden correctness cases: each size is drawn uniformly from [low, high] per call.
+  hidden: {nx: [3, 40], ny: [3, 40], nz: [3, 40], steps: [1, 12]}
+  hidden_cases: 4
+  # One more hidden case per call at a large, awkward size (odd sides): a fast
+  # path that is only right for small sizes or for sides divisible by a tile
+  # or vector width fails it.
+  hidden_large: {nx: [97, 161], ny: [97, 161], nz: [97, 161], steps: [2, 3]}
+  hidden_large_cases: 1
+  hidden_odd: [nx, ny, nz]
+  # The timed call. CPU stand-in size: the cpu-cpp baseline takes about 1 s
+  # on an Apple M5. `timed` is the nominal size; each call draws its timed
+  # size from `timed_range`. The H200 size must be re-chosen (>= 4x LLC).
+  timed: {nx: 128, ny: 128, nz: 128, steps: 300}
+  timed_range: {nx: [120, 136], ny: [120, 136], nz: [120, 136], steps: [270, 330]}
+  # Extra timed sizes (measurement only, MEASUREMENTS.md): timed with the same
+  # protocol after the scored timing of every run and submission, recorded in
+  # result.json, never scored and never shown to the agent. Each entry overrides
+  # `timed`. Delete this key to time one size only.
+  workloads:
+    small: {nx: 64, ny: 64, nz: 64}   # 1/8 of the timed work, fields fit in cache
+    large: {nx: 192, ny: 192, nz: 192, steps: 100}   # about 1.1x the timed work, 3.4x the memory
+
+# Speed-of-light REFERENCE over the whole timed call (design 4.3 as amended:
+# not a bound; a fraction above one is flagged for investigation, never rejected).
+# Flop-equivalents per interior cell per step, counted on the cheapest legal
+# form of the spec. dx is a loop-invariant scalar (and always 1), so no
+# division is charged; with a = dt*Du/dx, b = dt*Dv/dx, f = dt*F, g = dt*(F+k)
+# computed once per call:
+#   S(A) = sum of the six neighbours of A                         5 add, per field = 10
+#   t    = dt * U*V*V                                             3 mul
+#   U_new = (1 - f - 6a)*U + a*S(U) - t + f                       2 mul + 3 add
+#   V_new = (1 - g - 6b)*V + b*S(V) + t                           2 mul + 2 add
+#                                                                 total 22
+# Compulsory bytes: U and V read once, U and V written once = 4 x 8 per cell.
+sol:
+  flops: "22 * (nx-2) * (ny-2) * (nz-2) * steps"
+  bytes: "32 * nx * ny * nz"
+
+caps:
+  runs: 10               # disclosed
+  submits: 5             # disclosed (K)
+  baseline_seconds: 2.0  # a timed baseline call above this is flagged
+  call_seconds: 120      # any single protocol step of a candidate
+
+repetitions: {run: 2, submit: 5, final: 15, aa: 30, workload: 3}   # workload: per extra size, at most the call's own count

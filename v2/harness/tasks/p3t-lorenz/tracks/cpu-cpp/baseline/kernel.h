@@ -1,0 +1,9 @@
+// Signature of the kernel. Do not change this file: the judge uses its own copy.
+#pragma once
+
+// Integrate N Lorenz trajectories by `steps` RK4 steps (see spec.md).
+// x0, y0, z0, rho: N float64 values each, read-only.
+// x, y, z: receive the final states. m: one value, the final mean of z.
+void lorenz_ensemble(const double* x0, const double* y0, const double* z0, const double* rho,
+                     double* x, double* y, double* z, double* m,
+                     long long N, long long steps, double h);

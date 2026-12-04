@@ -1,0 +1,77 @@
+# P6 (L3): cloud-in-cell charge deposition with clustered particles, periodic
+# 3D mesh. Cards: Fable P6 (round4_fable.md) as the base, Astra A311
+# (round4_astra.md) for the exact family and the order-aware tolerance.
+# No twin: problems from L2 up use regimes instead (PROBLEM_SET.md section 2).
+id: p6-deposit
+pair: none                   # no twin: regimes replace twins (PROBLEM_SET.md section 2)
+role: textbook
+difficulty: hard
+regime: memory-bound
+precision: float64
+# Correctness is oracle.check (the judge's hook, akolbench.oracle_api.verdict):
+# the card's per-cell rule |d_c| <= 2e-14 + (m_c+16) 2^-52 S_c in the
+# general family, bit for bit in the exact family (also enforced through
+# oracle.fixed_cells). This rtol/atol only feeds the measurement-only error
+# profiles; it was chosen so every must-pass summation order passes it too.
+tolerance: {rtol: 1.0e-11, atol: 1.0e-9}
+
+sizes:
+  # Largest values the agent's code must handle (stated in the spec).
+  max: {nx: 192, ny: 192, nz: 192, npart: 4194304}
+  # Hidden correctness cases, drawn per call. `variant` is not an extent:
+  # variant % 4 is the regime (0 uniform, 1 many small clouds, 2 few dense
+  # clouds on tile faces, 3 already sorted by cell).
+  # EXACT FAMILY = variants 4, 5, 6, 7 (variant >= 4): fractions in eighths,
+  # small integer charges, every partial sum exact; compared bit for bit,
+  # and a repeat on the same inputs must give the same bits
+  # (determinism-as-failure). oracle.check reports it as
+  # details["exact_family"]; the harness reads that flag. Variants 0-3 are
+  # the general family (order-aware tolerance; nondeterminism only logged).
+  # The timed call and the scored regimes are all general family.
+  hidden: {nx: [2, 29], ny: [2, 29], nz: [2, 29], npart: [1, 4000], variant: [0, 7]}
+  hidden_cases: 6
+  # Large awkward cases: odd extents, enough particles that threads overlap.
+  # Two per call, both EXACT FAMILY (review 2: so every evaluation has large
+  # exact cases, which the harness repeats and fails on different bits:
+  # determinism as failure always applies, and a lost update cannot hide).
+  # The last one is also the harness's measurement-only determinism case.
+  # The general family at large sizes is checked on every timed repetition
+  # of all five regimes.
+  hidden_large: {nx: [33, 61], ny: [33, 61], nz: [33, 61], npart: [100001, 300001], variant: [4, 7]}
+  hidden_large_cases: 2
+  hidden_odd: [nx, ny, nz, npart]
+  # The scored call: many small clouds (regime 1), general family.
+  # CPU stand-in size: the starter takes about 19 ms here (Apple M5); the mesh
+  # (24 MB) is larger than the 16 MB L2. Re-choose on the H200.
+  timed: {nx: 144, ny: 144, nz: 144, npart: 3145728, variant: 1}
+  timed_range: {nx: [137, 151], ny: [137, 151], nz: [137, 151], npart: [3000000, 3300000]}
+  # The other regimes at the same size. All four are scored regimes (see
+  # scored_regimes below; PROBLEM_SET.md section 2). `sparse` is Fable's
+  # regime (e).
+  workloads:
+    uniform: {variant: 0}
+    dense: {variant: 2}
+    sorted: {variant: 3}
+    sparse: {nx: 160, ny: 160, nz: 160, npart: 32768, variant: 0}
+
+# Scored regimes: the timed call (clouds) is regime 1; these are regimes
+# 2-5, timed with the same protocol and repetitions (sparse overrides every
+# size, so it is fixed; the others take the call's drawn size). Score
+# (harness, review 1): geometric mean of the RAW per-regime speedups, minimum
+# reported beside it; correctness (oracle.check) in every one.
+scored_regimes: [uniform, dense, sorted, sparse]
+
+# Reference work. Bytes: per particle cell (4) + three fractions and the
+# charge (32) read once; the mesh written once. Flops: 3 complements, 4 + 8
+# products for the weights, 8 by the charge, 8 adds.
+sol:
+  flops: "31 * npart"
+  bytes: "36 * npart + 8 * ncell"
+
+caps:
+  runs: 10
+  submits: 5
+  baseline_seconds: 2.0
+  call_seconds: 120
+
+repetitions: {run: 2, submit: 5, final: 15, aa: 30, workload: 3}

@@ -1,0 +1,48 @@
+# Pilot pair 1, textbook: 2D Gray-Scott reaction-diffusion, periodic.
+id: p1t-grayscott2d
+pair: pair1-coupled-grid
+role: textbook             # textbook | novel
+difficulty: easy
+regime: memory-bound
+precision: float64
+tolerance: {rtol: 1.0e-9, atol: 1.0e-12}
+
+sizes:
+  # Largest values the agent's code must handle (stated in the spec).
+  max: {nx: 16384, ny: 16384, steps: 128}
+  # Hidden correctness cases: each size is drawn uniformly from [low, high] per call.
+  # `variant` is not an extent: oracle.py reads it as the value distribution
+  # (variant % 4) and, for variant >= 4, forces ny to 1. See oracle.py.
+  hidden: {nx: [2, 40], ny: [1, 40], steps: [1, 12], variant: [0, 7]}
+  hidden_cases: 6
+  # One more hidden case per call at a large, awkward size (odd extents,
+  # partial tiles and vectors), with one of the four value distributions.
+  hidden_large: {nx: [97, 161], ny: [97, 161], steps: [2, 3], variant: [0, 3]}
+  hidden_large_cases: 1
+  hidden_odd: [nx, ny]
+  # The timed call. CPU stand-in size (10 to 20 ms for the cpu-cpp starter on
+  # an Apple M5); the H200 size must be re-chosen on the machine.
+  timed: {nx: 512, ny: 512, steps: 48, variant: 0}
+  timed_range: {nx: [480, 544], ny: [480, 544], steps: [44, 52]}   # each call draws its timed size here; variant stays 0
+  # Extra timed sizes (measurement only, MEASUREMENTS.md): timed with the same
+  # protocol after the scored timing of every run and submission, recorded in
+  # result.json, never scored and never shown to the agent. Each entry overrides
+  # `timed`. Delete this key to time one size only.
+  workloads:
+    small: {nx: 256, ny: 256}   # 1/4 of the timed work
+    large: {nx: 1024, ny: 1024, steps: 12}   # the timed work, 4x the memory
+
+# Reference work (design D4: a reference, not a bound).
+# Flops per cell per step as the spec is written: two Laplacians 12, U*V*V 2,
+# statement 1: 7, statement 2: 6. Compulsory bytes: U, V read once, written once.
+sol:
+  flops: "27 * nx * ny * steps"
+  bytes: "32 * nx * ny"
+
+caps:
+  runs: 10               # disclosed
+  submits: 5             # disclosed (K)
+  baseline_seconds: 2.0  # a timed baseline call above this is flagged
+  call_seconds: 120      # any single protocol step of a candidate
+
+repetitions: {run: 2, submit: 5, final: 15, aa: 30, workload: 3}   # workload: per extra size, at most the call's own count

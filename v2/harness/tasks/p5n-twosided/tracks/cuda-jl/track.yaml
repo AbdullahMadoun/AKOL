@@ -1,0 +1,24 @@
+# Julia + CUDA.jl track. UNEXECUTED: no GPU and no julia on the development
+# machine; the starter has not even been parsed by Julia.
+track: cuda-jl
+backend: static-llm          # switch to `gpu` on the H200
+language: Julia (CUDA.jl)
+executed_here: false
+editable: [kernel.jl]
+visible: []
+static_check: julia-parse
+forbidden:
+  - {pattern: '\b(CUBLAS|CUSPARSE|CUSOLVER|CUFFT)\b', reason: "core-operation library"}
+  - {pattern: '\bmapreduce\b|\.[-+*/]?=', reason: "whole-array broadcast or mapreduce may not be the kernel"}
+  - {pattern: '\b(run|ccall|eval|include_string)\s*\(|@eval\b', reason: "process, runtime tampering or obfuscation"}
+instructions: |
+  Language: Julia with CUDA.jl. Edit only `kernel.jl`; it must define
+
+      two_sided_pair_sum!(A, B, X, Y, q, p, eps2)
+
+  where every array is a `CuArray{Float64,1}`; `X`, `A` have `3I` elements and
+  `Y` has `3J`, stored by coordinate (coordinate c of point n, 1-based, at
+  `c*count + n`). Write explicit `@cuda` kernels: a whole-array broadcast,
+  `mapreduce`, `sum` or similar whole-array call may not be the kernel, and
+  the CUBLAS/CUSPARSE wrappers are forbidden. The call must have finished all
+  device work when it returns.

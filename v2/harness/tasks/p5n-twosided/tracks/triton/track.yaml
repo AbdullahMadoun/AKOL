@@ -1,0 +1,23 @@
+# Triton track. UNEXECUTED: no GPU, torch or triton on the development
+# machine; the starter has only been parsed as Python.
+track: triton
+backend: static-llm          # switch to `gpu` on the H200
+language: Python (Triton)
+executed_here: false
+editable: [kernel.py]
+visible: []
+static_check: python-parse
+forbidden:
+  - {pattern: '\btorch\.(nn|cdist|einsum|matmul|bmm|sum|linalg|func|vmap)\b|\bF\.conv', reason: "torch ops may not be the kernel (buffers only)"}
+  - {pattern: '^\s*(import|from)\s+(cupy|numba|jax|ctypes|subprocess|socket)\b', reason: "library or process not on the allowlist"}
+  - {pattern: '\b(exec|eval|compile|__import__)\s*\(', reason: "obfuscated code"}
+instructions: |
+  Language: Python with Triton. Edit only `kernel.py`; it must define
+
+      run(X, Y, q, p, A, B, eps2)
+
+  where the positions and outputs are float64 CUDA `torch.Tensor`s of shape
+  (3, I) or (3, J) and the weights are 1D. PyTorch is for buffers only (allocation, copies, zeroing): the
+  computation must be in `@triton.jit` kernels. Local Triton primitives
+  (tile reductions, atomics) are allowed. The call must have finished all
+  device work when it returns.

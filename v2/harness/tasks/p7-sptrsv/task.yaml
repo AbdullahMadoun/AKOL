@@ -1,0 +1,88 @@
+# P7 (L3): sparse lower-triangular solve on controlled dependency graphs.
+# Cards: round4_fable.md P7 + F403 (base); round4_astra.md A305 (checks).
+# Review 3: R chained solves per call (authoring/card.md, round 3).
+# Correctness is oracle.check (each step against the solve with b_k rebuilt
+# from the candidate's own previous step), with the tolerance below.
+id: p7-sptrsv
+pair: p7-sptrsv            # no twin: regimes replace twins (PROBLEM_SET.md section 2)
+role: textbook
+difficulty: hard
+regime: latency-bound      # dependency depth and synchronisation, not bandwidth
+precision: float64
+# |x - x_ref| <= 1e-9 + 1e-9 |x_ref| per component. Was 1e-10 (Fable:
+# 1e-10 max(1, |x_i|)); review 2 asked for the margin at the deepest chains:
+# honest orders reached 0.48 of the 1e-10 tolerance at the timed size
+# (n = 2.2M, depth 2.75e5) and 0.91 at the spec's largest n (4M, depth 5e5),
+# over 20 seeds (authoring/gaps.md, tol_margin.py). At 1e-9 the worst is
+# 0.05 / 0.09. The shortcut guard is unchanged (influence does not decay,
+# so Jacobi still needs about the depth in sweeps; tests check it).
+# Round 4 (chained form, checked per step by oracle.check): worst honest
+# order 0.022 at the timed size (524k rows, R = 8 on chain) and 0.19 at
+# n = 4M (R = 2), 30 seeds (gaps.md).
+tolerance: {rtol: 1.0e-9, atol: 1.0e-9}
+
+sizes:
+  # Review 3 (round 3): one call = R chained solves with the same L (the P5
+  # mechanism): b_k depends on the sign of x_{k-1} on every 4th row plus a
+  # fresh z[k], so the solves cannot be batched; R is the first extent of z
+  # (oracle.py). Round 5: chain row j reads chain row m-1-j of step k-1
+  # (mirrored), so step k cannot start before step k-1 is (nearly) done; the
+  # old same-row coupling let K steps be pipelined through one pass over L. Analysis (levels, schedules) is in the call and amortizes
+  # over R solves: at R = 32 level scheduling wins on wide and hubs, at R = 1
+  # it cannot (wide_r1 below); on chain and mesh it loses at any R.
+  max: {nrows: 4000000, variant: 9, R: 64}
+  # `variant` is not an extent. oracle.py: variant % 4 = graph family
+  # (0 chain, 1 wide, 2 hubs, 3 mesh), variant // 4 = right-hand side
+  # (0 uniform, 1 impulses); variants 8 and 9 = "mixed" (block-diagonal
+  # chain | hubs | mesh thirds, uniform / impulse right-hand side). The
+  # dependency structure is drawn afresh on every call (review 1, 5 Dec).
+  hidden: {nrows: [9, 400], variant: [0, 7], R: [1, 4]}   # >= 9: every family then has off-diagonals (term check)
+  hidden_cases: 8
+  # Large hidden cases (review 1): every one is "mixed", so each has chain,
+  # hubs and mesh parts of >= 100,000 rows (weak-memory races and stale
+  # reads; ~1-2 s of judge time each).
+  hidden_large: {nrows: [300001, 360001], variant: [8, 9], R: [2, 3]}
+  hidden_large_cases: 2
+  hidden_odd: [nrows]
+  # The scored timed call: the wide family (variant 1; review 2: the regime
+  # with the most scheduling headroom) at R = 32. Size (review 3): n near
+  # 2^19 instead of 2^21, so the judge's reference (R solves per timed
+  # repetition) stays near 1 s; the matrix (about 53 MB) is still over 3x the
+  # performance cluster's 16 MB L2. The starter takes about 120 ms here
+  # (Apple M5, under load), under caps.baseline_seconds.
+  timed: {nrows: 524288, variant: 1, R: 32}
+  timed_range: {nrows: [500000, 550000]}
+  # The other regimes (overrides on the call's drawn timed size); all are
+  # scored (scored_regimes below). chain runs R = 8 (its reference is a
+  # Python loop, about 0.3 s per solve; level scheduling loses there at any
+  # R). wide_r1 is the wide call with ONE solve: the "do not analyse"
+  # control, where the level analysis cannot pay (like P5's decay_r1).
+  workloads:
+    hubs: {variant: 2}
+    mesh: {variant: 3}
+    chain: {variant: 0, R: 8}
+    wide_r1: {R: 1}
+
+# Scored regimes: the timed call (wide, R = 32) is regime 1; hubs, mesh,
+# chain and wide_r1 are regimes 2-5, timed on the call's drawn size with the
+# same protocol and repetitions (a regime's override goes on top of the drawn
+# timed sizes); every timed repetition is checked. Score (harness, review 1):
+# geometric mean of the RAW per-regime speedups, minimum reported beside it;
+# correctness in every regime.
+scored_regimes: [hubs, mesh, chain, wide_r1]
+
+# Reference work, per solve (R of them): every stored entry is read once
+# (val 8 + col 4 bytes) and used in one multiply-add; row_ptr, b and x once
+# (the matrix is larger than the caches at the timed size, so it is re-read
+# by every solve).
+sol:
+  flops: "2 * nnz * R"
+  bytes: "(12 * nnz + 8 * (nrows + 1) + 16 * nrows) * R"
+
+caps:
+  runs: 10
+  submits: 5
+  baseline_seconds: 2.0
+  call_seconds: 120
+
+repetitions: {run: 2, submit: 5, final: 15, aa: 30, workload: 3}   # gaps.py times 7 per regime

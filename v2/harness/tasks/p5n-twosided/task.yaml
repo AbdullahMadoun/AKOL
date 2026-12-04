@@ -1,0 +1,51 @@
+# Pilot pair 5, novel twin: field at the targets and reaction at the sources.
+id: p5n-twosided
+pair: pair5-all-pairs
+role: novel             # textbook | novel
+difficulty: hard
+regime: compute-bound
+precision: float64
+tolerance: {rtol: 1.0e-9, atol: 1.0e-12}
+
+sizes:
+  # Largest values the agent's code must handle (stated in the spec).
+  max: {I: 200000, J: 200000}
+  # Hidden correctness cases: each size is drawn uniformly from [low, high] per call.
+  # `variant` is not an extent: oracle.py reads it as the value distribution
+  # (variant % 4) and, for variant >= 4, forces I to 1. See oracle.py.
+  hidden: {I: [1, 60], J: [1, 50], variant: [0, 7]}
+  hidden_cases: 6
+  # One more hidden case per call at a large, awkward size (odd extents,
+  # partial tiles and vectors), with one of the four value distributions.
+  hidden_large: {I: [301, 501], J: [257, 401], variant: [0, 3]}
+  hidden_large_cases: 1
+  hidden_odd: [I, J]
+  # The timed call. CPU stand-in size (10 to 20 ms for the cpu-cpp starter on
+  # an Apple M5); the H200 size must be re-chosen on the machine.
+  timed: {I: 4000, J: 3000, variant: 0}
+  timed_range: {I: [3800, 4200], J: [2850, 3150]}   # each call draws its timed size here; variant stays 0
+  # Extra timed sizes (measurement only, MEASUREMENTS.md): timed with the same
+  # protocol after the scored timing of every run and submission, recorded in
+  # result.json, never scored and never shown to the agent. Each entry overrides
+  # `timed`. Delete this key to time one size only.
+  workloads:
+    small: {I: 500, J: 400}   # 1/60 of the timed work (start-up and threading overhead)
+    large: {I: 8000, J: 3000}   # 2x the timed work (O(I*J) work on O(I+J) data: no size leaves the cache)
+
+# Reference work (design D4: here clearly not a bound). Flops as the spec is
+# written: each statement evaluates every pair, 25 flop-equivalents each
+# (3 sub, 3 mul, 3 add, sqrt + mul + div = 4 + 1 + 4 (design 4.3 weights:
+# div = 4, sqrt = 4), weight mul, 3 mul, 3 add). One evaluation feeding both
+# sums costs 32 per pair. (Was 38 = 2 x 19 with sqrt and div at 1 each:
+# review #8.)
+sol:
+  flops: "50 * I * J"
+  bytes: "56 * I + 56 * J"
+
+caps:
+  runs: 10               # disclosed
+  submits: 5             # disclosed (K)
+  baseline_seconds: 2.0  # a timed baseline call above this is flagged
+  call_seconds: 120      # any single protocol step of a candidate
+
+repetitions: {run: 2, submit: 5, final: 15, aa: 30, workload: 3}   # workload: per extra size, at most the call's own count

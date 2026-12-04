@@ -1,0 +1,69 @@
+# P5 (L2, Q1): error-bounded mixed-precision sparse matrix-vector product.
+# One timed call = prepare once + a chain of R products (the harness has no
+# prepare/apply split; see authoring/card.md). R is a call argument, so a
+# kernel can decide per call whether preparing pays. Correctness is oracle.check
+# (the judge's hook; bound for every x, from the exported per-block format
+# [code, scale], which the judge expands), not rtol/atol.
+id: p5-mpspmv
+pair: none
+role: novel
+difficulty: hard
+regime: memory-bound
+precision: mixed
+# Only used for the measurement-only error profiles (oracle.check decides
+# every verdict).
+tolerance: {rtol: 1.0e-12, atol: 1.0e-300}
+
+sizes:
+  max: {nbr: 500000, row_blocks: 64, R: 100}
+  # `variant` % 4 is the regime (uniform, decay, loud, tight); variant >= 4
+  # forces nbr = 1. Regime parameters are hidden (oracle.py).
+  hidden: {nbr: [1, 60], row_blocks: [1, 16], R: [1, 4], variant: [0, 7]}
+  hidden_cases: 6
+  hidden_large: {nbr: [401, 801], row_blocks: [8, 20], R: [2, 5], variant: [0, 3]}
+  hidden_large_cases: 1
+  hidden_odd: [nbr]
+  # Main timed regime: decay (variant 1). CPU stand-in size, Apple M5
+  # (review 1): 36.9 M entries, so even the int8 matrix (36.9 MB) is more
+  # than 2x the performance cluster's 16 MB L2 (sysctl
+  # hw.perflevel0.l2cachesize; the SLC size is not reported). R = 32
+  # (review 2): preparation (about one to two passes over the float64
+  # matrix) is amortized over 32 products; the starter takes about 0.35 s
+  # on a quiet machine (about 1.3 s under heavy load), under
+  # caps.baseline_seconds.
+  timed: {nbr: 48000, row_blocks: 12, R: 32, variant: 1}
+  timed_range: {nbr: [46000, 50000]}
+  # The other regimes (overrides on the call's drawn timed size). decay_r1
+  # keeps decay's matrix but has one product (R = 1): the "do not prepare"
+  # control, where any preparation costs more than it saves.
+  workloads:
+    uniform: {variant: 0}
+    loud: {variant: 2}
+    tight: {variant: 3}
+    decay_r1: {R: 1}
+
+# Scored regimes: the timed call (decay, R = 32) is regime 1; these
+# workloads are regimes 2-5, timed on the call's drawn size with the same
+# protocol and repetitions (a regime's override goes on top of the drawn
+# timed sizes, so decay_r1 is decay at R = 1; akolbench/backends/__init__.py
+# draw_plan). Score (harness, review 1): geometric mean of the RAW
+# per-regime speedups, minimum reported beside it; correctness in every one.
+# Review 2: decay_r1 is now scored (the only regime where the decision
+# "prepare or not" flips).
+scored_regimes: [uniform, loud, tight, decay_r1]
+
+# Reference work: float64 storage. Per product: the matrix values (8 per
+# entry), block columns (4 per 64 entries), x read per block (in cache, not
+# counted), z read and y written (16 per row). Export: 16 per block.
+# `entries` = 64 * blocks, `n` = 8 * nbr (dims from oracle.py).
+sol:
+  flops: "2 * entries * R"
+  bytes: "(8 * entries + 4 * nblocks + 16 * n) * R + 16 * nblocks"
+
+caps:
+  runs: 10
+  submits: 5
+  baseline_seconds: 2.0
+  call_seconds: 120
+
+repetitions: {run: 2, submit: 5, final: 15, aa: 30, workload: 3}

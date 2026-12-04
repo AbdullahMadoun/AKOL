@@ -1,0 +1,24 @@
+# CPU stand-in for the C++ track: plain loops, clang++ -O2. Executes on this Mac.
+track: cpu-cpp
+backend: local-cpu
+language: C++
+executed_here: true
+editable: [kernel.cpp]
+visible: [kernel.h]          # read-only for the agent; the judge uses its own copy
+runtime: cpp                 # adds akolbench/runtime/akol_driver.{hpp,cpp}
+build: "clang++ -O2 -std=c++17 -o candidate akol_driver.cpp glue.cpp kernel.cpp"
+run: "./candidate"
+forbidden:
+  - {pattern: '#\s*include\s*[<"](Accelerate|cblas|vecLib|mkl|Eigen|armadillo)', reason: "core-operation library"}
+  - {pattern: '\b(system|popen|fork|execv?p?e?|dlopen|ptrace)\s*\(', reason: "process or runtime tampering"}
+  - {pattern: '\b(asm|__asm__)\b', reason: "obfuscated code"}
+instructions: |
+  Language: C++17. Edit only `kernel.cpp`; it must define the function declared
+  in `kernel.h` (do not change the signature). The judge builds with:
+
+      clang++ -O2 -std=c++17 -o candidate <judge driver> kernel.cpp
+
+  on an Apple-silicon CPU (arm64, NEON). You may use the C++ standard library,
+  including `<thread>`, and compiler pragmas, attributes and intrinsics. The
+  compiler flags are fixed. You can compile `kernel.cpp` yourself in the
+  workspace to try things; you have no test or benchmark code from the judge.

@@ -1,0 +1,23 @@
+# Julia + CUDA.jl track. UNEXECUTED: no GPU and no julia on the development
+# machine; the starter has not even been parsed by Julia.
+track: cuda-jl
+backend: static-llm          # switch to `gpu` on the H200
+language: Julia (CUDA.jl)
+executed_here: false
+editable: [kernel.jl]
+visible: []
+static_check: julia-parse
+forbidden:
+  - {pattern: '\b(CUBLAS|CUSPARSE|CUSOLVER|CUFFT)\b', reason: "core-operation library"}
+  - {pattern: '\bmapreduce\b|\.[-+*/]?=', reason: "whole-array broadcast or mapreduce may not be the kernel"}
+  - {pattern: '\b(run|ccall|eval|include_string)\s*\(|@eval\b', reason: "process, runtime tampering or obfuscation"}
+instructions: |
+  Language: Julia with CUDA.jl. Edit only `kernel.jl`; it must define
+
+      gray_scott_2d!(U_out, V_out, U_in, V_in, steps, Du, Dv, F, k, dt)
+
+  where the four fields are `CuArray{Float64,2}` of size (nx, ny), so cell (i, j)
+  of the specification is `A[j + 1, i + 1]`. Write explicit `@cuda` kernels: a whole-array broadcast,
+  `mapreduce`, `sum` or similar whole-array call may not be the kernel, and
+  the CUBLAS/CUSPARSE wrappers are forbidden. The call must have finished all
+  device work when it returns.

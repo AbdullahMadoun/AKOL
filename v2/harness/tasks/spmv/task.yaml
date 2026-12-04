@@ -1,0 +1,48 @@
+# Repeated sparse matrix-vector product in CSR form. Pilot task with an
+# irregular, indirect access pattern (so the task format is not stencil-shaped).
+id: spmv
+pair: pilot-sparse
+role: textbook
+difficulty: hard           # irregular access (rubric.yaml)
+regime: memory-bound
+precision: float64
+tolerance: {rtol: 1.0e-9, atol: 1.0e-12}
+
+sizes:
+  max: {nrows: 20000000, row_nnz: 64, steps: 1000}
+  hidden: {nrows: [50, 4000], row_nnz: [2, 24], steps: [1, 10]}
+  hidden_cases: 4
+  # One more hidden case per call at a large, awkward size (odd row count,
+  # long rows): a fast path that is only right for small or round sizes fails it.
+  hidden_large: {nrows: [60001, 100001], row_nnz: [33, 64], steps: [2, 4]}
+  hidden_large_cases: 1
+  hidden_odd: [nrows]
+  # CPU stand-in size: the cpu-cpp baseline takes about 1 s on an Apple M5.
+  # `timed` is the nominal size; each call draws its timed size from `timed_range`.
+  timed: {nrows: 400000, row_nnz: 16, steps: 200}
+  timed_range: {nrows: [360000, 440000], row_nnz: [14, 18], steps: [180, 220]}
+  # Extra timed sizes (measurement only, MEASUREMENTS.md): timed with the same
+  # protocol after the scored timing of every run and submission, recorded in
+  # result.json, never scored and never shown to the agent. Each entry overrides
+  # `timed`. Delete this key to time one size only.
+  workloads:
+    small: {nrows: 50000}   # 1/8 of the timed work, the matrix fits in cache
+    large: {nrows: 1600000, steps: 50}   # the timed work, 4x the memory
+
+# nnz = nrows * row_nnz exactly (the sampler guarantees it; see oracle.py).
+# Speed-of-light REFERENCE (not a bound; a fraction above one is flagged, never rejected).
+# Flop-equivalents per step: one mul + one add per non-zero, plus one add per
+# row for the source term (beta * b is loop-invariant: computed once).
+# Compulsory bytes: values (8) and column indices (4) per non-zero, row
+# pointers (8 per row + 8), x0 and b read once (16 per row), x written once (8 per row).
+sol:
+  flops: "(2 * nnz + nrows) * steps"
+  bytes: "12 * nnz + 8 * (nrows + 1) + 24 * nrows"
+
+caps:
+  runs: 10
+  submits: 5
+  baseline_seconds: 2.0
+  call_seconds: 120
+
+repetitions: {run: 2, submit: 5, final: 15, aa: 30, workload: 3}   # workload: per extra size, at most the call's own count

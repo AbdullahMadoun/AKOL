@@ -1,0 +1,23 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "akolbench"
+version = "0.3.0"
+description = "AKOL: one live agent session per trial against a judge the agent cannot see"
+requires-python = ">=3.11"
+dependencies = ["PyYAML>=6.0.2", "numpy>=2.0", "mini-swe-agent>=2.4,<3", "litellm"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3"]
+
+[project.scripts]
+akol = "akolbench.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["akolbench"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]

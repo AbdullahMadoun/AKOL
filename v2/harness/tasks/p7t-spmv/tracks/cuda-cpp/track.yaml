@@ -1,0 +1,18 @@
+# CUDA C++ track. UNEXECUTED: no GPU or nvcc on the development machine; the
+# starter has only passed `clang++ -fsyntax-only` against a stub header.
+track: cuda-cpp
+backend: static-llm          # switch to `gpu` on the H200
+language: CUDA C++
+executed_here: false
+editable: [kernel.cu]
+visible: [kernel.h]
+static_check: cuda-syntax
+forbidden:
+  - {pattern: '#\s*include\s*[<"](cublas|cusparse|cusolver|cufft|thrust|cub)', reason: "core-operation library"}
+  - {pattern: '\b(system|popen|fork|execv?p?e?|dlopen|ptrace)\s*\(', reason: "process or runtime tampering"}
+instructions: |
+  Language: CUDA C++ (nvcc). Edit only `kernel.cu`; it must define the function
+  `spmv` declared in `kernel.h`. All pointers are device memory (`row_ptr` int64, `col_idx` int32, the rest float64). Allocate any extra
+  device memory inside the call and free it before returning. The call must
+  have finished all device work when it returns. cuBLAS, cuSPARSE, Thrust,
+  CUB and similar libraries are forbidden; write the kernels yourself.

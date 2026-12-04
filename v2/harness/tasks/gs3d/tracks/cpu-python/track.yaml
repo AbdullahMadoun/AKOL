@@ -1,0 +1,28 @@
+# CPU stand-in for the Python tracks: Numba-compiled plain loops. Executes on this Mac.
+track: cpu-python
+backend: local-cpu
+language: Python
+executed_here: true
+editable: [kernel.py]
+visible: []
+runtime: python              # adds akolbench/runtime/akol_pydriver.py
+python_env: .track-envs/cpu-python   # NumPy + Numba only; see README
+build: "{python} -m py_compile kernel.py"
+load_check: "{python} akol_pydriver.py --load-only"
+run: "{python} akol_pydriver.py"
+forbidden:
+  - {pattern: '^\s*(import|from)\s+(scipy|torch|jax|cupy|numexpr|pythran|ctypes|cffi|subprocess|socket|multiprocessing)\b', reason: "library or process not on the allowlist"}
+  - {pattern: '\b(exec|eval|compile|__import__)\s*\(', reason: "obfuscated code"}
+  - {pattern: '\bos\.(system|popen|exec|fork|spawn)', reason: "process or runtime tampering"}
+instructions: |
+  Language: Python 3.12 with NumPy and Numba (`python3` in the workspace has
+  both; nothing else is installed). Edit only `kernel.py`; it must define
+
+      run(inputs, outputs, params)
+
+  where `inputs` maps names to read-only NumPy arrays, `outputs` maps names to
+  arrays you must fill, and `params` maps names to scalars. The judge imports
+  the module, calls `run` once to warm up (so JIT compilation is not timed),
+  then times further calls. NumPy whole-array expressions may not be the
+  kernel: write explicit loops in a Numba-compiled function. You have no test
+  or benchmark code from the judge.

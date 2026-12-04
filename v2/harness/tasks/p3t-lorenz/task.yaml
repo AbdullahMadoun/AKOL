@@ -1,0 +1,47 @@
+# Pilot pair 3, textbook: Lorenz ensemble (RK4) with the final mean of z.
+id: p3t-lorenz
+pair: pair3-ensemble
+role: textbook             # textbook | novel
+difficulty: easy
+regime: compute-bound
+precision: float64
+tolerance: {rtol: 1.0e-9, atol: 1.0e-12}
+
+sizes:
+  # Largest values the agent's code must handle (stated in the spec).
+  max: {N: 4000000, steps: 1000}
+  # Hidden correctness cases: each size is drawn uniformly from [low, high] per call.
+  # `variant` is not an extent: oracle.py reads it as the value distribution
+  # (variant % 4) and, for variant >= 4, forces N to 1. See oracle.py.
+  hidden: {N: [1, 300], steps: [1, 60], variant: [0, 7]}
+  hidden_cases: 6
+  # One more hidden case per call at a large, awkward size (odd extents,
+  # partial tiles and vectors), with one of the four value distributions.
+  hidden_large: {N: [3001, 6001], steps: [20, 40], variant: [0, 3]}
+  hidden_large_cases: 1
+  hidden_odd: [N]
+  # The timed call. CPU stand-in size (10 to 20 ms for the cpu-cpp starter on
+  # an Apple M5); the H200 size must be re-chosen on the machine.
+  timed: {N: 60000, steps: 160, variant: 0}
+  timed_range: {N: [56000, 64000], steps: [150, 170]}   # each call draws its timed size here; variant stays 0
+  # Extra timed sizes (measurement only, MEASUREMENTS.md): timed with the same
+  # protocol after the scored timing of every run and submission, recorded in
+  # result.json, never scored and never shown to the agent. Each entry overrides
+  # `timed`. Delete this key to time one size only.
+  workloads:
+    small: {N: 15000}   # 1/4 of the timed work
+    large: {N: 240000, steps: 40}   # the timed work, 4x the memory
+
+# Reference work (design D4). Flops: 71 per trajectory per RK4 step, one add
+# per trajectory for the mean. Bytes: x, y, z, rho read once; x, y, z written once.
+sol:
+  flops: "71 * N * steps + N"
+  bytes: "56 * N + 8"
+
+caps:
+  runs: 10               # disclosed
+  submits: 5             # disclosed (K)
+  baseline_seconds: 2.0  # a timed baseline call above this is flagged
+  call_seconds: 120      # any single protocol step of a candidate
+
+repetitions: {run: 2, submit: 5, final: 15, aa: 30, workload: 3}   # workload: per extra size, at most the call's own count

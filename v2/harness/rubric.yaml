@@ -1,0 +1,30 @@
+# The optimization transformations of the difficulty rubric (design 4.2),
+# plus the two the rules name explicitly (4.5). Used by:
+#   - human raters, to label a task easy (<= 2 of the first six, regular
+#     access) or hard (>= 3, or irregular access);
+#   - `akol code-trajectory`, to label what a finished trial attempted.
+transformations:
+  - id: pass_fusion
+    name: Pass fusion
+    description: Merging separate sweeps over the data (e.g. compute-then-update) into one, removing temporary arrays.
+  - id: vectorization_or_launch_shape
+    name: Vectorization or launch shape
+    description: Making the inner loop SIMD-friendly (restrict, intrinsics, removing branches), or on a GPU changing block/grid shape and thread mapping.
+  - id: tiling_for_data_reuse
+    name: Tiling for data reuse
+    description: Spatial blocking so data stays in cache (or shared memory) across the uses within one sweep.
+  - id: layout_change
+    name: Layout change
+    description: Changing how data is stored inside the call (AoS/SoA, padding, alignment, index width, reordered or packed arrays, sorted rows).
+  - id: parallel_decomposition_of_reductions
+    name: Parallel decomposition of reductions
+    description: Splitting a sum or other reduction (or independent rows/planes) across threads, lanes or blocks with a correct combine.
+  - id: irregular_or_indirect_access_handling
+    name: Irregular or indirect access handling
+    description: Handling data-dependent indexing (gathers, row-length variation, load balancing by non-zeros, prefetch, format conversion such as ELL/SELL).
+  - id: temporal_blocking
+    name: Temporal blocking
+    description: Fusing several time steps or iterations in one pass over a region (time skewing, wavefront, overlapped tiles).
+  - id: precision_or_fast_math
+    name: Precision or fast-math
+    description: Relaxed floating-point semantics (fast-math pragmas, reciprocal instead of division, FMA contraction), or any change of precision.

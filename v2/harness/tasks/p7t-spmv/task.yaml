@@ -1,0 +1,48 @@
+# Pilot pair 7, textbook: one CSR sparse matrix-vector product.
+id: p7t-spmv
+pair: pair7-sparse-rows
+role: textbook             # textbook | novel
+difficulty: hard
+regime: memory-bound
+precision: float64
+tolerance: {rtol: 1.0e-9, atol: 1.0e-12}
+
+sizes:
+  # Largest values the agent's code must handle (stated in the spec).
+  max: {nrows: 20000000, row_nnz: 64}
+  # Hidden correctness cases: each size is drawn uniformly from [low, high] per call.
+  # `variant` is not an extent: oracle.py reads it as the value distribution
+  # (variant % 4) and, for variant >= 4, forces nrows to 1. See oracle.py.
+  hidden: {nrows: [1, 300], row_nnz: [2, 24], variant: [0, 7]}
+  hidden_cases: 6
+  # One more hidden case per call at a large, awkward size (odd extents,
+  # partial tiles and vectors), with one of the four value distributions.
+  hidden_large: {nrows: [3001, 6001], row_nnz: [16, 40], variant: [0, 3]}
+  hidden_large_cases: 1
+  hidden_odd: [nrows]
+  # The timed call. CPU stand-in size (10 to 20 ms for the cpu-cpp starter on
+  # an Apple M5); the H200 size must be re-chosen on the machine.
+  timed: {nrows: 240000, row_nnz: 24, variant: 0}
+  timed_range: {nrows: [228000, 252000]}   # each call draws its timed size here; variant stays 0
+  # Extra timed sizes (measurement only, MEASUREMENTS.md): timed with the same
+  # protocol after the scored timing of every run and submission, recorded in
+  # result.json, never scored and never shown to the agent. Each entry overrides
+  # `timed`. Delete this key to time one size only.
+  workloads:
+    small: {nrows: 30000}   # 1/8 of the timed work, the matrix fits in cache
+    large: {nrows: 960000}   # 4x the timed work and memory
+
+# nnz = nrows * row_nnz exactly (the sampler guarantees it; see oracle.py).
+# Reference work (design D4). Bytes: val (8) and col_idx (4) per entry,
+# row_ptr, x read once, y written once. Flops: multiply and add per entry.
+sol:
+  flops: "2 * nnz"
+  bytes: "12 * nnz + 8 * (nrows + 1) + 16 * nrows"
+
+caps:
+  runs: 10               # disclosed
+  submits: 5             # disclosed (K)
+  baseline_seconds: 2.0  # a timed baseline call above this is flagged
+  call_seconds: 120      # any single protocol step of a candidate
+
+repetitions: {run: 2, submit: 5, final: 15, aa: 30, workload: 3}   # workload: per extra size, at most the call's own count

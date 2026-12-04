@@ -1,0 +1,10 @@
+.scratch/
+.track-envs
+__pycache__/
+.pytest_cache/
+
+# Run outputs: raw records stay local (summaries go to ../results/)
+trials/
+recall/
+logs/
+machines/
